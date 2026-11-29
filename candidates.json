@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-11-29T08:58:21+00:00",
+ "updatedAt": "2026-11-29T09:24:46+00:00",
  "posts": [
+  {
+   "id": "2126969206675816511",
+   "handle": "seadogwal",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-11-29T09:19:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T09:22:11+00:00"
+  },
+  {
+   "id": "2126965423560327394",
+   "handle": "_Kimroco",
+   "booths": [
+    "A11-12"
+   ],
+   "boothNames": [
+    "콩자반 김자반"
+   ],
+   "created": "2026-11-29T09:04:08+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-29T09:17:34+00:00"
+  },
+  {
+   "id": "2126964179194249544",
+   "handle": "GomTang_P",
+   "booths": [
+    "B22"
+   ],
+   "boothNames": [
+    "BoxBear"
+   ],
+   "created": "2026-11-29T08:59:12+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-29T09:19:23+00:00"
+  },
   {
    "id": "2126960737453314431",
    "handle": "nanimonaitto",
