@@ -1,6 +1,90 @@
 {
- "updatedAt": "2026-11-29T02:25:26+00:00",
+ "updatedAt": "2026-11-29T03:25:37+00:00",
  "posts": [
+  {
+   "id": "2126875790164037692",
+   "handle": "Nico26b",
+   "booths": [
+    "B10"
+   ],
+   "boothNames": [
+    "ニコサンド"
+   ],
+   "created": "2026-11-29T03:07:58+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T03:21:47+00:00"
+  },
+  {
+   "id": "2126873805348081854",
+   "handle": "perel_fur",
+   "booths": [
+    "A26"
+   ],
+   "boothNames": [
+    "히잉 형아 꼬리 상점"
+   ],
+   "created": "2026-11-29T03:00:05+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T03:22:25+00:00"
+  },
+  {
+   "id": "2126869393334513778",
+   "handle": "kongzorim",
+   "booths": [
+    "A11-12"
+   ],
+   "boothNames": [
+    "콩자반 김자반"
+   ],
+   "created": "2026-11-29T02:42:33+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-29T03:20:38+00:00"
+  },
+  {
+   "id": "2126865224980742584",
+   "handle": "Jerry_5779",
+   "booths": [
+    "C17"
+   ],
+   "boothNames": [
+    "데니가 필요해!!"
+   ],
+   "created": "2026-11-29T02:25:59+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-29T03:20:20+00:00"
+  },
   {
    "id": "2126862276968001792",
    "handle": "fox_banchan",
@@ -268,6 +352,24 @@
     "이미지"
    ],
    "foundAt": "2026-11-29T02:21:10+00:00"
+  },
+  {
+   "id": "2126854008702914818",
+   "handle": "makidogang",
+   "booths": [
+    "C10"
+   ],
+   "boothNames": [
+    "지금이 절호의 찬스잖아"
+   ],
+   "created": "2026-11-29T01:41:25+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T03:20:53+00:00"
   },
   {
    "id": "2126853693639426121",
