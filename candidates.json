@@ -1,6 +1,150 @@
 {
- "updatedAt": "2026-11-29T07:29:08+00:00",
+ "updatedAt": "2026-11-29T08:29:26+00:00",
  "posts": [
+  {
+   "id": "2126953787470614660",
+   "handle": "DYEONG_2",
+   "booths": [
+    "C16"
+   ],
+   "boothNames": [
+    "D!TALE"
+   ],
+   "created": "2026-11-29T08:17:54+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:19:36+00:00"
+  },
+  {
+   "id": "2126951741178741163",
+   "handle": "TLJPSi",
+   "booths": [
+    "A29"
+   ],
+   "boothNames": [
+    "해적판 아니고 정발입니다"
+   ],
+   "created": "2026-11-29T08:09:46+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:27:22+00:00"
+  },
+  {
+   "id": "2126951118211289387",
+   "handle": "kongzorim",
+   "booths": [
+    "A11-12"
+   ],
+   "boothNames": [
+    "콩자반 김자반"
+   ],
+   "created": "2026-11-29T08:07:18+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:22:59+00:00"
+  },
+  {
+   "id": "2126950769098392038",
+   "handle": "ToriS6526",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-11-29T08:05:54+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:27:24+00:00"
+  },
+  {
+   "id": "2126947529866789160",
+   "handle": "chiffonpaw",
+   "booths": [
+    "A31"
+   ],
+   "boothNames": [
+    "치폰의 레모네이드 가게"
+   ],
+   "created": "2026-11-29T07:53:02+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:18:55+00:00"
+  },
+  {
+   "id": "2126947440792424550",
+   "handle": "FurryGintan",
+   "booths": [
+    "A09"
+   ],
+   "boothNames": [
+    "GINTAN STUDIO"
+   ],
+   "created": "2026-11-29T07:52:41+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:20:17+00:00"
+  },
+  {
+   "id": "2126945705487142993",
+   "handle": "orpiamman",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "퍼리중독신고는7811"
+   ],
+   "created": "2026-11-29T07:45:47+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:24:32+00:00"
+  },
+  {
+   "id": "2126940349159669812",
+   "handle": "100symbol",
+   "booths": [
+    "C27"
+   ],
+   "boothNames": [
+    "Mr. furshowtime"
+   ],
+   "created": "2026-11-29T07:24:30+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T08:17:16+00:00"
+  },
   {
    "id": "2126938535777456290",
    "handle": "Neumokun",
@@ -23915,19 +24059,28 @@
   "2120788470637740264": "2120797130399137896"
  },
  "embedStatus": {
-  "checkedAt": "2026-11-29T04:33:40+00:00",
+  "checkedAt": "2026-11-29T08:34:30+00:00",
   "posts": {
+   "2126934164075434032": "sensitive",
+   "2126908348205609446": "sensitive",
+   "2126900469037695293": "sensitive",
+   "2126900469037695293:quoted": "sensitive",
+   "2126875790164037692": "sensitive",
    "2126862276968001792": "sensitive",
    "2126859904569000260": "sensitive",
    "2126859080962814040": "sensitive",
    "2126859080962814040:quoted": "sensitive",
+   "2126858687599800583": "sensitive",
    "2126857414762983436": "sensitive",
+   "2126857113859416289": "sensitive",
+   "2126854008702914818": "sensitive",
    "2126851978806571199": "sensitive",
    "2126849970653598206": "sensitive",
    "2126848867056648342": "sensitive",
    "2126847523356860673:quoted": "sensitive",
    "2126845059920519493": "sensitive",
    "2126839614585651457": "sensitive",
+   "2126832876322963493": "sensitive",
    "2126666821474648116:quoted": "sensitive",
    "2126662460556120508": "sensitive",
    "2126655499684950079": "sensitive",
