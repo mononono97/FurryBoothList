@@ -1,6 +1,115 @@
 {
- "updatedAt": "2026-11-29T04:29:05+00:00",
+ "updatedAt": "2026-11-29T05:28:46+00:00",
  "posts": [
+  {
+   "id": "2126909134960472152",
+   "handle": "mdfurr",
+   "booths": [
+    "C18"
+   ],
+   "boothNames": [
+    "자폭버튼"
+   ],
+   "created": "2026-11-29T05:20:28+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-29T05:23:24+00:00"
+  },
+  {
+   "id": "2126907947137822795",
+   "handle": "bighornsheeppic",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "스튜디오 엘레지"
+   ],
+   "created": "2026-11-29T05:15:45+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126898632729469334",
+    "handle": "bighornsheeppic",
+    "sensitive": false
+   },
+   "reasons": [
+    "신간"
+   ],
+   "foundAt": "2026-11-29T05:18:19+00:00"
+  },
+  {
+   "id": "2126902691989483546",
+   "handle": "PagYaing4167",
+   "booths": [
+    "C25"
+   ],
+   "boothNames": [
+    "거기,게임 좋아하세요?"
+   ],
+   "created": "2026-11-29T04:54:52+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T05:24:25+00:00"
+  },
+  {
+   "id": "2126902475932492220",
+   "handle": "MIKKYxx01",
+   "booths": [
+    "B27"
+   ],
+   "boothNames": [
+    "풀하우스"
+   ],
+   "created": "2026-11-29T04:54:00+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-29T05:23:35+00:00"
+  },
+  {
+   "id": "2126900469037695293",
+   "handle": "art_uza",
+   "booths": [
+    "C13"
+   ],
+   "boothNames": [
+    "간장계란밥"
+   ],
+   "created": "2026-11-29T04:46:02+00:00",
+   "score": 3,
+   "sensitive": true,
+   "quoted": {
+    "id": "2112388865940140117",
+    "handle": "art_uza",
+    "sensitive": true
+   },
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T05:18:06+00:00"
+  },
   {
    "id": "2126893044716995020",
    "handle": "noodogi",
@@ -19,6 +128,23 @@
     "이미지"
    ],
    "foundAt": "2026-11-29T04:24:06+00:00"
+  },
+  {
+   "id": "2126886186300121426",
+   "handle": "rikose",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "RIKOSE"
+   ],
+   "created": "2026-11-29T03:49:17+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-29T05:25:03+00:00"
   },
   {
    "id": "2126879366982615214",
@@ -1174,6 +1300,24 @@
     "이미지"
    ],
    "foundAt": "2026-11-29T00:23:40+00:00"
+  },
+  {
+   "id": "2126821148445004195",
+   "handle": "MELONCOOKIE_24",
+   "booths": [
+    "C21"
+   ],
+   "boothNames": [
+    "데빌카드 쇼다운!"
+   ],
+   "created": "2026-11-28T23:30:50+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T05:23:25+00:00"
   },
   {
    "id": "2126813227946577962",
