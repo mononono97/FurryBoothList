@@ -1,6 +1,139 @@
 {
- "updatedAt": "2026-11-28T23:29:01+00:00",
+ "updatedAt": "2026-11-29T00:25:31+00:00",
  "posts": [
+  {
+   "id": "2126834492384084463",
+   "handle": "Yell0whale",
+   "booths": [
+    "A20"
+   ],
+   "boothNames": [
+    "내가 쓰려고 만든 굿즈"
+   ],
+   "created": "2026-11-29T00:23:52+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:24:30+00:00"
+  },
+  {
+   "id": "2126832876322963493",
+   "handle": "noodogi",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "누도브즈"
+   ],
+   "created": "2026-11-29T00:17:27+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-11-29T00:22:06+00:00"
+  },
+  {
+   "id": "2126832636090089906",
+   "handle": "GTDignified",
+   "booths": [
+    "B17"
+   ],
+   "boothNames": [
+    "STUDIO雄虎凛"
+   ],
+   "created": "2026-11-29T00:16:29+00:00",
+   "score": 2,
+   "sensitive": true,
+   "quoted": {
+    "id": "2123038620055753126",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:19:57+00:00"
+  },
+  {
+   "id": "2126832628427079812",
+   "handle": "noodogi",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "누도브즈"
+   ],
+   "created": "2026-11-29T00:16:27+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:22:06+00:00"
+  },
+  {
+   "id": "2126832434595741841",
+   "handle": "ideatami",
+   "booths": [
+    "A36"
+   ],
+   "boothNames": [
+    "또롱별"
+   ],
+   "created": "2026-11-29T00:15:41+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:20:28+00:00"
+  },
+  {
+   "id": "2126831979928879148",
+   "handle": "DYEONG_2",
+   "booths": [
+    "C16"
+   ],
+   "boothNames": [
+    "D!TALE"
+   ],
+   "created": "2026-11-29T00:13:53+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:19:17+00:00"
+  },
+  {
+   "id": "2126825553122783442",
+   "handle": "syukapong",
+   "booths": [
+    "A10"
+   ],
+   "boothNames": [
+    "푸딩파르페"
+   ],
+   "created": "2026-11-28T23:48:21+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:23:40+00:00"
+  },
   {
    "id": "2126813227946577962",
    "handle": "nekogaki0324",
@@ -38,6 +171,24 @@
     "타래(자기 글 답글)"
    ],
    "foundAt": "2026-11-28T23:23:08+00:00"
+  },
+  {
+   "id": "2126809653564903669",
+   "handle": "jangdaehun31310",
+   "booths": [
+    "C26"
+   ],
+   "boothNames": [
+    "뭐든 해봤습니다 털공장"
+   ],
+   "created": "2026-11-28T22:45:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T00:20:36+00:00"
   },
   {
    "id": "2126808376537727045",
