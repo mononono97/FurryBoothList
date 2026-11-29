@@ -1,6 +1,532 @@
 {
- "updatedAt": "2026-11-29T01:25:02+00:00",
+ "updatedAt": "2026-11-29T02:25:26+00:00",
  "posts": [
+  {
+   "id": "2126862276968001792",
+   "handle": "fox_banchan",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "누도브즈"
+   ],
+   "created": "2026-11-29T02:14:16+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:19:12+00:00"
+  },
+  {
+   "id": "2126862110282146299",
+   "handle": "badpawco",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-11-29T02:13:36+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126656050132894164",
+    "handle": "badpawco",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-29T02:17:51+00:00"
+  },
+  {
+   "id": "2126861344976814342",
+   "handle": "mdfurr",
+   "booths": [
+    "C18"
+   ],
+   "boothNames": [
+    "자폭버튼"
+   ],
+   "created": "2026-11-29T02:10:34+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:04+00:00"
+  },
+  {
+   "id": "2126859904569000260",
+   "handle": "art_uza",
+   "booths": [
+    "C13"
+   ],
+   "boothNames": [
+    "간장계란밥"
+   ],
+   "created": "2026-11-29T02:04:51+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:17:48+00:00"
+  },
+  {
+   "id": "2126859080962814040",
+   "handle": "mofuaki_",
+   "booths": [
+    "A41"
+   ],
+   "boothNames": [
+    "MOFUMOFUYA"
+   ],
+   "created": "2026-11-29T02:01:34+00:00",
+   "score": 2,
+   "sensitive": true,
+   "quoted": {
+    "id": "2122197386105954664",
+    "handle": "mofuaki_",
+    "sensitive": true
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:20+00:00"
+  },
+  {
+   "id": "2126858687599800583",
+   "handle": "PaGom1121_",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-29T02:00:00+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:59+00:00"
+  },
+  {
+   "id": "2126858617093816345",
+   "handle": "nekogaki0324",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "GGG: GO GET 'EM, GOAT!"
+   ],
+   "created": "2026-11-29T01:59:44+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:33+00:00"
+  },
+  {
+   "id": "2126858070810874091",
+   "handle": "Spirit_Kimm",
+   "booths": [
+    "C04"
+   ],
+   "boothNames": [
+    "슈퍼래빗프로덕션"
+   ],
+   "created": "2026-11-29T01:57:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:23:13+00:00"
+  },
+  {
+   "id": "2126857414762983436",
+   "handle": "omyuriceart",
+   "booths": [
+    "B03"
+   ],
+   "boothNames": [
+    "Omyurice"
+   ],
+   "created": "2026-11-29T01:54:57+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:52+00:00"
+  },
+  {
+   "id": "2126857386199855280",
+   "handle": "inomu_shiki",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-29T01:54:50+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-29T02:20:09+00:00"
+  },
+  {
+   "id": "2126857113859416289",
+   "handle": "noodogi",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "누도브즈"
+   ],
+   "created": "2026-11-29T01:53:45+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:43+00:00"
+  },
+  {
+   "id": "2126855959750557902",
+   "handle": "RaigoTohdoh",
+   "booths": [
+    "A03"
+   ],
+   "boothNames": [
+    "GYM LIGER"
+   ],
+   "created": "2026-11-29T01:49:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:22:32+00:00"
+  },
+  {
+   "id": "2126855438134350284",
+   "handle": "kigurumikagetsu",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "Kigurumi Kagetsu"
+   ],
+   "created": "2026-11-29T01:47:06+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2125575244572168580",
+    "handle": "kigurumikagetsu",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:20:23+00:00"
+  },
+  {
+   "id": "2126855203882414372",
+   "handle": "Meta_NONE",
+   "booths": [
+    "C08"
+   ],
+   "boothNames": [
+    "High-Fur"
+   ],
+   "created": "2026-11-29T01:46:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:10+00:00"
+  },
+  {
+   "id": "2126853693639426121",
+   "handle": "largo_furry",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-11-29T01:40:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:20:42+00:00"
+  },
+  {
+   "id": "2126853585690616090",
+   "handle": "badpawco",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-11-29T01:39:44+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:17:51+00:00"
+  },
+  {
+   "id": "2126853524088910275",
+   "handle": "rikose",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "RIKOSE"
+   ],
+   "created": "2026-11-29T01:39:29+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:22:38+00:00"
+  },
+  {
+   "id": "2126853226536563001",
+   "handle": "ED_in_FF14",
+   "booths": [
+    "C24"
+   ],
+   "boothNames": [
+    "보즈야 연구소"
+   ],
+   "created": "2026-11-29T01:38:18+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126847523356860673",
+    "handle": "ED_in_FF14",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-29T02:19:04+00:00"
+  },
+  {
+   "id": "2126851978806571199",
+   "handle": "GTDignified",
+   "booths": [
+    "B17"
+   ],
+   "boothNames": [
+    "STUDIO雄虎凛"
+   ],
+   "created": "2026-11-29T01:33:21+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:19:40+00:00"
+  },
+  {
+   "id": "2126851633028149598",
+   "handle": "hanlabong03",
+   "booths": [
+    "A34"
+   ],
+   "boothNames": [
+    "포도당"
+   ],
+   "created": "2026-11-29T01:31:58+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:19:50+00:00"
+  },
+  {
+   "id": "2126850895745065378",
+   "handle": "FurryGintan",
+   "booths": [
+    "A09"
+   ],
+   "boothNames": [
+    "GINTAN STUDIO"
+   ],
+   "created": "2026-11-29T01:29:03+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:19:27+00:00"
+  },
+  {
+   "id": "2126850825167462415",
+   "handle": "Wolf__Duke",
+   "booths": [
+    "C02"
+   ],
+   "boothNames": [
+    "어서오세요, 두바이 쫀득 김메이에!"
+   ],
+   "created": "2026-11-29T01:28:46+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:23:58+00:00"
+  },
+  {
+   "id": "2126850436116431138",
+   "handle": "noway_jin",
+   "booths": [
+    "A30"
+   ],
+   "boothNames": [
+    "FURST SNOW"
+   ],
+   "created": "2026-11-29T01:27:13+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:45+00:00"
+  },
+  {
+   "id": "2126850434564550912",
+   "handle": "OumagaWald",
+   "booths": [
+    "A04"
+   ],
+   "boothNames": [
+    "OUMAGA WALD"
+   ],
+   "created": "2026-11-29T01:27:13+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:21:57+00:00"
+  },
+  {
+   "id": "2126849970653598206",
+   "handle": "anthyutena",
+   "booths": [
+    "C15"
+   ],
+   "boothNames": [
+    "HONEYCOMB"
+   ],
+   "created": "2026-11-29T01:25:22+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:17:45+00:00"
+  },
+  {
+   "id": "2126849604910277038",
+   "handle": "kongzorim",
+   "booths": [
+    "A11-12"
+   ],
+   "boothNames": [
+    "콩자반 김자반"
+   ],
+   "created": "2026-11-29T01:23:55+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:20:30+00:00"
+  },
+  {
+   "id": "2126849504980939017",
+   "handle": "Kokutou_bear",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-29T01:23:31+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:20:28+00:00"
+  },
+  {
+   "id": "2126848867056648342",
+   "handle": "Jerry_5779",
+   "booths": [
+    "C17"
+   ],
+   "boothNames": [
+    "데니가 필요해!!"
+   ],
+   "created": "2026-11-29T01:20:59+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T02:20:16+00:00"
+  },
   {
    "id": "2126848526097539168",
    "handle": "TLJPSi",
