@@ -1,6 +1,86 @@
 {
- "updatedAt": "2026-11-29T13:30:52+00:00",
+ "updatedAt": "2026-11-29T14:32:42+00:00",
  "posts": [
+  {
+   "id": "2127041813005660353",
+   "handle": "qYESp",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "뀨"
+   ],
+   "created": "2026-11-29T14:07:41+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-29T14:28:16+00:00"
+  },
+  {
+   "id": "2127037821798269377",
+   "handle": "minongminong",
+   "booths": [
+    "A29"
+   ],
+   "boothNames": [
+    "해적판 아니고 정발입니다"
+   ],
+   "created": "2026-11-29T13:51:49+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T14:24:46+00:00"
+  },
+  {
+   "id": "2127036297508463058",
+   "handle": "Jerry_5779",
+   "booths": [
+    "C17"
+   ],
+   "boothNames": [
+    "데니가 필요해!!"
+   ],
+   "created": "2026-11-29T13:45:46+00:00",
+   "score": 6,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-29T14:23:18+00:00"
+  },
+  {
+   "id": "2127033969216766375",
+   "handle": "kkugaoo",
+   "booths": [
+    "C30"
+   ],
+   "boothNames": [
+    "PPP2"
+   ],
+   "created": "2026-11-29T13:36:31+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-29T14:23:28+00:00"
+  },
   {
    "id": "2127026225374020030",
    "handle": "milang_313",
@@ -1074,6 +1154,28 @@
     "end": ""
    },
    "foundAt": "2026-11-29T05:23:24+00:00"
+  },
+  {
+   "id": "2126908898246537630",
+   "handle": "MELONCOOKIE_24",
+   "booths": [
+    "C21"
+   ],
+   "boothNames": [
+    "데빌카드 쇼다운!"
+   ],
+   "created": "2026-11-29T05:19:32+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126655167252811825",
+    "handle": "MELONCOOKIE_24",
+    "sensitive": false
+   },
+   "reasons": [
+    "가격"
+   ],
+   "foundAt": "2026-11-29T14:24:22+00:00"
   },
   {
    "id": "2126908348205609446",
