@@ -1,6 +1,623 @@
 {
- "updatedAt": "2026-11-30T08:33:47+00:00",
+ "updatedAt": "2026-11-30T22:38:15+00:00",
  "posts": [
+  {
+   "id": "2127485448440389673",
+   "handle": "noway_jin",
+   "booths": [
+    "A30"
+   ],
+   "boothNames": [
+    "FURST SNOW"
+   ],
+   "created": "2026-11-30T19:30:32+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-30T22:35:15+00:00"
+  },
+  {
+   "id": "2127481054579826788",
+   "handle": "thee1621",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T19:13:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:36:43+00:00"
+  },
+  {
+   "id": "2127471212691681535",
+   "handle": "FurNemB",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-30T18:33:58+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:32:45+00:00"
+  },
+  {
+   "id": "2127447190511771845",
+   "handle": "nowfloating",
+   "booths": [
+    "C30"
+   ],
+   "boothNames": [
+    "PPP2"
+   ],
+   "created": "2026-11-30T16:58:30+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2118643639819923923",
+    "handle": "nowfloating",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:35:17+00:00"
+  },
+  {
+   "id": "2127444003453059449",
+   "handle": "nanimonaitto",
+   "booths": [
+    "C30"
+   ],
+   "boothNames": [
+    "PPP2"
+   ],
+   "created": "2026-11-30T16:45:51+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:35:01+00:00"
+  },
+  {
+   "id": "2127442856017330488",
+   "handle": "kukku_kuu",
+   "booths": [
+    "B18"
+   ],
+   "boothNames": [
+    "天神大砂丘"
+   ],
+   "created": "2026-11-30T16:41:17+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:34:08+00:00"
+  },
+  {
+   "id": "2127435802103992700",
+   "handle": "hanlabong03",
+   "booths": [
+    "A34"
+   ],
+   "boothNames": [
+    "포도당"
+   ],
+   "created": "2026-11-30T16:13:15+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:33:19+00:00"
+  },
+  {
+   "id": "2127431616104656913",
+   "handle": "kkugaoo",
+   "booths": [
+    "C30"
+   ],
+   "boothNames": [
+    "PPP2"
+   ],
+   "created": "2026-11-30T15:56:37+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:33:54+00:00"
+  },
+  {
+   "id": "2127414072694202479",
+   "handle": "dodh5172",
+   "booths": [
+    "A33"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-11-30T14:46:55+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-11-30T22:32:26+00:00"
+  },
+  {
+   "id": "2127409054721187909",
+   "handle": "Neoul_the_sea",
+   "booths": [
+    "A30"
+   ],
+   "boothNames": [
+    "FURST SNOW"
+   ],
+   "created": "2026-11-30T14:26:58+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:35:09+00:00"
+  },
+  {
+   "id": "2127406723740901697",
+   "handle": "dodh5172",
+   "booths": [
+    "A33"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-11-30T14:17:42+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-11-30T22:32:26+00:00"
+  },
+  {
+   "id": "2127406474137850222",
+   "handle": "_Kimroco",
+   "booths": [
+    "A11-12"
+   ],
+   "boothNames": [
+    "콩자반 김자반"
+   ],
+   "created": "2026-11-30T14:16:43+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:31:24+00:00"
+  },
+  {
+   "id": "2127403974781554739",
+   "handle": "pu_couck_",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-11-30T14:06:47+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:35:49+00:00"
+  },
+  {
+   "id": "2127402227438624845",
+   "handle": "Warningblackdog",
+   "booths": [
+    "B12"
+   ],
+   "boothNames": [
+    "Horns&Tails"
+   ],
+   "created": "2026-11-30T13:59:50+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2127312912796856489",
+    "handle": "FURSTCLASS_KR",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:36:59+00:00"
+  },
+  {
+   "id": "2127401734687629611",
+   "handle": "noway_jin",
+   "booths": [
+    "A30"
+   ],
+   "boothNames": [
+    "FURST SNOW"
+   ],
+   "created": "2026-11-30T13:57:53+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:35:15+00:00"
+  },
+  {
+   "id": "2127401094821359713",
+   "handle": "dodh5172",
+   "booths": [
+    "A33"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-11-30T13:55:20+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:32:26+00:00"
+  },
+  {
+   "id": "2127399855702327683",
+   "handle": "PagYaing4167",
+   "booths": [
+    "C25"
+   ],
+   "boothNames": [
+    "거기,게임 좋아하세요?"
+   ],
+   "created": "2026-11-30T13:50:25+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:35:35+00:00"
+  },
+  {
+   "id": "2127396273355665543",
+   "handle": "PagYaing4167",
+   "booths": [
+    "C25"
+   ],
+   "boothNames": [
+    "거기,게임 좋아하세요?"
+   ],
+   "created": "2026-11-30T13:36:11+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:35:35+00:00"
+  },
+  {
+   "id": "2127390386851352690",
+   "handle": "ONST4R",
+   "booths": [
+    "C24"
+   ],
+   "boothNames": [
+    "보즈야 연구소"
+   ],
+   "created": "2026-11-30T13:12:47+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목"
+   ],
+   "foundAt": "2026-11-30T22:35:26+00:00"
+  },
+  {
+   "id": "2127386922649862635",
+   "handle": "Yell0whale",
+   "booths": [
+    "A20"
+   ],
+   "boothNames": [
+    "내가 쓰려고 만든 굿즈"
+   ],
+   "created": "2026-11-30T12:59:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2119011431328919690",
+    "handle": "Yell0whale",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-30T22:37:11+00:00"
+  },
+  {
+   "id": "2127384318746239223",
+   "handle": "Kokutou_bear",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-30T12:48:41+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "품목"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T22:34:02+00:00"
+  },
+  {
+   "id": "2127379784665837851",
+   "handle": "Goyangeg",
+   "booths": [
+    "C11"
+   ],
+   "boothNames": [
+    "퍼리의연인"
+   ],
+   "created": "2026-11-30T12:30:40+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-30T22:33:09+00:00"
+  },
+  {
+   "id": "2127365025694363974",
+   "handle": "ToriS6526",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-11-30T11:32:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:36:48+00:00"
+  },
+  {
+   "id": "2127364985181614143",
+   "handle": "Runk102030",
+   "booths": [
+    "A26"
+   ],
+   "boothNames": [
+    "히잉 형아 꼬리 상점"
+   ],
+   "created": "2026-11-30T11:31:51+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:36:16+00:00"
+  },
+  {
+   "id": "2127350744475160828",
+   "handle": "ED_in_FF14",
+   "booths": [
+    "C24"
+   ],
+   "boothNames": [
+    "보즈야 연구소"
+   ],
+   "created": "2026-11-30T10:35:16+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:32:34+00:00"
+  },
+  {
+   "id": "2127349818679078952",
+   "handle": "gumdangart",
+   "booths": [
+    "B26"
+   ],
+   "boothNames": [
+    "Fur-펙트 게임"
+   ],
+   "created": "2026-11-30T10:31:35+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-30T22:33:14+00:00"
+  },
+  {
+   "id": "2127347882936484203",
+   "handle": "KKULLOOK",
+   "booths": [
+    "A10"
+   ],
+   "boothNames": [
+    "푸딩파르페"
+   ],
+   "created": "2026-11-30T10:23:54+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:34:01+00:00"
+  },
+  {
+   "id": "2127347682620633250",
+   "handle": "fu_o4884",
+   "booths": [
+    "C21"
+   ],
+   "boothNames": [
+    "데빌카드 쇼다운!"
+   ],
+   "created": "2026-11-30T10:23:06+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:32:39+00:00"
+  },
+  {
+   "id": "2127344525517709701",
+   "handle": "KKULLOOK",
+   "booths": [
+    "A10"
+   ],
+   "boothNames": [
+    "푸딩파르페"
+   ],
+   "created": "2026-11-30T10:10:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:34:01+00:00"
+  },
+  {
+   "id": "2127335220676563304",
+   "handle": "ivXair3p",
+   "booths": [
+    "C10"
+   ],
+   "boothNames": [
+    "지금이 절호의 찬스잖아"
+   ],
+   "created": "2026-11-30T09:33:35+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:33:38+00:00"
+  },
+  {
+   "id": "2127318231857999928",
+   "handle": "MELONCOOKIE_24",
+   "booths": [
+    "C21"
+   ],
+   "boothNames": [
+    "데빌카드 쇼다운!"
+   ],
+   "created": "2026-11-30T08:26:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:34:35+00:00"
+  },
   {
    "id": "2127316005248696661",
    "handle": "ideatami",
@@ -241,6 +858,25 @@
    "foundAt": "2026-11-30T08:26:09+00:00"
   },
   {
+   "id": "2127245331276697975",
+   "handle": "nekogaki0324",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "GGG: GO GET 'EM, GOAT!"
+   ],
+   "created": "2026-11-30T03:36:23+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:35:04+00:00"
+  },
+  {
    "id": "2127241234020491528",
    "handle": "Tos_Tos_F_ski",
    "booths": [
@@ -293,6 +929,24 @@
     "이미지"
    ],
    "foundAt": "2026-11-30T08:31:05+00:00"
+  },
+  {
+   "id": "2127229267012657386",
+   "handle": "musou_luf",
+   "booths": [
+    "A01"
+   ],
+   "boothNames": [
+    "BAURWOLF"
+   ],
+   "created": "2026-11-30T02:32:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T22:34:58+00:00"
   },
   {
    "id": "2127227762582978710",
@@ -24999,6 +25653,13 @@
  ],
  "official": [
   {
+   "id": "2127412729711620603",
+   "handle": "FURSTCLASS_KR",
+   "created": "2026-11-30T14:41:34+00:00",
+   "sensitive": false,
+   "foundAt": "2026-11-30T22:37:17+00:00"
+  },
+  {
    "id": "2127312912796856489",
    "handle": "FURSTCLASS_KR",
    "created": "2026-11-30T08:04:56+00:00",
@@ -25416,7 +26077,7 @@
   "2120788470637740264": "2120797130399137896"
  },
  "embedStatus": {
-  "checkedAt": "2026-11-30T08:38:56+00:00",
+  "checkedAt": "2026-11-30T22:44:33+00:00",
   "posts": {
    "2127000819174461636": "sensitive",
    "2126993967439024624": "sensitive",
@@ -25532,7 +26193,10 @@
    "2123651844341936146": "sensitive",
    "2123651025496412178": "sensitive",
    "2123622175081116018": "sensitive",
+   "2123621090572591541": "sensitive",
+   "2123621090572591541:quoted": "sensitive",
    "2123617037708857727:quoted": "sensitive",
+   "2123591144747728963": "sensitive",
    "2123591144747728963:quoted": "sensitive",
    "2123418490459861404": "sensitive",
    "2123403981884117398": "sensitive",
