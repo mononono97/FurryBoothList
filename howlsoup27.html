@@ -888,11 +888,15 @@
     gap:6px;
     flex-wrap:wrap;
   }
+  /* 2026-11-30: 관심 부스 필터 묶음과 선입금 필터 묶음 사이 구분선, 합계 버튼 두 개 */
+  .visit-filter .filter-sep{ flex:0 0 1px; align-self:stretch; background:var(--line); margin:2px 4px; }
+  .money-totals{ display:flex; gap:8px; flex-wrap:wrap; }
   /* 2026-11-30: 목록 위 필터(5개)는 휴대폰에서 두 줄로 꺾이지 않게 옆으로 밀어 보게 함 */
   @media (max-width:600px){
     #visitFilter{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
     #visitFilter::-webkit-scrollbar{ display:none; }
     #notesExtra .budget-total{ max-width:100%; box-sizing:border-box; }
+    #notesExtra .money-totals{ max-width:100%; }
   }
   .visit-filter button{
     appearance:none;
@@ -2314,22 +2318,21 @@
       <button type="button" data-filter="planned"></button>
       <button type="button" data-filter="visited"></button>
       <button type="button" data-filter="memo"></button>
+      <span class="filter-sep" aria-hidden="true"></span>
+      <button type="button" data-filter="pre-mine"></button>
+      <button type="button" data-filter="pre-open"></button>
+      <button type="button" data-filter="pre-closed"></button>
     </div>
-    <button type="button" class="budget-total" id="budgetTotal" aria-haspopup="dialog"></button>
+    <div class="money-totals">
+      <button type="button" class="budget-total" id="budgetTotal" aria-haspopup="dialog"></button>
+      <button type="button" class="budget-total" id="preorderTotal" aria-haspopup="dialog"></button>
+    </div>
   </div>
   <div class="notes-extra" id="updatesExtra" style="display:none;">
     <div class="visit-filter" id="updatesFilter">
       <button type="button" data-filter="all"></button>
       <button type="button" data-filter="mine"></button>
     </div>
-  </div>
-  <div class="notes-extra" id="preorderExtra" style="display:none;">
-    <div class="visit-filter" id="preorderFilter">
-      <button type="button" data-filter="mine"></button>
-      <button type="button" data-filter="open"></button>
-      <button type="button" data-filter="closed"></button>
-    </div>
-    <button type="button" class="budget-total" id="preorderTotal" aria-haspopup="dialog"></button>
   </div>
   <div class="grid" id="grid"></div>
   <div class="map-grid" id="mapGrid" style="display:none;"></div>
@@ -2450,7 +2453,9 @@ let widgetsLoaded = false;
 // 목록(전체·A·B·C) 위 필터 (2026-11-30: 관심 부스 탭을 없애고 기본 목록에 합침, 사용자 요청)
 // "everything"(모든 부스) | "mine"(관심 부스: 메모·방문·예산·쓴 돈·우선순위 중 하나라도 있음)
 // | "planned"(방문 예정) | "visited"(방문 완료) | "memo"(메모 있음). 지금 보는 구역 안에서 걸림.
-const LIST_FILTERS = ["everything", "mine", "planned", "visited", "memo"];
+// 2026-11-30: 선입금 탭도 합침 → "pre-mine"(내 선입금) | "pre-open"(선입금 진행 중) | "pre-closed"(선입금 끝남)
+const LIST_FILTERS = ["everything", "mine", "planned", "visited", "memo", "pre-mine", "pre-open", "pre-closed"];
+const PREORDER_LIST_FILTERS = { "pre-mine": "mine", "pre-open": "open", "pre-closed": "closed" };
 const LIST_FILTER_KEY = `${STORAGE_PREFIX}-list-filter`;
 let listFilter = "everything";
 try {
@@ -2465,6 +2470,18 @@ if(currentRow === "NOTES"){
   currentRow = "ALL";
   try { localStorage.setItem(CURRENT_ROW_KEY, "ALL"); localStorage.setItem(LIST_FILTER_KEY, listFilter); } catch {}
 }
+// 예전 선입금 탭을 보던 상태로 들어오면 "전체 + 그때 고른 선입금 구역"으로 엶 (선입금 탭은 2026-11-30에 없앰)
+if(currentRow === "PREORDER"){
+  let old = null;
+  try { old = localStorage.getItem(`${STORAGE_PREFIX}-preorder-filter`); } catch {}
+  listFilter = ["open", "closed"].includes(old) ? "pre-" + old : "pre-mine";
+  currentRow = "ALL";
+  try { localStorage.setItem(CURRENT_ROW_KEY, "ALL"); localStorage.setItem(LIST_FILTER_KEY, listFilter); } catch {}
+}
+// 지금 선입금 필터(내 선입금·진행 중·끝남)가 걸린 목록을 보는 중인지
+function isPreorderListActive(){
+  return isBoothListRow() && !!PREORDER_LIST_FILTERS[listFilter];
+}
 // 관심 부스로 치는 부스 id (선입금만 있는 부스는 넣지 않음 — 예전 관심 부스 탭과 같은 기준)
 function trackedBoothIds(){
   return new Set([notes, visitStatus, budgets, spent, priority].flatMap(o => Object.keys(o)));
@@ -2474,15 +2491,10 @@ function isBoothListRow(){
   return currentRow === "ALL" || ALL_ROWS.includes(currentRow);
 }
 
-// 선입금 탭 구역: "mine"(내 선입금 정보) | "open"(선입금 진행 중) | "closed"(선입금 끝남) (2026-11-15 사용자 요청)
-// 고른 구역을 기억함. 처음이면 내 선입금이 있을 때 "내 선입금 정보", 없으면 "선입금 진행 중"으로 시작(renderGrid 에서 정함)
-const PREORDER_FILTER_KEY = `${STORAGE_PREFIX}-preorder-filter`;
-let preorderFilter = null;
+// 선입금 구역: "mine"(내 선입금 정보) | "open"(선입금 진행 중) | "closed"(선입금 끝남) (2026-11-15 사용자 요청)
+// 2026-11-30부터는 따로 저장하지 않고 목록 위 필터(listFilter "pre-*")에서 renderGrid 가 정함
+let preorderFilter = "mine";
 let preorderNotices = {};   // renderGrid 에서 boothPreorderNotices() 로 채움
-try {
-  const f = localStorage.getItem(PREORDER_FILTER_KEY);
-  if(["mine", "open", "closed"].includes(f)) preorderFilter = f;
-} catch {}
 
 // 검색: 부스명·부스 번호·부스원 이름·X 아이디에 검색어가 들어 있으면 맞음 (목록과 배치도 강조에 같이 씀)
 function boothMatchesQuery(b, query){
@@ -2703,6 +2715,12 @@ const I18N = {
     filterEverything: "모든 부스",
     filterMine: "관심 부스",
     filterMineCount: "관심 부스 {n}",
+    filterPreMine: "내 선입금",
+    filterPreMineCount: "내 선입금 {n}",
+    filterPreOpen: "선입금 진행 중",
+    filterPreOpenCount: "선입금 진행 중 {n}",
+    filterPreClosed: "선입금 끝남",
+    filterPreClosedCount: "선입금 끝남 {n}",
     memoCount: "메모를 적은 부스 {n}개",
     plannedCount: "방문 예정 부스 {n}개",
     visitedCount: "방문 완료 부스 {n}개",
@@ -2981,6 +2999,12 @@ const I18N = {
     filterEverything: "All booths",
     filterMine: "My Booths",
     filterMineCount: "My Booths {n}",
+    filterPreMine: "My pre-orders",
+    filterPreMineCount: "My pre-orders {n}",
+    filterPreOpen: "Pre-orders open",
+    filterPreOpenCount: "Pre-orders open {n}",
+    filterPreClosed: "Pre-orders closed",
+    filterPreClosedCount: "Pre-orders closed {n}",
     memoCount: "{n} booths with notes",
     plannedCount: "{n} booths planned",
     visitedCount: "{n} booths visited",
@@ -3259,6 +3283,12 @@ const I18N = {
     filterEverything: "すべてのブース",
     filterMine: "気になるブース",
     filterMineCount: "気になるブース {n}",
+    filterPreMine: "自分の事前通販",
+    filterPreMineCount: "自分の事前通販 {n}",
+    filterPreOpen: "事前通販 受付中",
+    filterPreOpenCount: "事前通販 受付中 {n}",
+    filterPreClosed: "事前通販 受付終了",
+    filterPreClosedCount: "事前通販 受付終了 {n}",
     memoCount: "メモを書いたブース {n}件",
     plannedCount: "訪問予定のブース {n}件",
     visitedCount: "訪問済みのブース {n}件",
@@ -4111,7 +4141,10 @@ function myPreorderBoothIds(){
 function updatePreorderTotalDisplay(){
   const el = document.getElementById("preorderTotal");
   if(!el) return;
-  el.textContent = t("preorderTotalBtn", { amount: formatWon(getPreorderTotal(myPreorderBoothIds())) });
+  const ids = myPreorderBoothIds();
+  // 2026-11-30: 기본 목록 위에 놓이면서, 적은 선입금이 없으면 버튼을 숨김
+  el.style.display = ids.length ? "" : "none";
+  el.textContent = t("preorderTotalBtn", { amount: formatWon(getPreorderTotal(ids)) });
 }
 
 /* ---------- 금액 내역 창 (2026-11-23 사용자 요청) ----------
@@ -4985,12 +5018,12 @@ function renderNav(){
     mineBtn.textContent = mineCount ? t("filterMineCount", { n: mineCount }) : t("filterMine");
   }
 
-  const preorderCount = Object.keys(preorders).filter(id => BOOTH_IDS.has(id)).length;
-  const preorderBtn = document.createElement("button");
-  preorderBtn.textContent = preorderCount ? t("preorderBtnCount", { n: preorderCount }) : t("preorderBtn");
-  if(currentRow === "PREORDER") preorderBtn.classList.add("active");
-  preorderBtn.addEventListener("click", () => goToRow("PREORDER"));
-  tabNav.appendChild(preorderBtn);
+  // 선입금 탭도 2026-11-30에 없앰(목록 위 "내 선입금 / 선입금 진행 중 / 선입금 끝남" 필터로 합침)
+  const preMineBtn = document.querySelector('#visitFilter button[data-filter="pre-mine"]');
+  if(preMineBtn){
+    const preorderCount = Object.keys(preorders).filter(id => BOOTH_IDS.has(id)).length;
+    preMineBtn.textContent = preorderCount ? t("filterPreMineCount", { n: preorderCount }) : t("filterPreMine");
+  }
 
   const updatesBtn = document.createElement("button");
   updatesBtn.textContent = t("updatesBtn");
@@ -5125,7 +5158,7 @@ function loadBoothPostsDoc(){
         localStorage.setItem(BOOTH_POSTS_FETCHED_AT_KEY, String(Date.now()));
       } catch {}
       approvedBoothPosts = approved;
-      if(currentRow === "UPDATES" || currentRow === "PREORDER") renderGrid();
+      if(currentRow === "UPDATES" || isBoothListRow()) renderGrid();   // 목록 위 선입금 진행 중·끝남 개수도 맞춤
       else renderNav();   // 최근 갱신 탭 버튼의 새 글 점
       return { approved, official };
     })
@@ -5358,7 +5391,7 @@ function buildBoothPosts(booth, onShown){
       .filter(id => approved[id] && approved[id].booth === booth.id)
       .sort(newestPostFirst);
     // 선입금 탭에서 열면 선입금 글을 맨 위로 (나머지는 최신순 그대로, 2026-11-15)
-    if(currentRow === "PREORDER") ids.sort((a, b) => !!preorderMeta(approved[b]) - !!preorderMeta(approved[a]));
+    if(isPreorderListActive()) ids.sort((a, b) => !!preorderMeta(approved[b]) - !!preorderMeta(approved[a]));
     if(!ids.length || !box.isConnected) return;
     box.hidden = false;
     if(onShown) onShown();
@@ -5590,7 +5623,6 @@ function renderGrid(){
   // 배치도 위치 찾기 강조는 배치도 탭을 떠나면 끝냄
   if(!isMapView) mapLocateId = null;
   document.getElementById("updatesExtra").style.display = currentRow === "UPDATES" ? "flex" : "none";
-  document.getElementById("preorderExtra").style.display = currentRow === "PREORDER" ? "flex" : "none";
   updatePreorderTotalDisplay();
 
   if(isTimetableView){
@@ -5630,14 +5662,16 @@ function renderGrid(){
   document.getElementById("sortPriorityBtn").classList.toggle("active", sortByPriority);
 
   const isListRow = isBoothListRow();
-  const isNotesView = isListRow && listFilter !== "everything";   // 관심 부스 계열 필터가 걸린 목록
+  // 선입금 필터(2026-11-30, 예전 선입금 탭)가 걸린 목록이면 isPreorderView. 카드 모양·누르면 열리는 상세가 선입금용
+  const isPreorderView = isListRow && !!PREORDER_LIST_FILTERS[listFilter];
+  if(isPreorderView) preorderFilter = PREORDER_LIST_FILTERS[listFilter];
+  const isNotesView = isListRow && listFilter !== "everything" && !isPreorderView;   // 관심 부스 계열 필터가 걸린 목록
   const isAllView = currentRow === "ALL";
   const isUpdatesView = currentRow === "UPDATES";
-  const isPreorderView = currentRow === "PREORDER";
   const isMemoOnly = isNotesView && listFilter === "memo";
   // 최근 갱신 탭은 글이 올라온 순서가 중요해서 우선순위 정렬을 쓰지 않음
   if(isUpdatesView) document.getElementById("sortPriorityBtn").style.display = "none";
-  window.__nuLetter(isPreorderView ? t("preorderBtn") : isAllView ? t("allBtn") : isUpdatesView ? t("updatesBtn") : currentRow, isPreorderView || isAllView || isUpdatesView);
+  window.__nuLetter(isAllView ? t("allBtn") : isUpdatesView ? t("updatesBtn") : currentRow, isAllView || isUpdatesView);
   document.getElementById("notesExtra").style.display = isListRow ? "flex" : "none";
   updateBudgetTotalDisplay();
 
@@ -5657,30 +5691,6 @@ function renderGrid(){
     document.querySelectorAll("#updatesFilter button").forEach(btn => {
       btn.classList.toggle("active", (btn.dataset.filter === "mine") === updatesMineOnly);
     });
-  } else if(isPreorderView){
-    // 세 구역: 내 선입금 정보(내가 적은 선입금) / 선입금 진행 중 / 선입금 끝남(작가 선입금 글 기준) (2026-11-15)
-    loadApprovedBoothPosts();
-    preorderNotices = boothPreorderNotices();
-    const mine = BOOTHS.filter(b => getPreorder(b.id));
-    const open = BOOTHS.filter(b => preorderNotices[b.id] && preorderNotices[b.id].status === "open");
-    const closed = BOOTHS.filter(b => preorderNotices[b.id] && preorderNotices[b.id].status === "closed");
-    if(!preorderFilter) preorderFilter = mine.length ? "mine" : "open";
-    const counts = { mine: mine.length, open: open.length, closed: closed.length };
-    const labelKeys = { mine: "preorderFilterMine", open: "preorderFilterOpen", closed: "preorderFilterClosed" };
-    document.querySelectorAll("#preorderFilter button").forEach(btn => {
-      btn.textContent = t(labelKeys[btn.dataset.filter], { n: counts[btn.dataset.filter] });
-      btn.classList.toggle("active", btn.dataset.filter === preorderFilter);
-    });
-    if(preorderFilter === "open"){
-      // 마감이 가까운 순(마감일이 없는 글은 뒤로, 예정인 글은 그 뒤)
-      const key = b => { const m = preorderNotices[b.id].main; return m.status === "upcoming" ? "2" + m.start : "1" + (m.end || "9999-99-99"); };
-      list = open.slice().sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
-    } else if(preorderFilter === "closed"){
-      // 최근에 끝난 순
-      list = closed.slice().sort((a, b) => preorderNotices[a.id].main.end < preorderNotices[b.id].main.end ? 1 : -1);
-    } else {
-      list = mine;
-    }
   } else if(isAllView){
     list = BOOTHS;
   } else {
@@ -5688,6 +5698,29 @@ function renderGrid(){
   }
 
   if(isListRow){
+    // 선입금 진행 중·끝남 개수(사이트 전체, 작가 선입금 글 기준). 글 목록은 캐시를 쓰고, 새로 받으면 다시 그림
+    loadApprovedBoothPosts();
+    preorderNotices = boothPreorderNotices();
+    const noticeCount = status => BOOTHS.filter(b => preorderNotices[b.id] && preorderNotices[b.id].status === status).length;
+    [["pre-open", "filterPreOpen", noticeCount("open")], ["pre-closed", "filterPreClosed", noticeCount("closed")]].forEach(([f, key, n]) => {
+      const btn = document.querySelector(`#visitFilter button[data-filter="${f}"]`);
+      if(btn) btn.textContent = n ? t(key + "Count", { n }) : t(key);
+    });
+    if(isPreorderView){
+      // 선입금 세 구역(예전 선입금 탭, 2026-11-15)을 지금 보는 구역 안에서 거름
+      if(preorderFilter === "open"){
+        // 마감이 가까운 순(마감일이 없는 글은 뒤로, 예정인 글은 그 뒤)
+        const key = b => { const m = preorderNotices[b.id].main; return m.status === "upcoming" ? "2" + m.start : "1" + (m.end || "9999-99-99"); };
+        list = list.filter(b => preorderNotices[b.id] && preorderNotices[b.id].status === "open")
+          .sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0);
+      } else if(preorderFilter === "closed"){
+        // 최근에 끝난 순
+        list = list.filter(b => preorderNotices[b.id] && preorderNotices[b.id].status === "closed")
+          .sort((a, b) => preorderNotices[a.id].main.end < preorderNotices[b.id].main.end ? 1 : -1);
+      } else {
+        list = list.filter(b => getPreorder(b.id));
+      }
+    }
     // 목록 위 필터: 지금 보는 구역(전체·A·B·C) 안에서 거름 (예전 관심 부스 탭 기능, 2026-11-30)
     if(isNotesView){
       const trackedIds = trackedBoothIds();
@@ -5702,6 +5735,15 @@ function renderGrid(){
     document.querySelectorAll("#visitFilter button").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.filter === listFilter);
     });
+    // 휴대폰에서 필터 줄이 옆으로 밀릴 때, 고른 필터가 가려져 있으면 보이는 곳으로 밀어 둠
+    const filterRow = document.getElementById("visitFilter");
+    const activeFilter = filterRow.querySelector("button.active");
+    if(activeFilter && filterRow.scrollWidth > filterRow.clientWidth){
+      const rowRect = filterRow.getBoundingClientRect(), btnRect = activeFilter.getBoundingClientRect();
+      if(btnRect.left < rowRect.left || btnRect.right > rowRect.right - 24){
+        filterRow.scrollLeft += btnRect.left - rowRect.left - 12;
+      }
+    }
   }
 
   if(currentQuery) list = list.filter(b => boothMatchesQuery(b, currentQuery));
@@ -6799,7 +6841,7 @@ function fillBoothActions(content, booth){
     }
     syncPreorderButton();
     renderNav();
-    if(currentRow === "PREORDER") renderGrid();
+    if(isPreorderListActive()) renderGrid();
     if(currentRow === "MAP") renderMapView();
   });
   content.appendChild(visitBox);
@@ -6954,7 +6996,7 @@ function openPreorderModal(boothId){
 // 모달에서는 부스 정보 아래, PC 펼침 상세에서는 오른쪽 칸.
 function fillPreorderActions(content, booth){
   const refreshPreorderTab = () => {
-    if(currentRow === "PREORDER") renderGrid();
+    if(isPreorderListActive()) renderGrid();
     if(currentRow === "MAP") renderMapView();
   };
 
@@ -7475,14 +7517,6 @@ document.getElementById("visitFilter").addEventListener("click", (e) => {
   closeInlineDetail();
   renderGrid();
   scrollToListTop();
-});
-document.getElementById("preorderFilter").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-filter]");
-  if(!btn) return;
-  preorderFilter = btn.dataset.filter;
-  try { localStorage.setItem(PREORDER_FILTER_KEY, preorderFilter); } catch {}
-  closeInlineDetail();
-  renderGrid();
 });
 document.getElementById("updatesFilter").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-filter]");
