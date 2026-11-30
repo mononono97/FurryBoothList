@@ -1,15 +1,13 @@
 /* =========================================================================
-   하울수프 27 부스 조회 페이지 디자인 시안(/howlsoup) 전용 스타일 (2026-11-30)
-   howlsoup.html 이 기존 index.html 을 그대로 불러온 뒤 이 파일만 덧붙임.
-   기능·HTML·JS 는 바꾸지 않고 겉모습(색 변수와 모양)만 덮어씀.
-   모든 규칙은 html[data-hs] 아래에만 걸리므로 기존 화면(/)과 /newui 에는 영향이 없음.
+   하울수프 27 부스 목록(/howlsoup27, howlsoup27.html) 디자인 "컨페티 팝" (2026-11-30, 사용자가 확정)
+   howlsoup27.html 의 <html data-hs="a"> 에만 걸림. 기존 화면(/)과 /newui 에는 영향이 없음.
+   기존 화면의 색 변수(--paper, --card-bg, --chip-*, --panel-*, --map-* …)를 덮어쓰고 카드·탭·머리 모양을 바꿈.
 
    색은 공식 X 계정(@HowlSoup) 프로필 배너·포스터에서 뽑음:
      남색 #444894(로고)  하늘 #5CA0C8  분홍 #DC607C  주황 #E8A850  초록 #4CAC58
    글자에 쓸 때는 흰 바탕 대비(4.5:1)를 맞추려고 조금 진하게 씀(--hs-*-ink).
 
    A 컨페티 팝 (html[data-hs="a"]) : 키 비주얼처럼 흰 바탕 + 색종이 조각, 굵은 남색 테두리의 스티커 카드
-   B 블루 티켓 (html[data-hs="b"]) : 공지 이미지처럼 파란 그라데이션 띠 + 반짝이 별, 티켓 모양 카드
    ========================================================================= */
 
 /* ---------- 0. 공통 팔레트 ---------- */
@@ -183,159 +181,6 @@ html[data-hs="a"][data-theme="dark"]{
 }
 
 /* =========================================================================
-   B. 블루 티켓 — 색 변수
-   ========================================================================= */
-html[data-hs="b"]{
-  --hs-royal:#2b55d6;
-  --hs-royal-deep:#1c3aa6;
-  --hs-cover:linear-gradient(135deg,#3463e6 0%,#2448c2 55%,#1c3aa6 100%);
-  --hs-cover-ink:#ffffff;
-  --hs-cover-sub:#d6e0ff;
-  --hs-outline:#2448c2;
-  --hs-blk-a:var(--hs-pink-ink);
-  --hs-blk-b:#2448c2;
-  --hs-blk-c:var(--hs-green-ink);
-  --hs-blk-ink:#ffffff;
-  --hs-focus:#2448c2;
-
-  --paper:#eef2fd;
-  --ink:#16224f;
-  --text-2:#3d4a7c;
-  --muted:#5c6896;
-  --line:#d3dbf3;
-  --card-bg:#ffffff;
-  --hover-tint:#e6ecfc;
-  --moss:#2448c2;
-  --clay:var(--hs-pink-ink);
-  --accent:#2448c2;
-
-  --header-bg:#eef2fd;
-  --header-fg:var(--ink);
-  --header-sub:#d6e0ff;
-  --header-border:0;
-  --chip-bg:#ffffff;
-  --chip-border:#d3dbf3;
-  --chip-hover:#e6ecfc;
-  --chip-active-bg:#2448c2;
-  --chip-active-fg:#ffffff;
-  --chip-active-glow:0 6px 14px -6px rgba(36,72,194,.6);
-  --chip-radius:12px;
-  --search-bg:#ffffff;
-  --search-border:#c5d0f0;
-  --search-ph:#7480ab;
-
-  --card-border:transparent;
-  --card-border-hover:transparent;
-  --card-radius:14px;
-  --card-shadow:0 1px 2px rgba(22,34,79,.06), 0 6px 18px -8px rgba(22,34,79,.18);
-  --card-shadow-hover:0 2px 4px rgba(22,34,79,.08), 0 16px 30px -10px rgba(36,72,194,.35);
-  --id-color:#2448c2;
-  --id-bg:#e6ecfc;
-  --big-letter:#2448c2;
-  --heading-rule:transparent;
-  --pill-active-bg:#2448c2;
-  --pill-active-fg:#ffffff;
-  --note-bg:#fdeef2;
-  --planned-bg:#fff4dc;
-  --visited-bg:#e6f5e8;
-
-  --panel:#ffffff;
-  --panel-2:#eef2fd;
-  --panel-border:#d3dbf3;
-  --on-panel:#16224f;
-  --on-panel-dim:#5c6896;
-  --moss-light:#2448c2;
-  --panel-line:#c5d0f0;
-  --panel-divider:#e1e7f8;
-  --panel-field:#ffffff;
-  --panel-hover:#eef2fd;
-  --panel-shadow:rgba(22,34,79,.25);
-  --scroll-thumb:#b6c3ec;
-  --scroll-thumb-hover:#8497d6;
-  --thumb-bg:#e6ecfc;
-
-  --map-wall:#2448c2;
-  --map-booth-a:var(--hs-pink-ink);
-  --map-booth-bc:#2448c2;
-  --map-zone-a:#fbeef1;
-  --map-zone-bc:#e6ecfc;
-  --map-stage:#2448c2;
-  --map-pill-dark:#2448c2;
-}
-html[data-hs="b"][data-theme="dark"]{
-  --hs-cover:linear-gradient(135deg,#1f3a9e 0%,#162b7a 55%,#0f1f5c 100%);
-  --hs-cover-sub:#b9c8f7;
-  --hs-outline:#7d98ff;
-  --hs-blk-a:#f07f99;
-  --hs-blk-b:#7d98ff;
-  --hs-blk-c:#6cc879;
-  --hs-blk-ink:#0c1433;
-  --hs-focus:#7d98ff;
-  --hs-pink-ink:#f07f99;
-  --hs-green-ink:#6cc879;
-  --hs-orange-ink:#f0bd6e;
-
-  --paper:#0c1433;
-  --ink:#eef2ff;
-  --text-2:#c2cbef;
-  --muted:#97a3d2;
-  --line:#22305f;
-  --card-bg:#15204a;
-  --hover-tint:#1c2a5c;
-  --moss:#7d98ff;
-  --clay:#f07f99;
-  --accent:#7d98ff;
-
-  --header-bg:#0c1433;
-  --header-fg:#eef2ff;
-  --chip-bg:#15204a;
-  --chip-border:#2a3a72;
-  --chip-hover:#1c2a5c;
-  --chip-active-bg:#7d98ff;
-  --chip-active-fg:#0c1433;
-  --chip-active-glow:0 6px 16px -6px rgba(125,152,255,.6);
-  --search-bg:#15204a;
-  --search-border:#2a3a72;
-  --search-ph:#97a3d2;
-
-  --card-shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 20px -10px rgba(0,0,0,.6);
-  --card-shadow-hover:0 2px 4px rgba(0,0,0,.3), 0 16px 30px -10px rgba(125,152,255,.35);
-  --id-color:#bccaff;
-  --id-bg:#22305f;
-  --big-letter:#7d98ff;
-  --pill-active-bg:#7d98ff;
-  --pill-active-fg:#0c1433;
-  --note-bg:#33203f;
-  --planned-bg:#33301f;
-  --visited-bg:#173528;
-
-  --panel:#15204a;
-  --panel-2:#1c2a5c;
-  --panel-border:#2a3a72;
-  --on-panel:#eef2ff;
-  --on-panel-dim:#b9c4ec;
-  --moss-light:#a5b8ff;
-  --panel-line:#34467f;
-  --panel-divider:#22305f;
-  --panel-field:#0c1433;
-  --panel-hover:#1c2a5c;
-  --panel-shadow:rgba(0,0,0,.6);
-  --scroll-thumb:#2f3f7a;
-  --scroll-thumb-hover:#4b5ea8;
-  --thumb-bg:#1c2a5c;
-
-  --map-wall:#7d98ff;
-  --map-booth-a:#f07f99;
-  --map-booth-bc:#7d98ff;
-  --map-zone-a:#2a1f44;
-  --map-zone-bc:#18265a;
-  --map-stage:#7d98ff;
-  --map-stage-fg:#0c1433;
-  --map-pill-dark:#7d98ff;
-  --map-pill-fg:#0c1433;
-}
-
-/* =========================================================================
    1. 공통 바탕
    ========================================================================= */
 html[data-hs]{ background:var(--paper); }
@@ -500,22 +345,6 @@ html[data-hs] .settings-btn .nu-icon{ width:20px; height:20px; }
 html[data-hs] .weather-icon .nu-icon{ width:34px; height:34px; stroke-width:1.5; vertical-align:0; color:var(--ink); }
 html[data-hs] .weather-hum .nu-icon{ width:13px; height:13px; margin-right:3px; vertical-align:-2px; }
 
-/* 시안 고르기 버튼(오른쪽 아래) */
-.hs-switch{
-  position:fixed; right:16px; bottom:16px; z-index:400;
-  display:flex; gap:2px; padding:3px;
-  border-radius:999px;
-  background:var(--ink);
-  box-shadow:0 8px 22px -8px rgba(0,0,0,.5);
-  font:700 12.5px/1 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-}
-.hs-switch a{
-  display:inline-flex; align-items:center; height:30px; padding:0 12px;
-  border-radius:999px; color:var(--paper); text-decoration:none; opacity:.75;
-}
-.hs-switch a:hover{ opacity:1; }
-.hs-switch a[aria-current]{ background:var(--paper); color:var(--ink); opacity:1; }
-html.modal-open .hs-switch{ display:none; }
 
 /* =========================================================================
    A. 컨페티 팝 — 모양
@@ -591,72 +420,6 @@ html[data-hs="a"] .booth-inline{ border:2px solid var(--hs-outline); box-shadow:
 html[data-hs="a"] .booth-inline::before{ background:var(--card-bg); border-color:var(--hs-outline); border-width:2px; }
 
 /* =========================================================================
-   B. 블루 티켓 — 모양
-   ========================================================================= */
-/* 머리 띠: 파란 그라데이션 + 망점 + 반짝이 별·발자국(공지 이미지 모티프) */
-html[data-hs="b"] .top-inner::before{
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='120' viewBox='0 0 420 120'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M60 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' opacity='.55'/%3E%3Cpath d='M300 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' opacity='.5'/%3E%3Cpath d='M190 20l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z' opacity='.6'/%3E%3Cpath d='M396 24l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4z' opacity='.45'/%3E%3Cg opacity='.14' transform='translate(118 72) rotate(-18)'%3E%3Cellipse cx='12' cy='15.5' rx='5.2' ry='4.4'/%3E%3Cellipse cx='5.6' cy='9.6' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.6' cy='5.6' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.4' cy='5.6' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.4' cy='9.6' rx='2.1' ry='2.6'/%3E%3C/g%3E%3Cg opacity='.12' transform='translate(352 82) rotate(14) scale(1.3)'%3E%3Cellipse cx='12' cy='15.5' rx='5.2' ry='4.4'/%3E%3Cellipse cx='5.6' cy='9.6' rx='2.1' ry='2.6'/%3E%3Cellipse cx='9.6' cy='5.6' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.4' cy='5.6' rx='2.1' ry='2.7'/%3E%3Cellipse cx='18.4' cy='9.6' rx='2.1' ry='2.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/420px 120px,
-    radial-gradient(rgba(255,255,255,.13) 1.2px, transparent 1.4px) 0 0/9px 9px,
-    var(--hs-cover);
-}
-/* 흰 글자 로고에 남색 테두리(공지 이미지의 로고 처리) */
-html[data-hs="b"] .hs-logo{
-  color:#ffffff;
-  filter:drop-shadow(0 0 0 #1c2a7a) drop-shadow(1.5px 0 0 #1c2a7a) drop-shadow(-1.5px 0 0 #1c2a7a) drop-shadow(0 1.5px 0 #1c2a7a) drop-shadow(0 -1.5px 0 #1c2a7a) drop-shadow(0 3px 0 rgba(10,20,70,.35));
-}
-html[data-hs="b"] .header-btn,
-html[data-hs="b"] .settings-btn{
-  background:rgba(255,255,255,.12);
-  border:1px solid rgba(255,255,255,.5);
-  color:#ffffff;
-}
-html[data-hs="b"] .header-btn:hover,
-html[data-hs="b"] .settings-btn:hover{ background:rgba(255,255,255,.22); }
-html[data-hs="b"] .header-btn:focus-visible,
-html[data-hs="b"] .settings-btn:focus-visible{ outline-color:#fff; }
-
-/* 블록 탭: 하나로 붙은 버튼 묶음(세그먼트) */
-html[data-hs="b"] nav.rows{ gap:0; background:var(--card-bg); padding:4px; border-radius:14px; box-shadow:var(--card-shadow); width:max-content; max-width:100%; }
-html[data-hs="b"] nav.rows button{ border:0; border-radius:10px; height:34px; min-width:44px; background:transparent; }
-html[data-hs="b"] nav.rows button:first-child{ padding:0 14px; }
-html[data-hs="b"] nav.rows button:nth-child(2).active{ background:var(--hs-blk-a); color:var(--hs-blk-ink); }
-html[data-hs="b"] nav.rows button:nth-child(3).active{ background:var(--hs-blk-b); color:var(--hs-blk-ink); }
-html[data-hs="b"] nav.rows button:nth-child(4).active{ background:var(--hs-blk-c); color:var(--hs-blk-ink); }
-html[data-hs="b"] .tab-group button{ border:1px solid var(--chip-border); }
-html[data-hs="b"] .search-box{ border-radius:12px; }
-
-/* 티켓 카드: 부스컷(위)과 글자(아래) 사이에 점선 + 양옆 반달 홈 */
-html[data-hs="b"] .booth{ padding:0 0 12px; overflow:visible; }
-html[data-hs="b"] .booth .cut-thumb{ margin:0; border-radius:14px 14px 0 0; }
-html[data-hs="b"] .booth .avatar-wrap{ margin:16px auto 14px; }
-html[data-hs="b"] .booth .id{
-  margin:12px 12px 4px;
-  padding:3px 8px;
-  border-radius:6px;
-  background:color-mix(in srgb, var(--blk) 14%, var(--card-bg));
-  color:var(--blk);
-}
-html[data-hs="b"] .booth .circle-name,
-html[data-hs="b"] .booth .rep-name,
-html[data-hs="b"] .booth .updated-on,
-html[data-hs="b"] .booth .money-line,
-html[data-hs="b"] .booth .preorder-period,
-html[data-hs="b"] .booth .preorder-mine,
-html[data-hs="b"] .booth .preorder-line{ padding:0 12px; }
-/* 양옆 반달 홈: 부스컷 아래 점선 높이쯤에 바탕색 동그라미를 그려 티켓처럼 */
-html[data-hs="b"] .booth{ background-image:radial-gradient(circle at 0 var(--hs-notch-y, 72%), var(--paper) 7px, transparent 7.5px), radial-gradient(circle at 100% var(--hs-notch-y, 72%), var(--paper) 7px, transparent 7.5px); }
-/* 점선: 부스 번호 줄 위 */
-html[data-hs="b"] .booth .cut-thumb{ border-bottom:2px dashed var(--line); }
-html[data-hs="b"] .booth:hover{ transform:translateY(-3px); }
-html[data-hs="b"] .booth.has-note{ background-color:var(--note-bg); box-shadow:var(--card-shadow), inset 0 0 0 2px var(--clay); }
-html[data-hs="b"] .booth.visit-planned{ background-color:var(--planned-bg); box-shadow:var(--card-shadow), inset 0 0 0 2px #c99a1f; }
-html[data-hs="b"] .booth.visit-visited{ background-color:var(--visited-bg); box-shadow:var(--card-shadow), inset 0 0 0 2px #3f7a33; }
-html[data-hs="b"] .booth.detail-open{ box-shadow:var(--card-shadow-hover), inset 0 -4px 0 var(--blk); }
-html[data-hs="b"] .memo-flag{ top:8px; right:8px; }
-html[data-hs="b"] .booth-inline{ border:0; border-top:4px solid var(--accent); box-shadow:var(--card-shadow-hover); }
-
-/* =========================================================================
    휴대폰
    ========================================================================= */
 @media (max-width:700px){
@@ -667,8 +430,6 @@ html[data-hs="b"] .booth-inline{ border:0; border-top:4px solid var(--accent); b
   html[data-hs="a"] .brand{ padding:5px 12px 5px 8px; }
   html[data-hs] nav.rows{ margin-top:2px; }
   html[data-hs="a"] nav.rows button{ height:34px; min-width:38px; }
-  html[data-hs="b"] nav.rows{ padding:3px; }
-  html[data-hs="b"] nav.rows button{ height:30px; min-width:36px; }
   html[data-hs] .search-box{ height:36px; }
   html[data-hs] .search-box input{ width:100%; font-size:16px; }
   html[data-hs] .row-heading .big-letter{ font-size:44px; }
@@ -677,22 +438,11 @@ html[data-hs="b"] .booth-inline{ border:0; border-top:4px solid var(--accent); b
   html[data-hs="a"] .booth{ padding:5px 5px 9px; border-radius:12px; box-shadow:3px 3px 0 var(--blk); }
   html[data-hs="a"] .booth:hover{ box-shadow:4px 4px 0 var(--blk); }
   html[data-hs] .booth .cut-thumb{ border-radius:8px; }
-  html[data-hs="b"] .booth .cut-thumb{ border-radius:12px 12px 0 0; }
   html[data-hs] .booth .id{ font-size:10.5px; }
   html[data-hs="a"] .booth .id{ padding:2px 6px; }
-  html[data-hs="b"] .booth .id{ margin:9px 7px 3px; padding:2px 6px; }
-  html[data-hs="b"] .booth .circle-name,
-  html[data-hs="b"] .booth .rep-name,
-  html[data-hs="b"] .booth .updated-on,
-  html[data-hs="b"] .booth .money-line,
-  html[data-hs="b"] .booth .preorder-period,
-  html[data-hs="b"] .booth .preorder-mine,
-  html[data-hs="b"] .booth .preorder-line{ padding:0 7px; }
   html[data-hs] .booth .circle-name{ font-size:12.5px; }
   html[data-hs] .booth .rep-name{ font-size:10.5px; }
   html[data-hs] .memo-flag{ top:9px; right:9px; }
-  .hs-switch{ right:10px; bottom:10px; font-size:11.5px; }
-  .hs-switch a{ height:28px; padding:0 9px; }
 }
 @media (max-width:360px){
   html[data-hs] .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
