@@ -1,0 +1,57 @@
+# 행사(Furst Class)가 끝나 사용자 데이터를 2026-12-31(한국 시간)에 한꺼번에 지우는 예약 작업.
+# 지우는 것: Firestore users/* 문서 전체, Firebase 로그인 계정 전체 (헬스체크 계정·운영자 계정은 남김).
+# 예약: 12월 31일 21:17 KST 부터 1월 1일 08:17 KST 까지 매시간 시도. 처음 성공한 실행만 지우고
+#       boothPosts/dataDeletion 에 완료 기록을 남겨 나머지는 건너뜀. 스크립트가 날짜도 다시 확인함.
+# 수동: Actions → "사용자 데이터 예약 삭제" → Run workflow. 기본은 dry-run(건수만).
+#       실제 삭제는 mode=delete + 확인 문구 "삭제 2026-12-31" + 삭제 기간 안일 때만.
+# 비밀값: FIREBASE_SA_KEY (헬스체크와 같은 서비스 계정). 설명: docs/wiki/기능-사용자-데이터-예약-삭제.md
+name: 사용자 데이터 예약 삭제
+on:
+  schedule:
+    - cron: "17 12-23 31 12 *"   # UTC 12/31 12:17~23:17 = KST 12/31 21:17 ~ 1/1 08:17
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = 건수만 세기, delete = 실제 삭제(되돌릴 수 없음)"
+        type: choice
+        options: [dry-run, delete]
+        default: dry-run
+      confirm:
+        description: "실제 삭제할 때만: 삭제 2026-12-31 을 정확히 입력"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delete-user-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet google-auth requests
+      - name: 사용자 데이터 삭제 (또는 건수 확인)
+        env:
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            python tools/delete_user_data.py --delete --scheduled
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ "$MODE" = "delete" ] && [ "$REF" = "main" ]; then
+            python tools/delete_user_data.py --delete --confirm "$CONFIRM"
+          else
+            python tools/delete_user_data.py
+          fi
