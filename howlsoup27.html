@@ -2,7 +2,7 @@
 <html lang="ko" data-hs="a">
 <!--
   하울수프 27 부스 목록 (/howlsoup27, 2026-11-30 만들기 시작)
-  Furst Class 화면(index.html)을 바탕으로 만든 하울수프 27 전용 페이지. 겉모습은 howlsoup.css(시안 A 컨페티 팝 기본, ?style=b 로 B 블루 티켓).
+  Furst Class 화면(index.html)을 바탕으로 만든 하울수프 27 전용 페이지. 겉모습은 howlsoup.css 의 A 컨페티 팝(2026-11-30 사용자가 확정).
   - 이 페이지의 기록은 Furst Class 와 따로 저장됨: 기기 저장 키 howlsoup27-*, 클라우드 users/{uid}.howlsoup27 필드.
   - 부스 데이터(const BOOTHS)는 하울수프 27 부스 목록이 나오기 전까지 Furst Class 것을 예시로 둠.
   - 배치도·행사 시간표 탭은 자료가 나올 때까지 숨김.
@@ -24,7 +24,6 @@
   form-action 'self';
 ">
 <title>하울수프 27 부스 목록</title>
-<script>/* 디자인 고르기: 주소 뒤 ?style=b 면 B 블루 티켓, 아니면 A 컨페티 팝 */ if(/[?&]style=b\b/.test(location.search)) document.documentElement.setAttribute("data-hs","b");</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <script>
   // 테마(라이트/다크): 설정 메뉴에서 고른 값이 있으면 그걸, 없으면 브라우저(OS) 다크 모드 설정을 따름.
@@ -7552,7 +7551,5 @@ function allImageUrls(){
      defer 라서 목록 그리기를 늦추지 않고, 막히거나 오프라인이어도 사이트 동작에는 영향 없음.
      관리 화면(admin.html)은 운영자만 쓰므로 넣지 않음. -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0794de4895e24d36b58de7daa9a36e69"}'></script>
-<div class="hs-switch" role="group" aria-label="디자인 고르기"><a href="?style=a" data-hs-pick="a">A 컨페티 팝</a><a href="?style=b" data-hs-pick="b">B 블루 티켓</a></div>
-<script>(function(){var c=document.documentElement.getAttribute("data-hs");document.querySelectorAll("[data-hs-pick]").forEach(function(a){if(a.getAttribute("data-hs-pick")===c)a.setAttribute("aria-current","true");});})();</script>
 </body>
 </html>
