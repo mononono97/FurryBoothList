@@ -9,8 +9,6 @@ name: 사용자 데이터 예약 삭제
 on:
   schedule:
     - cron: "17 12-23 31 12 *"   # UTC 12/31 12:17~23:17 = KST 12/31 21:17 ~ 1/1 08:17
-  push:   # 임시: PR 브랜치에서 dry-run 검증용. 병합 전에 지움
-    branches: [claude/project-thread-i07ifd]
   workflow_dispatch:
     inputs:
       mode:
