@@ -1,6 +1,317 @@
 {
- "updatedAt": "2026-11-30T02:25:42+00:00",
+ "updatedAt": "2026-11-30T08:33:47+00:00",
  "posts": [
+  {
+   "id": "2127316005248696661",
+   "handle": "ideatami",
+   "booths": [
+    "A36"
+   ],
+   "boothNames": [
+    "또롱별"
+   ],
+   "created": "2026-11-30T08:17:13+00:00",
+   "score": 5,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:23:52+00:00"
+  },
+  {
+   "id": "2127309069518258283",
+   "handle": "thee1621",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T07:49:40+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목"
+   ],
+   "foundAt": "2026-11-30T08:30:49+00:00"
+  },
+  {
+   "id": "2127306335209591168",
+   "handle": "26_suigi",
+   "booths": [
+    "B11"
+   ],
+   "boothNames": [
+    "CandleLight"
+   ],
+   "created": "2026-11-30T07:38:48+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-11-30T08:18:52+00:00"
+  },
+  {
+   "id": "2127296948768268644",
+   "handle": "Tighnari_55",
+   "booths": [
+    "B09"
+   ],
+   "boothNames": [
+    "청록용"
+   ],
+   "created": "2026-11-30T07:01:30+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:30:58+00:00"
+  },
+  {
+   "id": "2127295582578602269",
+   "handle": "TLJPSi",
+   "booths": [
+    "A29"
+   ],
+   "boothNames": [
+    "해적판 아니고 정발입니다"
+   ],
+   "created": "2026-11-30T06:56:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:31:02+00:00"
+  },
+  {
+   "id": "2127294476171595956",
+   "handle": "milang_313",
+   "booths": [
+    "C22"
+   ],
+   "boothNames": [
+    "늑랑 狼"
+   ],
+   "created": "2026-11-30T06:51:40+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-11-30T08:26:07+00:00"
+  },
+  {
+   "id": "2127286469161271300",
+   "handle": "thee1621",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T06:19:51+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:30:49+00:00"
+  },
+  {
+   "id": "2127283848438501852",
+   "handle": "FurNemB",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-11-30T06:09:27+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:23:07+00:00"
+  },
+  {
+   "id": "2127271242512347353",
+   "handle": "ToriS6526",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-11-30T05:19:21+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:31:05+00:00"
+  },
+  {
+   "id": "2127255903359697028",
+   "handle": "GTDignified",
+   "booths": [
+    "B17"
+   ],
+   "boothNames": [
+    "STUDIO雄虎凛"
+   ],
+   "created": "2026-11-30T04:18:24+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-30T08:23:30+00:00"
+  },
+  {
+   "id": "2127249336346292244",
+   "handle": "FurryGintan",
+   "booths": [
+    "A09"
+   ],
+   "boothNames": [
+    "GINTAN STUDIO"
+   ],
+   "created": "2026-11-30T03:52:18+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:23:16+00:00"
+  },
+  {
+   "id": "2127248877195784482",
+   "handle": "fu_o4884",
+   "booths": [
+    "C21"
+   ],
+   "boothNames": [
+    "데빌카드 쇼다운!"
+   ],
+   "created": "2026-11-30T03:50:29+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:23:04+00:00"
+  },
+  {
+   "id": "2127248075295162673",
+   "handle": "mindal3118",
+   "booths": [
+    "B05"
+   ],
+   "boothNames": [
+    "탑 부쉬 접근금지령"
+   ],
+   "created": "2026-11-30T03:47:18+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-11-30T08:26:09+00:00"
+  },
+  {
+   "id": "2127241234020491528",
+   "handle": "Tos_Tos_F_ski",
+   "booths": [
+    "B21"
+   ],
+   "boothNames": [
+    "Taishokukan Noirowze"
+   ],
+   "created": "2026-11-30T03:20:07+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:31:15+00:00"
+  },
+  {
+   "id": "2127239120917565666",
+   "handle": "Goyangeg",
+   "booths": [
+    "C11"
+   ],
+   "boothNames": [
+    "퍼리의연인"
+   ],
+   "created": "2026-11-30T03:11:43+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:23:28+00:00"
+  },
+  {
+   "id": "2127232958117609917",
+   "handle": "ToriS6526",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-11-30T02:47:13+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:31:05+00:00"
+  },
+  {
+   "id": "2127227762582978710",
+   "handle": "ivXair3p",
+   "booths": [
+    "C10"
+   ],
+   "boothNames": [
+    "지금이 절호의 찬스잖아"
+   ],
+   "created": "2026-11-30T02:26:35+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-11-30T08:24:01+00:00"
+  },
   {
    "id": "2127224050531574254",
    "handle": "connecting_Y",
@@ -24688,6 +24999,13 @@
  ],
  "official": [
   {
+   "id": "2127312912796856489",
+   "handle": "FURSTCLASS_KR",
+   "created": "2026-11-30T08:04:56+00:00",
+   "sensitive": false,
+   "foundAt": "2026-11-30T08:32:27+00:00"
+  },
+  {
    "id": "2126662822696526262",
    "handle": "FURSTCLASS_KR",
    "created": "2026-11-28T13:01:43+00:00",
@@ -25098,7 +25416,7 @@
   "2120788470637740264": "2120797130399137896"
  },
  "embedStatus": {
-  "checkedAt": "2026-11-30T00:31:47+00:00",
+  "checkedAt": "2026-11-30T08:38:56+00:00",
   "posts": {
    "2127000819174461636": "sensitive",
    "2126993967439024624": "sensitive",
