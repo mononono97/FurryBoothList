@@ -507,3 +507,6 @@ html[data-newui] .booth > :has(+ .quick-visit-btn){ margin-bottom:0; }
    뒤에 오는 탭 줄보다 아래에 그려졌음(휴대폰에서 메뉴가 탭 줄까지 내려올 때 탭 글자가 메뉴 위로 비침).
    머리 층 전체를 탭 줄보다 위로 올림. */
 html[data-newui] .top-inner{ z-index:60; }
+
+/* 데이터 삭제 안내 배너(2026-11-29): 카탈로그 모양에 맞춰 모서리를 각지게 */
+html[data-newui] .data-notice{ border-radius:0; }
