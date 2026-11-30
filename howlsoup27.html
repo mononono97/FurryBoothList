@@ -888,6 +888,12 @@
     gap:6px;
     flex-wrap:wrap;
   }
+  /* 2026-11-30: 목록 위 필터(5개)는 휴대폰에서 두 줄로 꺾이지 않게 옆으로 밀어 보게 함 */
+  @media (max-width:600px){
+    #visitFilter{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
+    #visitFilter::-webkit-scrollbar{ display:none; }
+    #notesExtra .budget-total{ max-width:100%; box-sizing:border-box; }
+  }
   .visit-filter button{
     appearance:none;
     white-space:nowrap;
@@ -2303,7 +2309,8 @@
   </div>
   <div class="notes-extra" id="notesExtra" style="display:none;">
     <div class="visit-filter" id="visitFilter">
-      <button type="button" data-filter="all"></button>
+      <button type="button" data-filter="everything"></button>
+      <button type="button" data-filter="mine"></button>
       <button type="button" data-filter="planned"></button>
       <button type="button" data-filter="visited"></button>
       <button type="button" data-filter="memo"></button>
@@ -2440,13 +2447,32 @@ function scrollToListTop(){
 
 let currentQuery = "";
 let widgetsLoaded = false;
-let notesVisitFilter = "all"; // "all" | "planned" | "visited" | "memo"(메모된 부스만) — 관심 부스 탭 필터
-// 고른 필터를 기억함 (2026-10-18). 예전 "route"(구역별 보기, 2026-11-11 제거)가 저장돼 있으면 "all"로 시작
-const NOTES_FILTER_KEY = `${STORAGE_PREFIX}-notes-filter`;
+// 목록(전체·A·B·C) 위 필터 (2026-11-30: 관심 부스 탭을 없애고 기본 목록에 합침, 사용자 요청)
+// "everything"(모든 부스) | "mine"(관심 부스: 메모·방문·예산·쓴 돈·우선순위 중 하나라도 있음)
+// | "planned"(방문 예정) | "visited"(방문 완료) | "memo"(메모 있음). 지금 보는 구역 안에서 걸림.
+const LIST_FILTERS = ["everything", "mine", "planned", "visited", "memo"];
+const LIST_FILTER_KEY = `${STORAGE_PREFIX}-list-filter`;
+let listFilter = "everything";
 try {
-  const f = localStorage.getItem(NOTES_FILTER_KEY);
-  if(["all", "planned", "visited", "memo"].includes(f)) notesVisitFilter = f;
+  const f = localStorage.getItem(LIST_FILTER_KEY);
+  if(LIST_FILTERS.includes(f)) listFilter = f;
 } catch {}
+// 예전 관심 부스 탭을 보던 상태로 들어오면 "전체 + 관심 부스(또는 그때 고른 필터)"로 엶
+if(currentRow === "NOTES"){
+  let old = null;
+  try { old = localStorage.getItem(`${STORAGE_PREFIX}-notes-filter`); } catch {}
+  listFilter = ["planned", "visited", "memo"].includes(old) ? old : "mine";
+  currentRow = "ALL";
+  try { localStorage.setItem(CURRENT_ROW_KEY, "ALL"); localStorage.setItem(LIST_FILTER_KEY, listFilter); } catch {}
+}
+// 관심 부스로 치는 부스 id (선입금만 있는 부스는 넣지 않음 — 예전 관심 부스 탭과 같은 기준)
+function trackedBoothIds(){
+  return new Set([notes, visitStatus, budgets, spent, priority].flatMap(o => Object.keys(o)));
+}
+// 지금 화면이 필터가 걸리는 부스 목록(전체·A·B·C)인지
+function isBoothListRow(){
+  return currentRow === "ALL" || ALL_ROWS.includes(currentRow);
+}
 
 // 선입금 탭 구역: "mine"(내 선입금 정보) | "open"(선입금 진행 중) | "closed"(선입금 끝남) (2026-11-15 사용자 요청)
 // 고른 구역을 기억함. 처음이면 내 선입금이 있을 때 "내 선입금 정보", 없으면 "선입금 진행 중"으로 시작(renderGrid 에서 정함)
@@ -2643,9 +2669,9 @@ const I18N = {
     mapModePreorder: "선입금 보기",
     mapPreorderHint: "선입금 부스를 누르면 선입금 메모가 열려요",
     circleCount: "{n}개 부스",
-    notesCount: "방문 예정·메모된 부스 {n}개",
+    notesCount: "관심 부스 {n}개",
     emptyDefault: "검색 결과가 없어요.",
-    emptyNotes: "아직 관심 부스가 없어요. 부스를 열어 \"방문 예정\"을 누르거나 메모를 적어 보세요.",
+    emptyNotes: "여기에는 아직 관심 부스가 없어요. 부스를 열어 \"방문 예정\"을 누르거나 메모·예산·우선순위를 적으면 모여요.",
     noBoothData: "표시할 부스 데이터가 없어요.",
     boothPostsTitle: "상품 정보",
     boothPostOpenX: "X에서 보기",
@@ -2673,7 +2699,10 @@ const I18N = {
     filterPlanned: "방문 예정",
     filterVisited: "방문 완료",
     budgetTotal: "총 예산: {amount}",
-    filterMemo: "메모된 부스만",
+    filterMemo: "메모 있음",
+    filterEverything: "모든 부스",
+    filterMine: "관심 부스",
+    filterMineCount: "관심 부스 {n}",
     memoCount: "메모를 적은 부스 {n}개",
     plannedCount: "방문 예정 부스 {n}개",
     visitedCount: "방문 완료 부스 {n}개",
@@ -2918,9 +2947,9 @@ const I18N = {
     mapModePreorder: "Pre-orders",
     mapPreorderHint: "Tap a pre-order booth to see its pre-order notes",
     circleCount: "{n} booths",
-    notesCount: "{n} planned / noted booths",
+    notesCount: "{n} of my booths",
     emptyDefault: "No search results.",
-    emptyNotes: "No booths here yet. Open a booth and tap \"Plan to Visit\" or write a note.",
+    emptyNotes: "None of your booths here yet. Open a booth and tap \"Plan to Visit\" or add a note, budget or priority.",
     noBoothData: "No booth data to display.",
     boothPostsTitle: "Merch info",
     boothPostOpenX: "View on X",
@@ -2949,6 +2978,9 @@ const I18N = {
     filterVisited: "Visited",
     budgetTotal: "Total budget: {amount}",
     filterMemo: "With notes",
+    filterEverything: "All booths",
+    filterMine: "My Booths",
+    filterMineCount: "My Booths {n}",
     memoCount: "{n} booths with notes",
     plannedCount: "{n} booths planned",
     visitedCount: "{n} booths visited",
@@ -3193,9 +3225,9 @@ const I18N = {
     mapModePreorder: "事前通販表示",
     mapPreorderHint: "事前通販ブースを押すと事前通販メモが開きます",
     circleCount: "{n}ブース",
-    notesCount: "訪問予定・メモありのブース {n}件",
+    notesCount: "気になるブース {n}件",
     emptyDefault: "検索結果がありません。",
-    emptyNotes: "まだ気になるブースがありません。ブースを開いて「訪問予定」を押すか、メモを書いてみましょう。",
+    emptyNotes: "ここにはまだ気になるブースがありません。ブースを開いて「訪問予定」を押すか、メモ・予算・優先順位を書くと集まります。",
     noBoothData: "表示するブースデータがありません。",
     boothPostsTitle: "頒布物情報",
     boothPostOpenX: "Xで見る",
@@ -3223,7 +3255,10 @@ const I18N = {
     filterPlanned: "訪問予定",
     filterVisited: "訪問済み",
     budgetTotal: "総予算：{amount}",
-    filterMemo: "メモありのみ",
+    filterMemo: "メモあり",
+    filterEverything: "すべてのブース",
+    filterMine: "気になるブース",
+    filterMineCount: "気になるブース {n}",
     memoCount: "メモを書いたブース {n}件",
     plannedCount: "訪問予定のブース {n}件",
     visitedCount: "訪問済みのブース {n}件",
@@ -3395,7 +3430,8 @@ function applyStaticTexts(){
   document.getElementById("helpBtn").textContent = t("helpBtn");
   document.getElementById("bugReportBtn").textContent = t("bugReportBtn");
   document.getElementById("resetBtn").textContent = t("resetBtn");
-  document.querySelector('#visitFilter button[data-filter="all"]').textContent = t("filterAll");
+  document.querySelector('#visitFilter button[data-filter="everything"]').textContent = t("filterEverything");
+  // "관심 부스 n" 버튼 글자는 renderNav()에서 개수와 함께 채움
   document.querySelector('#visitFilter button[data-filter="planned"]').textContent = t("filterPlanned");
   document.querySelector('#visitFilter button[data-filter="visited"]').textContent = t("filterVisited");
   document.querySelector('#visitFilter button[data-filter="memo"]').textContent = t("filterMemo");
@@ -4049,11 +4085,13 @@ function formatWon(amount){
   return `₩${amount.toLocaleString()}`;
 }
 
-// 메모 탭 위 합계: 예산만 적었으면 "총 예산", 쓴 돈도 적었으면 "예산 · 쓴 돈 · 남은 예산(또는 초과)"
+// 목록 위 합계(예전 관심 부스 탭 위): 예산만 적었으면 "총 예산", 쓴 돈도 적었으면 "예산 · 쓴 돈 · 남은 예산(또는 초과)"
 function updateBudgetTotalDisplay(){
   const el = document.getElementById("budgetTotal");
   if(!el) return;
   const budget = getTotalBudget(), used = getTotalSpent();
+  // 2026-11-30: 기본 목록 위에 놓이면서, 예산·쓴 돈을 하나도 안 적었으면 버튼을 숨김(₩0 버튼이 늘 보이지 않게)
+  el.style.display = (budget || used) ? "" : "none";
   el.classList.toggle("over", !!budget && used > budget);
   if(!used){
     el.textContent = t("budgetTotal", { amount: formatWon(budget) });
@@ -4940,12 +4978,12 @@ function renderNav(){
   const tabNav = document.getElementById("tabNav");
   tabNav.innerHTML = "";
 
-  const noteCount = Object.keys(notes).filter(id => BOOTH_IDS.has(id)).length;
-  const noteBtn = document.createElement("button");
-  noteBtn.textContent = noteCount ? t("notesBtnCount", { n: noteCount }) : t("notesBtn");
-  if(currentRow === "NOTES") noteBtn.classList.add("active");
-  noteBtn.addEventListener("click", () => goToRow("NOTES"));
-  tabNav.appendChild(noteBtn);
+  // 관심 부스 탭은 2026-11-30에 없앰(목록 위 필터로 합침). 필터 버튼의 관심 부스 개수를 여기서 맞춤
+  const mineBtn = document.querySelector('#visitFilter button[data-filter="mine"]');
+  if(mineBtn){
+    const mineCount = [...trackedBoothIds()].filter(id => BOOTH_IDS.has(id)).length;
+    mineBtn.textContent = mineCount ? t("filterMineCount", { n: mineCount }) : t("filterMine");
+  }
 
   const preorderCount = Object.keys(preorders).filter(id => BOOTH_IDS.has(id)).length;
   const preorderBtn = document.createElement("button");
@@ -4987,7 +5025,7 @@ function renderNav(){
 
   // 휴대폰에서는 탭 줄이 옆으로 밀리므로, 고른 탭이 가려져 있으면 보이는 곳으로 밀어 둠
   const activeTab = tabNav.querySelector("button.active");
-  if(!activeTab) tabNav.scrollLeft = 0;   // 열(A/B/C)·전체를 보는 중이면 탭 줄은 처음(관심 부스)부터
+  if(!activeTab) tabNav.scrollLeft = 0;   // 열(A/B/C)·전체를 보는 중이면 탭 줄은 처음부터
   else if(tabNav.scrollWidth > tabNav.clientWidth){
     const left = activeTab.offsetLeft - tabNav.offsetLeft;
     if(left < tabNav.scrollLeft || left + activeTab.offsetWidth > tabNav.scrollLeft + tabNav.clientWidth - 24){
@@ -5002,7 +5040,7 @@ function refreshNotesList(){
   if(!notesListStale) return;
   notesListStale = false;
   renderNav();
-  if(currentRow === "NOTES") renderGrid();
+  if(isBoothListRow() && listFilter !== "everything") renderGrid();
 }
 
 function updateNoteVisuals(boothId){
@@ -5591,15 +5629,16 @@ function renderGrid(){
   document.getElementById("sortPriorityBtn").style.display = "";
   document.getElementById("sortPriorityBtn").classList.toggle("active", sortByPriority);
 
-  const isNotesView = currentRow === "NOTES";
+  const isListRow = isBoothListRow();
+  const isNotesView = isListRow && listFilter !== "everything";   // 관심 부스 계열 필터가 걸린 목록
   const isAllView = currentRow === "ALL";
   const isUpdatesView = currentRow === "UPDATES";
   const isPreorderView = currentRow === "PREORDER";
-  const isMemoOnly = isNotesView && notesVisitFilter === "memo";
+  const isMemoOnly = isNotesView && listFilter === "memo";
   // 최근 갱신 탭은 글이 올라온 순서가 중요해서 우선순위 정렬을 쓰지 않음
   if(isUpdatesView) document.getElementById("sortPriorityBtn").style.display = "none";
-  window.__nuLetter(isNotesView ? t("notesBtn") : isPreorderView ? t("preorderBtn") : isAllView ? t("allBtn") : isUpdatesView ? t("updatesBtn") : currentRow, isNotesView || isPreorderView || isAllView || isUpdatesView);
-  document.getElementById("notesExtra").style.display = isNotesView ? "flex" : "none";
+  window.__nuLetter(isPreorderView ? t("preorderBtn") : isAllView ? t("allBtn") : isUpdatesView ? t("updatesBtn") : currentRow, isPreorderView || isAllView || isUpdatesView);
+  document.getElementById("notesExtra").style.display = isListRow ? "flex" : "none";
   updateBudgetTotalDisplay();
 
   let list;
@@ -5617,24 +5656,6 @@ function renderGrid(){
     }
     document.querySelectorAll("#updatesFilter button").forEach(btn => {
       btn.classList.toggle("active", (btn.dataset.filter === "mine") === updatesMineOnly);
-    });
-  } else if(isNotesView){
-    const trackedIds = new Set([
-      ...Object.keys(notes),
-      ...Object.keys(visitStatus),
-      ...Object.keys(budgets),
-      ...Object.keys(spent),
-      ...Object.keys(priority),
-    ]);
-    list = BOOTHS.filter(b => trackedIds.has(b.id));
-    if(isMemoOnly){
-      // 메모된 부스만: 메모 칸에 글자가 있는 부스만 (방문 상태·예산·우선순위만 있는 부스는 빼고)
-      list = list.filter(b => getNote(b.id));
-    } else if(notesVisitFilter !== "all"){
-      list = list.filter(b => getVisitStatus(b.id) === notesVisitFilter);
-    }
-    document.querySelectorAll("#visitFilter button").forEach(btn => {
-      btn.classList.toggle("active", btn.dataset.filter === notesVisitFilter);
     });
   } else if(isPreorderView){
     // 세 구역: 내 선입금 정보(내가 적은 선입금) / 선입금 진행 중 / 선입금 끝남(작가 선입금 글 기준) (2026-11-15)
@@ -5666,6 +5687,23 @@ function renderGrid(){
     list = byRow[currentRow] || [];
   }
 
+  if(isListRow){
+    // 목록 위 필터: 지금 보는 구역(전체·A·B·C) 안에서 거름 (예전 관심 부스 탭 기능, 2026-11-30)
+    if(isNotesView){
+      const trackedIds = trackedBoothIds();
+      list = list.filter(b => trackedIds.has(b.id));
+    }
+    if(isMemoOnly){
+      // 메모 있음: 메모 칸에 글자가 있는 부스만 (방문 상태·예산·우선순위만 있는 부스는 빼고)
+      list = list.filter(b => getNote(b.id));
+    } else if(listFilter === "planned" || listFilter === "visited"){
+      list = list.filter(b => getVisitStatus(b.id) === listFilter);
+    }
+    document.querySelectorAll("#visitFilter button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.filter === listFilter);
+    });
+  }
+
   if(currentQuery) list = list.filter(b => boothMatchesQuery(b, currentQuery));
 
   if(sortByPriority && !isUpdatesView){
@@ -5676,8 +5714,8 @@ function renderGrid(){
   document.getElementById("currentCount").textContent = isMemoOnly
     ? t("memoCount", { n: list.length })
     // 방문 예정·방문 완료 필터: 그 상태인 부스 개수 (2026-11-11 사용자 요청)
-    : isNotesView && notesVisitFilter === "planned" ? t("plannedCount", { n: list.length })
-    : isNotesView && notesVisitFilter === "visited" ? t("visitedCount", { n: list.length })
+    : isNotesView && listFilter === "planned" ? t("plannedCount", { n: list.length })
+    : isNotesView && listFilter === "visited" ? t("visitedCount", { n: list.length })
     : isNotesView ? t("notesCount", { n: list.length })
     : isUpdatesView ? t(updatesMineOnly ? "updatesCountMine" : "updatesCount", { n: list.length })
     : isPreorderView && preorderFilter === "open" ? t("preorderOpenCount", { n: list.length })
@@ -5691,7 +5729,7 @@ function renderGrid(){
   document.getElementById("emptyState").style.display = list.length ? "none" : "block";
   document.getElementById("emptyState").textContent = isMemoOnly && !currentQuery
     ? t("emptyMemo")
-    : isNotesView ? t("emptyNotes")
+    : isNotesView && !currentQuery ? t("emptyNotes")
     : isUpdatesView && updatesMineOnly && !currentQuery ? t("emptyUpdatesMine")
     : isUpdatesView && !currentQuery ? t("emptyUpdates")
     : isPreorderView && !currentQuery && preorderFilter === "open" ? t("emptyPreorderOpen")
@@ -6891,7 +6929,7 @@ function fillBoothActions(content, booth){
     notesListStale = false;
     renderNav();
     if(currentRow === "MAP") renderMapView();
-    if(currentRow === "NOTES") renderGrid();
+    if(isBoothListRow() && listFilter !== "everything") renderGrid();
     status.textContent = t("deletedStatus");
     setTimeout(() => { status.textContent = ""; }, 1500);
   });
@@ -7148,7 +7186,7 @@ function bugEnvLines(){
   const tz = `UTC${tzMin >= 0 ? "+" : "-"}${String(Math.floor(Math.abs(tzMin) / 60)).padStart(2, "0")}:${String(Math.abs(tzMin) % 60).padStart(2, "0")}`;
   let page = currentRow;
   if(currentRow === "MAP") page += ` (zone ${mapZone}, mode ${mapMode}, priority ${mapPrio || "all"})`;
-  if(currentRow === "NOTES") page += ` (filter ${notesVisitFilter})`;
+  if(isBoothListRow()) page += ` (filter ${listFilter})`;
   if(currentRow === "UPDATES") page += ` (${updatesMineOnly ? "mine" : "all"})`;
   if(sortByPriority) page += ", priority sort on";
   if(inlineDetail) page += `, detail open: ${inlineDetail.boothId} (${inlineDetail.kind})`;
@@ -7431,9 +7469,12 @@ document.getElementById("resetBtn").addEventListener("click", () => {
 document.getElementById("visitFilter").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-filter]");
   if(!btn) return;
-  notesVisitFilter = btn.dataset.filter;
-  try { localStorage.setItem(NOTES_FILTER_KEY, notesVisitFilter); } catch {}
+  listFilter = btn.dataset.filter;
+  bugTrace("filter", listFilter);
+  try { localStorage.setItem(LIST_FILTER_KEY, listFilter); } catch {}
+  closeInlineDetail();
   renderGrid();
+  scrollToListTop();
 });
 document.getElementById("preorderFilter").addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-filter]");
