@@ -798,6 +798,7 @@
   .data-notice-title{ font-weight:800; color:var(--accent); margin-bottom:2px; }
   .data-notice p{ margin:2px 0 0; }
   .data-notice .data-notice-keep{ color:var(--text-2); }
+  .data-notice .data-notice-local, .data-notice-dialog .data-notice-local{ font-weight:700; }
   .data-notice a{ color:var(--accent); font-weight:700; }
   .data-notice-close{
     position:absolute; top:6px; right:6px;
@@ -2395,10 +2396,13 @@ try {
 // 피드백 구글 폼 주소가 생기면 FEEDBACK_FORM_URL에 넣기. 비어 있으면 설문 줄은 안 보임.
 const DATA_DELETE_DATE = "2026-12-31";
 const FEEDBACK_FORM_URL = "https://forms.gle/DaPyh6M99SQ668pt6";
-const DATA_NOTICE_KEY = `${STORAGE_PREFIX}-data-notice-dismissed-${DATA_DELETE_DATE}`;
+// 안내 내용을 크게 바꿔 이미 닫은 사람에게도 다시 보여야 할 때 DATA_NOTICE_REVISION 숫자를 올림
+// (2026-11-30: 기기에 남은 기록은 직접 "데이터 초기화" 해야 한다는 안내를 넣으며 2로 올림)
+const DATA_NOTICE_REVISION = 2;
+const DATA_NOTICE_KEY = `${STORAGE_PREFIX}-data-notice-dismissed-${DATA_DELETE_DATE}-r${DATA_NOTICE_REVISION}`;
 // 팝업: "다시 보지 않기"는 localStorage(이 브라우저에서 계속), "닫기"는 sessionStorage(이 탭을 닫을 때까지만)에 기억
-const DATA_NOTICE_POPUP_KEY = `${STORAGE_PREFIX}-data-notice-popup-hidden-${DATA_DELETE_DATE}`;
-const DATA_NOTICE_POPUP_SESSION_KEY = `${STORAGE_PREFIX}-data-notice-popup-closed-${DATA_DELETE_DATE}`;
+const DATA_NOTICE_POPUP_KEY = `${STORAGE_PREFIX}-data-notice-popup-hidden-${DATA_DELETE_DATE}-r${DATA_NOTICE_REVISION}`;
+const DATA_NOTICE_POPUP_SESSION_KEY = `${STORAGE_PREFIX}-data-notice-popup-closed-${DATA_DELETE_DATE}-r${DATA_NOTICE_REVISION}`;
 
 const CURRENT_ROW_KEY = `${STORAGE_PREFIX}-current-row`;
 const VALID_ROWS = new Set([...ALL_ROWS, "ALL", "NOTES", "PREORDER", "UPDATES", "MAP", "INFO", "TIMETABLE"]);
@@ -2742,7 +2746,8 @@ const I18N = {
     cancel: "취소",
     ok: "확인",
     dataNoticeTitle: "사이트 데이터 삭제 안내",
-    dataNoticeBody: "Furst Class 행사가 끝나, {date}에 이 사이트에 저장된 메모·방문 상태·예산·쓴 돈·우선순위·선입금 기록이 모두 삭제됩니다. 이후 다음 행사에 맞춰 사이트를 새로 준비할 예정이에요.",
+    dataNoticeBody: "Furst Class 행사가 끝나, {date}에 Google 로그인으로 서버에 저장된 메모·방문 상태·예산·쓴 돈·우선순위·선입금 기록이 모두 삭제됩니다. 이후 다음 행사에 맞춰 사이트를 새로 준비할 예정이에요.",
+    dataNoticeLocal: "이 기기(브라우저)에 저장된 기록은 자동으로 지워지지 않아요. 필요한 기록을 남긴 뒤 설정(톱니바퀴) → \"데이터 초기화\"를 눌러 직접 지워 주세요.",
     dataNoticeKeep: "남겨 두고 싶은 기록이 있다면 삭제 전에 화면을 캡처하거나 따로 적어 두세요.",
     dataNoticeFeedback: "사이트를 써 보신 후기를 들려주세요:",
     dataNoticeFeedbackLink: "사용 후기 설문 참여하기",
@@ -3016,7 +3021,8 @@ const I18N = {
     cancel: "Cancel",
     ok: "OK",
     dataNoticeTitle: "Your site data will be deleted",
-    dataNoticeBody: "Furst Class is over. On {date}, all records saved on this site (notes, visit marks, budgets, spending, priorities and pre-orders) will be deleted, and the site will be prepared for the next event.",
+    dataNoticeBody: "Furst Class is over. On {date}, all records saved on our server through Google sign-in (notes, visit marks, budgets, spending, priorities and pre-orders) will be deleted, and the site will be prepared for the next event.",
+    dataNoticeLocal: "Records saved in this browser on your device are not deleted automatically. Once you've kept what you need, please clear them yourself with Settings (gear) → \"Reset Data\".",
     dataNoticeKeep: "If you want to keep anything, take a screenshot or write it down before then.",
     dataNoticeFeedback: "Tell us what you thought of the site:",
     dataNoticeFeedbackLink: "Take the feedback survey",
@@ -3290,7 +3296,8 @@ const I18N = {
     cancel: "キャンセル",
     ok: "OK",
     dataNoticeTitle: "サイトデータ削除のお知らせ",
-    dataNoticeBody: "Furst Classが終了したため、{date}にこのサイトに保存されたメモ・訪問状況・予算・使った金額・優先順位・事前入金の記録はすべて削除されます。その後、次のイベントに向けてサイトを新しく準備する予定です。",
+    dataNoticeBody: "Furst Classが終了したため、{date}にGoogleログインでサーバーに保存されたメモ・訪問状況・予算・使った金額・優先順位・事前入金の記録はすべて削除されます。その後、次のイベントに向けてサイトを新しく準備する予定です。",
+    dataNoticeLocal: "この端末(ブラウザ)に保存された記録は自動では削除されません。必要な記録を残したあと、設定(歯車) →「データを初期化」でご自身で削除してください。",
     dataNoticeKeep: "残しておきたい記録がある場合は、削除前にスクリーンショットを撮るか、メモしておいてください。",
     dataNoticeFeedback: "サイトのご感想をお聞かせください:",
     dataNoticeFeedbackLink: "フィードバックアンケートに回答する",
@@ -3442,6 +3449,7 @@ function renderDataNoticePopup(){
     `<h2 id="dataNoticePopupTitle">${escapeHtml(t("dataNoticeTitle"))}</h2>` +
     `<p>${escapeHtml(t("dataNoticeBody", { date: formatDataDeleteDate() }))}</p>` +
     `<p class="data-notice-keep">${escapeHtml(t("dataNoticeKeep"))}</p>` +
+    `<p class="data-notice-local">${escapeHtml(t("dataNoticeLocal"))}</p>` +
     feedback +
     `<div class="confirm-actions">` +
       `<button type="button" data-action="never">${escapeHtml(t("dataNoticeNeverShow"))}</button>` +
@@ -3492,6 +3500,7 @@ function renderDataNotice(){
     `<div class="data-notice-title">${escapeHtml(t("dataNoticeTitle"))}</div>` +
     `<p>${escapeHtml(t("dataNoticeBody", { date: formatDataDeleteDate() }))}</p>` +
     `<p class="data-notice-keep">${escapeHtml(t("dataNoticeKeep"))}</p>` +
+    `<p class="data-notice-local">${escapeHtml(t("dataNoticeLocal"))}</p>` +
     feedback +
     `<button type="button" class="data-notice-close" aria-label="${escapeHtml(t("dataNoticeClose"))}" title="${escapeHtml(t("dataNoticeClose"))}">✕</button>`;
   box.hidden = false;
