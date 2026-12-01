@@ -6049,7 +6049,9 @@ function renderGrid(){
   // (2026-12-01 수정: 내 순서가 있으면 우선순위 정렬이 덮여서 버튼이 안 먹는 것처럼 보였음)
   if(sortByPriority && !isUpdatesView && !(isNotesView && reorderMode)){
     // Array#sort는 안정 정렬이라, 같은 우선순위(혹은 둘 다 없음)끼리는 원래 순서가 유지됨
-    list = list.slice().sort((a, b) => (getPriority(a.id) || 4) - (getPriority(b.id) || 4));
+    // 방문 완료 부스는 우선순위와 상관없이 맨 아래로(2026-12-01 사용자 요청: 정렬을 켤 때만)
+    const sortKey = id => (getVisitStatus(id) === "visited" ? 10 : 0) + (getPriority(id) || 4);
+    list = list.slice().sort((a, b) => sortKey(a.id) - sortKey(b.id));
   }
   const reorderBtn = document.getElementById("reorderBtn");
   reorderBtn.style.display = isNotesView ? "" : "none";
