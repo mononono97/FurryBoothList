@@ -1,6 +1,471 @@
 {
- "updatedAt": "2026-11-30T22:38:15+00:00",
+ "updatedAt": "2026-12-01T11:57:33+00:00",
  "posts": [
+  {
+   "id": "2127718162288509401",
+   "handle": "rikose",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "RIKOSE"
+   ],
+   "created": "2026-12-01T10:55:15+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:54:38+00:00"
+  },
+  {
+   "id": "2127717636255691252",
+   "handle": "HUKA8989",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "퍼리중독신고는7811"
+   ],
+   "created": "2026-12-01T10:53:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:51:16+00:00"
+  },
+  {
+   "id": "2127709037068460103",
+   "handle": "dodh5172",
+   "booths": [
+    "A33"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-12-01T10:19:00+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2127703324522848494",
+    "handle": "korail57",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-01T11:49:13+00:00"
+  },
+  {
+   "id": "2127706662161227988",
+   "handle": "ADKT0448",
+   "booths": [
+    "C23"
+   ],
+   "boothNames": [
+    "tag : tiger boy"
+   ],
+   "created": "2026-12-01T10:09:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-01T11:47:52+00:00"
+  },
+  {
+   "id": "2127705725715837161",
+   "handle": "ADKT0448",
+   "booths": [
+    "C23"
+   ],
+   "boothNames": [
+    "tag : tiger boy"
+   ],
+   "created": "2026-12-01T10:05:50+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-01T11:47:52+00:00"
+  },
+  {
+   "id": "2127704809096798584",
+   "handle": "seadogwal",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-12-01T10:02:11+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:54:43+00:00"
+  },
+  {
+   "id": "2127703337680429364",
+   "handle": "beatmenesisu",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "Kigurumi Kagetsu"
+   ],
+   "created": "2026-12-01T09:56:21+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:48:10+00:00"
+  },
+  {
+   "id": "2127701413648273637",
+   "handle": "badpawco",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-12-01T09:48:42+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:48:08+00:00"
+  },
+  {
+   "id": "2127688155268616228",
+   "handle": "Warningblackdog",
+   "booths": [
+    "B12"
+   ],
+   "boothNames": [
+    "Horns&Tails"
+   ],
+   "created": "2026-12-01T08:56:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:56:24+00:00"
+  },
+  {
+   "id": "2127676301880471735",
+   "handle": "GoShee248",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "퍼리중독신고는7811"
+   ],
+   "created": "2026-12-01T08:08:55+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:50:27+00:00"
+  },
+  {
+   "id": "2127665604639285544",
+   "handle": "wolfroof",
+   "booths": [
+    "A07"
+   ],
+   "boothNames": [
+    "wolf's works"
+   ],
+   "created": "2026-12-01T07:26:24+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2127657099668951470",
+    "handle": "wolfroof",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-01T11:56:35+00:00"
+  },
+  {
+   "id": "2127660987071496260",
+   "handle": "_K0CH1",
+   "booths": [
+    "A13"
+   ],
+   "boothNames": [
+    "코치문고"
+   ],
+   "created": "2026-12-01T07:08:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2127656032478679056",
+    "handle": "_K0CH1",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-01T11:47:44+00:00"
+  },
+  {
+   "id": "2127645029065994253",
+   "handle": "minongminong",
+   "booths": [
+    "A29"
+   ],
+   "boothNames": [
+    "해적판 아니고 정발입니다"
+   ],
+   "created": "2026-12-01T06:04:39+00:00",
+   "score": 8,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=PUXLMWDIKV",
+    "links": [
+     "https://witchform.com/payform/?uuid=PUXLMWDIKV"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-01T11:53:19+00:00"
+  },
+  {
+   "id": "2127629518152327502",
+   "handle": "ToriS6526",
+   "booths": [
+    "A19"
+   ],
+   "boothNames": [
+    "메이커 연합부스 - 아르모아"
+   ],
+   "created": "2026-12-01T05:03:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:55:53+00:00"
+  },
+  {
+   "id": "2127628702590926885",
+   "handle": "seadogwal",
+   "booths": [
+    "A18"
+   ],
+   "boothNames": [
+    "BAD PAW Co."
+   ],
+   "created": "2026-12-01T04:59:46+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:54:43+00:00"
+  },
+  {
+   "id": "2127621614477205760",
+   "handle": "Dat_Del_luna",
+   "booths": [
+    "B07"
+   ],
+   "boothNames": [
+    "호다다다닷!"
+   ],
+   "created": "2026-12-01T04:31:36+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:49:08+00:00"
+  },
+  {
+   "id": "2127616122187100469",
+   "handle": "CGu0906",
+   "booths": [
+    "B16"
+   ],
+   "boothNames": [
+    "NANKAARU"
+   ],
+   "created": "2026-12-01T04:09:47+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:48:44+00:00"
+  },
+  {
+   "id": "2127610595390415171",
+   "handle": "CGu0906",
+   "booths": [
+    "B16"
+   ],
+   "boothNames": [
+    "NANKAARU"
+   ],
+   "created": "2026-12-01T03:47:49+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:48:44+00:00"
+  },
+  {
+   "id": "2127603016895508666",
+   "handle": "mofuaki_",
+   "booths": [
+    "A41"
+   ],
+   "boothNames": [
+    "MOFUMOFUYA"
+   ],
+   "created": "2026-12-01T03:17:42+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:53:23+00:00"
+  },
+  {
+   "id": "2127602445585117205",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-12-01T03:15:26+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:49:59+00:00"
+  },
+  {
+   "id": "2127598577467740512",
+   "handle": "PaGom1121_",
+   "booths": [
+    "C19-20"
+   ],
+   "boothNames": [
+    "작전명: 에이전트 버니"
+   ],
+   "created": "2026-12-01T03:00:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:54:01+00:00"
+  },
+  {
+   "id": "2127589825285165451",
+   "handle": "Hijiki_DaiXt",
+   "booths": [
+    "A02"
+   ],
+   "boothNames": [
+    "SEAWEED VILLAGE"
+   ],
+   "created": "2026-12-01T02:25:17+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:51:11+00:00"
+  },
+  {
+   "id": "2127584550478086351",
+   "handle": "ringo2ALS",
+   "booths": [
+    "A35"
+   ],
+   "boothNames": [
+    "빙다리 햍바지"
+   ],
+   "created": "2026-12-01T02:04:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:54:39+00:00"
+  },
+  {
+   "id": "2127552881901580350",
+   "handle": "mofuaki_",
+   "booths": [
+    "A41"
+   ],
+   "boothNames": [
+    "MOFUMOFUYA"
+   ],
+   "created": "2026-11-30T23:58:29+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:53:23+00:00"
+  },
   {
    "id": "2127485448440389673",
    "handle": "noway_jin",
@@ -148,6 +613,65 @@
     "end": ""
    },
    "foundAt": "2026-11-30T22:33:19+00:00"
+  },
+  {
+   "id": "2127434521348030627",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T16:08:10+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-01T11:49:59+00:00"
+  },
+  {
+   "id": "2127434516482736205",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T16:08:09+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-01T11:49:59+00:00"
+  },
+  {
+   "id": "2127434507494269119",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "C28"
+   ],
+   "boothNames": [
+    "S.O.C"
+   ],
+   "created": "2026-11-30T16:08:07+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-01T11:49:59+00:00"
   },
   {
    "id": "2127431616104656913",
@@ -26077,7 +26601,7 @@
   "2120788470637740264": "2120797130399137896"
  },
  "embedStatus": {
-  "checkedAt": "2026-11-30T22:44:33+00:00",
+  "checkedAt": "2026-12-01T12:01:51+00:00",
   "posts": {
    "2127000819174461636": "sensitive",
    "2126993967439024624": "sensitive",
@@ -26216,6 +26740,8 @@
    "2122690196353495492": "sensitive",
    "2122661826085441886": "sensitive",
    "2122637957312209041": "sensitive",
+   "2122637957312209041:quoted": "sensitive",
+   "2122371687325048945": "sensitive",
    "2122333673110560818": "sensitive",
    "2122316652058730828": "sensitive",
    "2122302528843075952": "sensitive",
@@ -26261,6 +26787,7 @@
    "2118190766585790535": "sensitive",
    "2118067080759267554": "sensitive",
    "2117911361716158967": "sensitive",
+   "2117911346138456223": "sensitive",
    "2117542614316843216:quoted": "sensitive",
    "2117542387442716729": "sensitive",
    "2117238069728530747": "sensitive",
