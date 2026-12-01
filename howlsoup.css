@@ -420,6 +420,43 @@ html[data-hs="a"] .booth.detail-open{ transform:translate(-2px,-2px); box-shadow
 html[data-hs="a"] .booth-inline{ border:2px solid var(--hs-outline); box-shadow:6px 6px 0 var(--hs-orange); }
 html[data-hs="a"] .booth-inline::before{ background:var(--card-bg); border-color:var(--hs-outline); border-width:2px; }
 
+/* 부스 상세의 선입금 칸: 예산과 메모 사이에 항상 보임 (2026-12-01) */
+html[data-hs] .preorder-section{ margin-top:10px; padding-top:10px; border-top:1px solid var(--panel-divider); }
+html[data-hs] .preorder-section-title{ font-size:13px; font-weight:800; color:var(--on-panel); margin-bottom:8px; }
+html[data-hs] .preorder-section .preorder-box{ margin-top:0; padding-top:0; border-top:0; }
+html[data-hs] .preorder-section [data-state="empty"] .preorder-add-btn{ margin-top:0; }
+
+/* 작가 X 글: FxTwitter 로 받아 직접 그리는 카드 (2026-12-01, 예전엔 X 공식 임베드) */
+html[data-hs] .fx-post{ margin:6px 0; padding:12px; border:2px solid var(--hs-outline); border-radius:14px; background:var(--card-bg); color:var(--ink); }
+html[data-hs] .fx-post-quoted{ margin:8px 0 2px; padding:10px; border-width:1px; border-radius:10px; }
+html[data-hs] .fx-post-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; min-width:0; }
+html[data-hs] .fx-post-avatar{ width:36px; height:36px; border-radius:50%; flex:none; object-fit:cover; background:var(--panel-field); }
+html[data-hs] .fx-post-quoted .fx-post-avatar{ width:24px; height:24px; }
+html[data-hs] .fx-post-who{ display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+html[data-hs] .fx-post-name{ font-weight:800; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-hs] .fx-post-handle{ font-size:12px; opacity:.7; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-hs] .fx-post-text{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.55; }
+html[data-hs] .fx-post-text a{ color:var(--hs-indigo); }
+html[data-hs][data-theme="dark"] .fx-post-text a{ color:#a7abff; }
+html[data-hs] .fx-post-media{ display:grid; gap:4px; margin-top:8px; border-radius:12px; overflow:hidden; }
+html[data-hs] .fx-post-media.n2, html[data-hs] .fx-post-media.n3, html[data-hs] .fx-post-media.n4{ grid-template-columns:1fr 1fr; }
+html[data-hs] .fx-post-media.n3 > :first-child{ grid-row:span 2; }
+html[data-hs] .fx-post-media a{ display:block; min-height:0; }
+html[data-hs] .fx-post-media img, html[data-hs] .fx-post-media video{ display:block; width:100%; height:100%; max-height:420px; object-fit:cover; background:#000; }
+html[data-hs] .fx-post-media.n1 img, html[data-hs] .fx-post-media.n1 video{ height:auto; object-fit:contain; }
+html[data-hs] .fx-post-media.n2 img, html[data-hs] .fx-post-media.n2 video{ aspect-ratio:3/4; }
+html[data-hs] .fx-post-media.n4 img, html[data-hs] .fx-post-media.n4 video{ aspect-ratio:1/1; }
+html[data-hs] .fx-post-quoted-label{ margin-top:10px; font-size:12px; font-weight:700; opacity:.75; }
+html[data-hs] .fx-post-adult-note{ font-size:12.5px; font-weight:700; color:var(--hs-pink, #DC607C); margin-bottom:6px; }
+html[data-hs] .fx-post-summary{ font-size:14px; line-height:1.5; overflow-wrap:anywhere; padding:8px 10px; border-radius:10px; background:var(--panel-field); }
+html[data-hs] .fx-post-attach{ margin-top:6px; font-size:12px; opacity:.75; }
+html[data-hs] .fx-post-link{ display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--hs-indigo); }
+html[data-hs][data-theme="dark"] .fx-post-link{ color:#a7abff; }
+html[data-hs] .fx-post-loading{ margin:6px 0; padding:16px 12px; font-size:13px; opacity:.6; border:1px dashed var(--panel-line); border-radius:12px; }
+/* 휴대폰 큰 창에서 맨 아래로 옮긴 글 목록은 위와 줄로 구분 */
+html[data-hs] .booth-modal-full > .booth-posts{ margin-top:14px; padding-top:12px; border-top:1px solid var(--panel-divider); }
+html[data-hs] .booth-modal-full > .booth-posts .booth-posts-list{ max-height:none; overflow:visible; }
+
 /* =========================================================================
    휴대폰
    ========================================================================= */
