@@ -476,6 +476,38 @@ html[data-hs] .grid.reorder-mode .booth{ cursor:default; transform:none !importa
 html[data-hs] .booth.reorder-placeholder{ opacity:.35; border-style:dashed !important; box-shadow:none !important; }
 html[data-hs] .reorder-ghost{ position:fixed !important; z-index:9999; pointer-events:none; margin:0 !important; box-shadow:6px 8px 0 var(--hs-outline) !important; transform:rotate(-2deg) !important; opacity:.95; }
 /* 순서 편집 버튼은 우선순위순 정렬 버튼 바로 옆에 붙임(둘 다 margin-left:auto 라 가운데로 벌어졌음) */
+/* 구매 예정 항목 (2026-12-02: 예산·쓴 돈 대신) */
+html[data-hs] .purchase-section{ margin-top:10px; padding-top:10px; border-top:1px solid var(--panel-divider); }
+html[data-hs] .purchase-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 10px; margin-bottom:8px; }
+html[data-hs] .purchase-head .preorder-section-title{ margin-bottom:0; }
+html[data-hs] .purchase-summary{ font-size:12px; font-weight:700; color:var(--muted); }
+html[data-hs] .purchase-list{ display:flex; flex-direction:column; gap:6px; }
+html[data-hs] .purchase-row{ display:grid; grid-template-columns:auto minmax(0,1fr) 112px 30px; align-items:center; gap:6px; }
+html[data-hs] .purchase-row input{ width:100%; min-width:0; box-sizing:border-box; font:inherit; font-size:13px; color:var(--ink); background:var(--card-bg); border:1.5px solid var(--hs-outline); border-radius:10px; padding:7px 9px; outline:none; }
+html[data-hs] .purchase-row input:focus{ border-color:var(--hs-sky, #5CA0C8); }
+html[data-hs] .purchase-price{ position:relative; }
+html[data-hs] .purchase-price .yen{ position:absolute; left:9px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--muted); pointer-events:none; }
+html[data-hs] .purchase-price input{ padding-left:22px; text-align:right; }
+html[data-hs] .purchase-check{ display:inline-flex; align-items:center; gap:5px; padding:6px 9px; border:1.5px solid var(--hs-outline); border-radius:999px; background:var(--card-bg); color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+html[data-hs] .purchase-check .qv-box{ display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border:1.5px solid currentColor; border-radius:4px; box-sizing:border-box; }
+html[data-hs] .purchase-check .qv-box svg{ width:10px; height:10px; opacity:0; }
+html[data-hs] .purchase-row.bought .purchase-check{ background:#3f7a33; border-color:#3f7a33; color:#fff; }
+html[data-hs] .purchase-row.bought .purchase-check .qv-box svg{ opacity:1; }
+html[data-hs] .purchase-row.bought input[data-field="name"]{ text-decoration:line-through; color:var(--muted); }
+html[data-hs] .purchase-remove{ width:30px; height:30px; border:1px solid var(--panel-divider); border-radius:8px; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; }
+html[data-hs] .purchase-remove:hover{ border-color:#c0504d; color:#c0504d; }
+html[data-hs] .purchase-add-btn{ margin-top:8px; }
+html[data-hs] .purchase-list:empty + .purchase-add-btn{ margin-top:0; }
+html[data-hs][data-theme="dark"] .purchase-row.bought .purchase-check{ background:#7fd06b; border-color:#7fd06b; color:#10260b; }
+html[data-hs] .money-breakdown .bd-tag-done{ background:#3f7a33; border-color:#3f7a33; color:#fff; opacity:1; }
+html[data-hs][data-theme="dark"] .money-breakdown .bd-tag-done{ background:#7fd06b; border-color:#7fd06b; color:#10260b; }
+/* 휴대폰: 체크 버튼은 칸만(글자 숨김), 가격 칸을 조금 좁게 */
+@media (max-width:480px){
+  html[data-hs] .purchase-row{ grid-template-columns:auto minmax(0,1fr) 96px 28px; gap:5px; }
+  html[data-hs] .purchase-check{ padding:7px; }
+  html[data-hs] .purchase-check .purchase-check-label{ display:none; }
+  html[data-hs] .purchase-remove{ width:28px; }
+}
 /* 우선순위순 정렬 바로 옆에 붙임(줄 간격 14px를 줄여 버튼 사이 6px) */
 html[data-hs] .row-heading .reorder-btn{ margin-left:-8px; }
 html[data-hs] .sort-priority-btn:disabled{ opacity:.4; cursor:default; }
