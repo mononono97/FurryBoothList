@@ -2627,15 +2627,26 @@ function applyVisibleOrder(visibleIds){
 function visibleGridIds(){
   return Array.from(document.querySelectorAll("#grid .booth")).map(c => c.dataset.boothId);
 }
+// 순서 편집에서 옮긴 뒤 목록을 다시 그릴 때 보던 자리를 그대로 지킴 (2026-12-02 사용자 요청:
+// renderGrid 가 카드를 모두 지웠다 다시 넣는 순간 페이지 높이가 줄어 맨 위로 튀었음)
+function renderGridKeepScroll(){
+  const y = window.scrollY;
+  const grid = document.getElementById("grid");
+  const h = grid.offsetHeight;
+  grid.style.minHeight = h + "px";   // 다시 그리는 동안 높이를 붙잡아 둠
+  renderGrid();
+  grid.style.minHeight = "";
+  window.scrollTo({ top: y, behavior: "instant" });
+}
 function moveBoothByStep(id, step){
   const ids = visibleGridIds();
   const i = ids.indexOf(id), j = i + step;
   if(i < 0 || j < 0 || j >= ids.length) return;
   [ids[i], ids[j]] = [ids[j], ids[i]];
   applyVisibleOrder(ids);
-  renderGrid();
+  renderGridKeepScroll();
   const again = document.querySelector(`#grid .booth[data-booth-id="${id}"] .reorder-${step < 0 ? "prev" : "next"}`);
-  if(again && !again.disabled) again.focus();
+  if(again && !again.disabled) again.focus({ preventScroll: true });
 }
 function toggleReorderMode(){
   reorderMode = !reorderMode;
@@ -2696,7 +2707,7 @@ function startReorderDrag(e, card, handle){
     ghost.remove();
     card.classList.remove("reorder-placeholder");
     applyVisibleOrder(visibleGridIds());
-    renderGrid();
+    renderGridKeepScroll();
   };
   // 끄는 동안 손가락·마우스가 손잡이 밖으로 나가도 계속 따라가도록 창 전체에서 받음
   window.addEventListener("pointermove", onMove, { passive: false });
