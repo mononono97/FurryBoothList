@@ -7088,7 +7088,7 @@ function fillBoothInfo(container, booth, { withHead = true, withMembers = true }
   }
   // 반영된 상품 정보 글이 있는 부스는 부스컷 자리에 그 글을 대신 보여줌 (2026-10-04 사용자 요청)
   const cut = buildBoothCut(booth);
-  // 휴대폰 큰 창에서는 작가 X 글을 맨 아래로 옮기므로(openBoothModal) 위쪽 부스컷은 남겨 둠 (2026-12-01)
+  // 휴대폰 큰 창에서는 openBoothModal이 부스컷을 아예 뺌 (2026-12-02). 그 밖에는 글이 있으면 부스컷 대신 글
   container.appendChild(buildBoothPosts(booth, () => { if(!cut.closest(".booth-modal-full")) cut.remove(); }));
   container.appendChild(cut);
   if(withMembers) container.appendChild(buildMemberList(booth));
@@ -7113,6 +7113,8 @@ function openBoothModal(boothId){
   if(content.classList.contains("booth-modal-full")){
     const posts = content.querySelector(".booth-posts");
     if(posts) content.appendChild(posts);
+    // 휴대폰 상세에서는 부스컷을 빼서 메모·예산·선입금이 바로 보이게 함(목록 카드에 이미 부스컷이 있음) (2026-12-02 사용자 요청)
+    content.querySelectorAll(".booth-cut").forEach(el => el.remove());
   }
   showBoothModal(booth);
 }
