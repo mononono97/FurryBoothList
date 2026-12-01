@@ -401,7 +401,7 @@ html[data-hs="a"][data-theme="dark"] .sort-priority-btn.active,
 html[data-hs="a"][data-theme="dark"] .visit-filter button.active{ background:#a7abff; color:#15163a; }
 
 /* 스티커 카드: 굵은 남색 테두리.
-   일반 부스(상태 없음)는 그림자를 두지 않는다 — 그림자는 메모·방문 예정·방문 완료 같은
+   일반 부스(상태 없음)는 그림자를 두지 않는다 — 그림자는 메모·방문 완료 같은
    "상태가 있는 카드"에만 색으로 붙여, 그림자가 보이면 곧 상태 표시로 읽히게 한다. (2026-12-01) */
 html[data-hs="a"] .booth{
   border:2px solid var(--hs-outline);
@@ -415,7 +415,6 @@ html[data-hs="a"] .booth:hover{
 }
 html[data-hs="a"] .booth .id{ background:var(--blk); color:var(--hs-blk-ink); padding:3px 8px; border-radius:999px; }
 html[data-hs="a"] .booth.has-note{ background:var(--note-bg); border-color:var(--clay); box-shadow:4px 4px 0 var(--clay); }
-html[data-hs="a"] .booth.visit-planned{ background:var(--planned-bg); border-color:#b8871a; box-shadow:4px 4px 0 #e0b12c; }
 html[data-hs="a"] .booth.visit-visited{ background:var(--visited-bg); border-color:#3f7a33; box-shadow:4px 4px 0 #4a8f3c; }
 html[data-hs="a"] .booth.detail-open{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--blk); background:color-mix(in srgb, var(--blk) 10%, var(--card-bg)); }
 html[data-hs="a"] .booth-inline{ border:2px solid var(--hs-outline); box-shadow:6px 6px 0 var(--hs-orange); }
@@ -439,7 +438,6 @@ html[data-hs="a"] .booth-inline::before{ background:var(--card-bg); border-color
   html[data-hs] .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   html[data-hs="a"] .booth{ padding:5px 5px 9px; border-radius:12px; }
   html[data-hs="a"] .booth.has-note{ box-shadow:3px 3px 0 var(--clay); }
-  html[data-hs="a"] .booth.visit-planned{ box-shadow:3px 3px 0 #e0b12c; }
   html[data-hs="a"] .booth.visit-visited{ box-shadow:3px 3px 0 #4a8f3c; }
   html[data-hs] .booth .cut-thumb{ border-radius:8px; }
   html[data-hs] .booth .id{ font-size:10.5px; }
