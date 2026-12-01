@@ -469,11 +469,15 @@ html[data-hs] .reorder-step:disabled{ opacity:.3; cursor:default; }
 html[data-hs] .reorder-handle{ flex:1; min-height:34px; border:1.5px solid var(--hs-outline); border-radius:10px; background:var(--hs-orange, #E8A850); cursor:grab; touch-action:none; display:flex; align-items:center; justify-content:center; }
 html[data-hs] .reorder-handle span{ width:22px; height:12px; background-image:radial-gradient(circle, #24275c 1.6px, transparent 1.8px); background-size:6px 6px; }
 html[data-hs] .reorder-handle:active{ cursor:grabbing; }
+/* 휴대폰 좁은 카드에서 ▶ 버튼이 카드 밖으로 삐져나오던 것 고침(2026-12-01) */
+html[data-hs] .reorder-handle{ min-width:0; }
+@media (max-width:700px){ html[data-hs] .reorder-step{ width:28px; } }
 html[data-hs] .grid.reorder-mode .booth{ cursor:default; transform:none !important; }
 html[data-hs] .booth.reorder-placeholder{ opacity:.35; border-style:dashed !important; box-shadow:none !important; }
 html[data-hs] .reorder-ghost{ position:fixed !important; z-index:9999; pointer-events:none; margin:0 !important; box-shadow:6px 8px 0 var(--hs-outline) !important; transform:rotate(-2deg) !important; opacity:.95; }
 /* 순서 편집 버튼은 우선순위순 정렬 버튼 바로 옆에 붙임(둘 다 margin-left:auto 라 가운데로 벌어졌음) */
-html[data-hs] .row-heading .reorder-btn{ margin-left:8px; }
+/* 우선순위순 정렬 바로 옆에 붙임(줄 간격 14px를 줄여 버튼 사이 6px) */
+html[data-hs] .row-heading .reorder-btn{ margin-left:-8px; }
 html[data-hs] .sort-priority-btn:disabled{ opacity:.4; cursor:default; }
 html[data-hs] .reorder-btn.active{ background:var(--hs-orange, #E8A850) !important; color:#24275c !important; }
 
