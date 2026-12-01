@@ -457,6 +457,23 @@ html[data-hs] .fx-post-loading{ margin:6px 0; padding:16px 12px; font-size:13px;
 html[data-hs] .booth-modal-full > .booth-posts{ margin-top:14px; padding-top:12px; border-top:1px solid var(--panel-divider); }
 html[data-hs] .booth-modal-full > .booth-posts .booth-posts-list{ max-height:none; overflow:visible; }
 
+/* 내 순서 편집 (2026-12-01): 카드 위 손잡이·◀ ▶, 끌 때 따라오는 복제본 */
+html[data-hs] .reorder-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 12px; padding:10px 12px; border:2px dashed var(--hs-outline); border-radius:14px; font-size:13px; color:var(--ink); }
+html[data-hs] .reorder-bar[hidden]{ display:none; }
+html[data-hs] .reorder-hint{ flex:1 1 220px; }
+html[data-hs] .reorder-reset{ border:1px solid var(--hs-outline); background:var(--card-bg); color:var(--ink); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; cursor:pointer; }
+html[data-hs] .reorder-reset[hidden]{ display:none; }
+html[data-hs] .reorder-tools{ display:flex; align-items:stretch; gap:4px; margin:-1px 0 6px; }
+html[data-hs] .reorder-step{ flex:none; width:34px; min-height:34px; border:1.5px solid var(--hs-outline); border-radius:10px; background:var(--card-bg); color:var(--ink); font-size:12px; cursor:pointer; }
+html[data-hs] .reorder-step:disabled{ opacity:.3; cursor:default; }
+html[data-hs] .reorder-handle{ flex:1; min-height:34px; border:1.5px solid var(--hs-outline); border-radius:10px; background:var(--hs-orange, #E8A850); cursor:grab; touch-action:none; display:flex; align-items:center; justify-content:center; }
+html[data-hs] .reorder-handle span{ width:22px; height:12px; background-image:radial-gradient(circle, #24275c 1.6px, transparent 1.8px); background-size:6px 6px; }
+html[data-hs] .reorder-handle:active{ cursor:grabbing; }
+html[data-hs] .grid.reorder-mode .booth{ cursor:default; transform:none !important; }
+html[data-hs] .booth.reorder-placeholder{ opacity:.35; border-style:dashed !important; box-shadow:none !important; }
+html[data-hs] .reorder-ghost{ position:fixed !important; z-index:9999; pointer-events:none; margin:0 !important; box-shadow:6px 8px 0 var(--hs-outline) !important; transform:rotate(-2deg) !important; opacity:.95; }
+html[data-hs] .reorder-btn.active{ background:var(--hs-orange, #E8A850) !important; color:#24275c !important; }
+
 /* =========================================================================
    휴대폰
    ========================================================================= */
