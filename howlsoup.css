@@ -420,6 +420,12 @@ html[data-hs="a"] .booth.detail-open{ transform:translate(-2px,-2px); box-shadow
 html[data-hs="a"] .booth-inline{ border:2px solid var(--hs-outline); box-shadow:6px 6px 0 var(--hs-orange); }
 html[data-hs="a"] .booth-inline::before{ background:var(--card-bg); border-color:var(--hs-outline); border-width:2px; }
 
+/* 부스 상세의 선입금 칸: 예산과 메모 사이에 항상 보임 (2026-12-01) */
+html[data-hs] .preorder-section{ margin-top:10px; padding-top:10px; border-top:1px solid var(--panel-divider); }
+html[data-hs] .preorder-section-title{ font-size:13px; font-weight:800; color:var(--on-panel); margin-bottom:8px; }
+html[data-hs] .preorder-section .preorder-box{ margin-top:0; padding-top:0; border-top:0; }
+html[data-hs] .preorder-section [data-state="empty"] .preorder-add-btn{ margin-top:0; }
+
 /* =========================================================================
    휴대폰
    ========================================================================= */
