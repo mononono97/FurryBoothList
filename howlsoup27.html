@@ -2580,6 +2580,7 @@ function toggleSortByPriority(){
    PC는 마우스로, 휴대폰은 손가락으로 손잡이를 끌어 옮김(손잡이 밖은 그대로 스크롤됨).
    순서는 { 부스번호: 순번 } 으로 저장(기기 howlsoup27-my-order, 클라우드 myOrder)해서 동기화도 됨.
    순번이 있는 부스가 먼저 순번대로, 없는 부스는 그 뒤에 원래 순서(우선순위 정렬이 켜져 있으면 그 순서)로.
+   우선순위순 정렬을 켜도 내 순서가 먼저(2026-12-02), 방문 완료만 맨 아래로.
 ------------------------------------------------------------------------------ */
 const MY_ORDER_KEY = `${STORAGE_PREFIX}-my-order`;
 function loadMyOrder(){
@@ -2872,6 +2873,7 @@ const I18N = {
     priority3: "3순위",
     sortPriorityBtn: "우선순위순 정렬",
     reorderBtn: "순서 편집",
+    myOrderFirstNote: " · 내 순서를 정한 부스 먼저",
     reorderDone: "순서 편집 끝",
     reorderHint: "카드 위 손잡이를 끌어서 순서를 바꾸세요. 화살표로 한 칸씩 옮길 수도 있어요.",
     reorderReset: "내 순서 초기화",
@@ -3200,6 +3202,7 @@ const I18N = {
     priority3: "Priority 3",
     sortPriorityBtn: "Sort by Priority",
     reorderBtn: "Edit order",
+    myOrderFirstNote: " · your custom order first",
     reorderDone: "Done",
     reorderHint: "Drag the handle on a card to change the order, or use the arrows to move one step.",
     reorderReset: "Reset my order",
@@ -3528,6 +3531,7 @@ const I18N = {
     priority3: "優先度3",
     sortPriorityBtn: "優先度順に並び替え",
     reorderBtn: "並び順を編集",
+    myOrderFirstNote: "・自分で決めた並び順を優先",
     reorderDone: "編集を終える",
     reorderHint: "カード上のつまみをドラッグして並び順を変えられます。矢印で1つずつ移動もできます。",
     reorderReset: "並び順をリセット",
@@ -6367,14 +6371,25 @@ function renderGrid(){
   // 직접 정한 순서(내 순서)를 기본으로 씀. 관심 부스 계열은 순번 있는 부스 먼저, 모든 부스는 순번 없는 부스가 제자리
   if(isNotesView && hasMyOrder()) list = sortByMyOrder(list);
   else if(canReorder && hasMyOrder()) list = sortByMyOrderInPlace(list);
-  // 우선순위순 정렬이 켜져 있으면 그 위에 우선순위로 한 번 더 정렬(같은 순위끼리는 내 순서 유지).
+  // 우선순위순 정렬이 켜져 있으면: ① 방문 완료는 맨 아래 ② 내 순서가 있는 부스가 먼저(순번대로)
+  // ③ 순번 없는 부스는 그 뒤에 우선순위순(같은 순위끼리는 원래 순서).
+  // (2026-12-02 사용자 요청: 커스텀 정렬이 우선순위보다 먼저. 12-01에는 우선순위로 먼저 묶고 같은 순위 안에서
+  //  내 순서를 따르게 했었는데, 그 반대로 바꿈. 대신 아래 개수 문구에 "내 순서 먼저"를 붙여 버튼이 안 먹는 것처럼 보이지 않게 함)
   // 순서 편집 중에는 끈 것처럼 내 순서만 보여 줌(끌어 놓은 자리가 바로 다시 섞이지 않게).
-  // (2026-12-01 수정: 내 순서가 있으면 우선순위 정렬이 덮여서 버튼이 안 먹는 것처럼 보였음)
+  let myOrderFirst = false;
   if(sortByPriority && !isUpdatesView && !reorderMode){
-    // Array#sort는 안정 정렬이라, 같은 우선순위(혹은 둘 다 없음)끼리는 원래 순서가 유지됨
-    // 방문 완료 부스는 우선순위와 상관없이 맨 아래로(2026-12-01 사용자 요청: 정렬을 켤 때만)
-    const sortKey = id => (getVisitStatus(id) === "visited" ? 10 : 0) + (getPriority(id) || 4);
-    list = list.slice().sort((a, b) => sortKey(a.id) - sortKey(b.id));
+    // Array#sort는 안정 정렬이라, 키가 같은 부스끼리는 원래 순서가 유지됨
+    const sortKey = b => {
+      const visited = getVisitStatus(b.id) === "visited" ? 1 : 0;
+      const rank = canReorder ? myOrderRank(b.id) : Infinity;
+      return [visited, rank === Infinity ? 1 : 0, rank === Infinity ? (getPriority(b.id) || 4) : rank];
+    };
+    const keys = new Map(list.map(b => [b.id, sortKey(b)]));
+    list = list.slice().sort((a, b) => {
+      const ka = keys.get(a.id), kb = keys.get(b.id);
+      return (ka[0] - kb[0]) || (ka[1] - kb[1]) || (ka[2] - kb[2]);
+    });
+    myOrderFirst = canReorder && list.some(b => myOrderRank(b.id) !== Infinity);
   }
   const reorderBtn = document.getElementById("reorderBtn");
   reorderBtn.style.display = canReorder ? "" : "none";
@@ -6399,6 +6414,7 @@ function renderGrid(){
         amount: formatWon(getPreorderTotal(list.map(b => b.id))),
       })
     : t("circleCount", { n: list.length });
+  if(myOrderFirst) document.getElementById("currentCount").textContent += t("myOrderFirstNote");
   document.getElementById("emptyState").style.display = list.length ? "none" : "block";
   document.getElementById("emptyState").textContent = isMemoOnly && !currentQuery
     ? t("emptyMemo")
