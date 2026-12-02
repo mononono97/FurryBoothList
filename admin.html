@@ -8,7 +8,8 @@
   default-src 'self';
   script-src 'self' 'unsafe-inline' https://platform.twitter.com https://cdn.syndication.twimg.com https://www.gstatic.com https://apis.google.com;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: https://abs.twimg.com https://ton.twimg.com;
+  img-src 'self' data: https://abs.twimg.com https://ton.twimg.com https://pbs.twimg.com;
+  media-src https://video.twimg.com;
   connect-src 'self' https://raw.githubusercontent.com https://api.fxtwitter.com https://cdn.syndication.twimg.com https://syndication.twitter.com https://*.googleapis.com https://securetoken.googleapis.com https://identitytoolkit.googleapis.com;
   frame-src https://platform.twitter.com https://syndication.twitter.com https://accounts.google.com https://boothlist-4589c.firebaseapp.com;
   object-src 'none';
@@ -140,13 +141,35 @@
   .pin-check{ display:inline-flex; gap:4px; align-items:center; font-size:12.5px; }
   .booth-card .pinned{ color:#9a6416; font-size:11px; font-weight:700; margin-top:2px; }
   html[data-theme="dark"] .booth-card .pinned{ color:#e8a850; }
+  /* FxTwitter 글 카드 (2026-12-02): 하울수프27 사이트와 같은 모양, 관리 화면은 성인 글도 그대로 보여 줌 */
+  .fx-post{ padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+  .fx-post-adult{ border-color:var(--accent); }
+  .fx-post-quoted{ margin:8px 0 2px; padding:10px; border-radius:10px; background:var(--card-bg); }
+  .fx-post-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; min-width:0; }
+  .fx-post-avatar{ width:36px; height:36px; border-radius:50%; flex:none; object-fit:cover; background:var(--chip-bg); }
+  .fx-post-quoted .fx-post-avatar{ width:24px; height:24px; }
+  .fx-post-who{ display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+  .fx-post-name{ font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fx-post-handle{ font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .fx-post-adult-note{ font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px; }
+  .fx-post-text{ white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.55; }
+  .fx-post-media{ display:grid; gap:4px; margin-top:8px; border-radius:10px; overflow:hidden; max-width:560px; }
+  .fx-post-media.n2, .fx-post-media.n3, .fx-post-media.n4{ grid-template-columns:1fr 1fr; }
+  .fx-post-media.n3 > :first-child{ grid-row:span 2; }
+  .fx-post-media a{ display:block; min-height:0; }
+  .fx-post-media img, .fx-post-media video{ display:block; width:100%; height:100%; max-height:420px; object-fit:cover; background:#000; }
+  .fx-post-media.n1 img, .fx-post-media.n1 video{ height:auto; object-fit:contain; }
+  .fx-post-media.n2 img, .fx-post-media.n2 video{ aspect-ratio:3/4; }
+  .fx-post-media.n4 img, .fx-post-media.n4 video{ aspect-ratio:1/1; }
+  .fx-post-quoted-label{ margin-top:10px; font-size:12px; font-weight:700; color:var(--muted); }
+  .fx-post-loading{ padding:16px 12px; font-size:13px; color:var(--muted); border:1px dashed var(--line); border-radius:12px; }
   @media (max-width:520px){ .booth-grid{ grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>X 글 관리</h1>
-  <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 X 공식 임베드로만 보여주고, 본문·이미지는 따로 저장하지 않습니다.</div>
+  <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 FxTwitter 에서 받아 보여주며, 이 화면에서는 성인(민감한) 글도 본문·이미지를 그대로 보여 줍니다. 본문·이미지는 서버에 저장하지 않습니다.</div>
 
   <div class="panel">
     <div class="row">
@@ -574,7 +597,171 @@ function ensureWidgets(cb){
   setTimeout(() => ensureWidgets(cb), 300);
 }
 
-/* 글 임베드는 화면에 가까워졌을 때 그림(후보가 많으면 한꺼번에 그리기 무거움) */
+/* ---------- 글 보기: FxTwitter 로 읽어 이 화면에서 직접 그리기 (2026-12-02 사용자 요청) ----------
+   하울수프27 사이트(howlsoup27.html, 2026-12-01)와 같은 방식으로 api.fxtwitter.com 에서 글 정보(작성자·본문·이미지·영상·인용 글)를
+   받아 카드로 그림. 사이트와 다른 점은 성인(민감한) 글도 본문·이미지·영상을 그대로 보여 준다는 것.
+   운영자가 글을 보고 반영·제외를 정해야 하기 때문. 이 목록은 운영자 확인(checkAdmin)이 끝난 뒤에만 그려지고,
+   로그아웃하면 목록을 지움.
+   - 성인 글에는 "성인 글" 꼬리표와 "방문자 화면에서는 미리보기만 보임" 안내를 붙여, 사이트에서 어떻게 보일지 알 수 있게 함
+   - 받은 글 정보는 이 브라우저에 ADMIN_FX_CACHE_KEY("admin-fx-cache")로 따로 저장함. 방문자 페이지의 저장본
+     ("howlsoup27-fx-cache")과 이름이 달라 서로 읽거나 덮어쓰지 않음(방문자 페이지는 이 키를 읽지 않음)
+   - 화면에 가까워진 글만 불러오고(embedObserver), 동시에 FX_MAX_PARALLEL 개까지만 요청함. 저장본이 30분보다 오래되면 뒤에서 새로 받음
+   - 못 불러오면(지워진 글 등) 링크 카드와 "X 임베드로 보기" 버튼을 보여 줌 */
+const FX_API = "https://api.fxtwitter.com/status/";
+const FX_TIMEOUT_MS = 10000;
+const ADMIN_FX_CACHE_KEY = "admin-fx-cache";
+const FX_CACHE_MAX = 400;
+const FX_REFRESH_MS = 30 * 60 * 1000;
+const FX_MAX_PARALLEL = 3;
+const fxPending = new Map();
+const fxQueue = [];
+let fxActive = 0;
+
+function trimFxTweet(tw){
+  if(!tw) return null;
+  const a = tw.author || {};
+  const m = tw.media || {};
+  return {
+    id: tw.id, url: tw.url, text: tw.text, created_timestamp: tw.created_timestamp,
+    possibly_sensitive: !!tw.possibly_sensitive,
+    author: { name: a.name, screen_name: a.screen_name, avatar_url: a.avatar_url },
+    media: { all: (m.all || []).map(x => ({ type: x.type, url: x.url, thumbnail_url: x.thumbnail_url })) },
+    quote: tw.quote ? trimFxTweet(tw.quote) : undefined,
+  };
+}
+function readFxStore(){
+  try { return JSON.parse(localStorage.getItem(ADMIN_FX_CACHE_KEY) || "{}") || {}; } catch { return {}; }
+}
+function putFxCached(id, d){
+  try {
+    const store = readFxStore();
+    store[id] = { t: Date.now(), d };
+    const ids = Object.keys(store);
+    if(ids.length > FX_CACHE_MAX){
+      ids.sort((a, b) => store[a].t - store[b].t).slice(0, ids.length - FX_CACHE_MAX).forEach(k => delete store[k]);
+    }
+    localStorage.setItem(ADMIN_FX_CACHE_KEY, JSON.stringify(store));
+  } catch {}
+}
+function clearFxCache(){
+  try { localStorage.removeItem(ADMIN_FX_CACHE_KEY); } catch {}
+}
+function pumpFxQueue(){
+  while(fxActive < FX_MAX_PARALLEL && fxQueue.length){
+    const job = fxQueue.shift();
+    fxActive++;
+    job().finally(() => { fxActive--; pumpFxQueue(); });
+  }
+}
+function fetchFxPost(id){
+  if(fxPending.has(id)) return fxPending.get(id);
+  const req = new Promise((resolve, reject) => {
+    fxQueue.push(() => {
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), FX_TIMEOUT_MS) : null;
+      return fetch(FX_API + encodeURIComponent(id), ctrl ? { signal: ctrl.signal } : {})
+        .then(r => r.ok ? r.json() : Promise.reject(new Error("fx " + r.status)))
+        .then(d => {
+          if(!d || !d.tweet) throw new Error("fx empty");
+          const tw = trimFxTweet(d.tweet);
+          putFxCached(id, tw);
+          resolve(tw);
+        })
+        .catch(reject)
+        .finally(() => { if(timer) clearTimeout(timer); fxPending.delete(id); });
+    });
+    pumpFxQueue();
+  });
+  fxPending.set(id, req);
+  return req;
+}
+function fxTextHtml(text){
+  return escapeHtml(text || "").replace(/https?:\/\/[^\s<]+/g, url =>
+    `<a href="${url}" target="_blank" rel="noopener">${url.length > 48 ? url.slice(0, 46) + "…" : url}</a>`);
+}
+function fxPhotoUrl(url, size){
+  if(!url) return "";
+  return /[?&]name=/.test(url) ? url.replace(/([?&]name=)[^&]*/, "$1" + size) : url + (url.includes("?") ? "&" : "?") + "name=" + size;
+}
+function fxDate(tw){
+  const ms = tw.created_timestamp ? tw.created_timestamp * 1000 : 0;
+  return ms ? new Date(ms).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "short", day: "numeric" }) : "";
+}
+// marked: 운영자가 저장해 둔 sensitive(링크 카드/성인 표시) 값. 사이트는 이것도 성인 글로 다룸
+function buildFxPostCard(tw, marked, quoted){
+  const author = tw.author || {};
+  const handle = author.screen_name || "i";
+  const url = tw.url || `https://x.com/${encodeURIComponent(handle)}/status/${encodeURIComponent(tw.id)}`;
+  const adult = !!(tw.possibly_sensitive || marked);
+  const card = document.createElement("div");
+  card.className = "fx-post" + (quoted ? " fx-post-quoted" : "") + (adult ? " fx-post-adult" : "");
+  card.innerHTML = `
+    <div class="fx-post-head">
+      ${author.avatar_url ? `<img class="fx-post-avatar" src="${escapeHtml(author.avatar_url)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+      <div class="fx-post-who">
+        <span class="fx-post-name">${escapeHtml(author.name || handle)}</span>
+        <span class="fx-post-handle">@${escapeHtml(handle)}${fxDate(tw) ? ` · ${escapeHtml(fxDate(tw))}` : ""}</span>
+      </div>
+    </div>`;
+  if(adult){
+    const note = document.createElement("div");
+    note.className = "fx-post-adult-note";
+    note.textContent = tw.possibly_sensitive
+      ? "성인 글 (X 민감한 내용 설정) · 방문자 화면에서는 이미지 없이 글 앞부분 미리보기만 보입니다."
+      : "링크 카드로 표시된 글 · 방문자 화면에서는 이미지 없이 글 앞부분 미리보기만 보입니다.";
+    card.appendChild(note);
+  }
+  if(tw.text){
+    const body = document.createElement("div");
+    body.className = "fx-post-text";
+    body.innerHTML = fxTextHtml(tw.text);
+    card.appendChild(body);
+  }
+  const items = ((tw.media || {}).all || []).filter(m => m && (m.type === "photo" || m.type === "video" || m.type === "gif"));
+  if(items.length){
+    const grid = document.createElement("div");
+    grid.className = "fx-post-media n" + Math.min(items.length, 4);
+    items.slice(0, 4).forEach(m => {
+      if(m.type === "photo"){
+        const a = document.createElement("a");
+        a.href = fxPhotoUrl(m.url, "orig");
+        a.target = "_blank";
+        a.rel = "noopener";
+        const img = document.createElement("img");
+        img.src = fxPhotoUrl(m.url, "medium");
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        a.appendChild(img);
+        grid.appendChild(a);
+      } else {
+        const v = document.createElement("video");
+        v.src = m.url;
+        if(m.thumbnail_url) v.poster = m.thumbnail_url;
+        v.playsInline = true;
+        v.preload = "none";
+        if(m.type === "gif"){ v.autoplay = true; v.loop = true; v.muted = true; } else v.controls = true;
+        grid.appendChild(v);
+      }
+    });
+    card.appendChild(grid);
+    if(items.length > 4){
+      const more = document.createElement("div");
+      more.className = "meta";
+      more.textContent = `첨부 ${items.length}개 중 4개만 보임`;
+      card.appendChild(more);
+    }
+  }
+  if(tw.quote && !quoted){
+    const label = document.createElement("div");
+    label.className = "fx-post-quoted-label";
+    label.textContent = "인용한 글";
+    card.append(label, buildFxPostCard(tw.quote, false, true));
+  }
+  return card;
+}
+
+/* 글은 화면에 가까워졌을 때 그림(후보가 많으면 한꺼번에 FxTwitter 에 몰리지 않게) */
 const embedObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
   entries.forEach(e => {
     if(!e.isIntersecting) return;
@@ -584,27 +771,40 @@ const embedObserver = "IntersectionObserver" in window ? new IntersectionObserve
 }, { rootMargin: "600px 0px" }) : null;
 function drawEmbed(box){
   const { id, handle, sensitive } = box.dataset;
+  const marked = sensitive === "1";
   const url = `https://x.com/${encodeURIComponent(handle || "i")}/status/${id}`;
-  const linkOnly = (note) => {
-    box.innerHTML = `<div class="post-card"><div class="meta">${escapeHtml(note)}</div>
-      <a class="meta" href="${escapeHtml(url)}" target="_blank" rel="noopener">X에서 내용 확인하기</a></div>`;
+  const failed = () => {
+    if(!box.isConnected) return;
+    box.innerHTML = `<div class="post-card"><div class="meta">FxTwitter 로 글을 불러오지 못했습니다(지워졌거나 비공개일 수 있음).</div>
+      <a class="meta" href="${escapeHtml(url)}" target="_blank" rel="noopener">X에서 내용 확인하기</a>
+      <button type="button" class="tryEmbed" style="margin-left:6px;">X 임베드로 보기</button></div>`;
+    box.querySelector(".tryEmbed").addEventListener("click", () => drawXEmbed(box, url));
   };
-  if(sensitive === "1"){
-    linkOnly("X가 민감한 글로 표시했거나 \"링크 카드로 보이기\"를 누른 글입니다. 사이트에는 아이디·작성 날짜와 \"X에서 보기\" 링크만 보여요.");
+  const show = tw => { if(box.isConnected){ box.innerHTML = ""; box.appendChild(buildFxPostCard(tw, marked)); } };
+  const cached = readFxStore()[id];
+  if(cached && cached.d){
+    show(cached.d);
+    if(Date.now() - cached.t > FX_REFRESH_MS){
+      const before = JSON.stringify(cached.d);
+      fetchFxPost(id).then(tw => { if(JSON.stringify(tw) !== before) show(tw); }, () => {});
+    }
     return;
   }
-  box.innerHTML = `<div class="meta">불러오는 중…</div>`;
-  // 민감한 글로 바뀌었거나 지워진 글은 X 가 응답을 주지 않으므로 일정 시간 뒤 링크로 바꿈
-  const fallback = setTimeout(() => {
-    if(!box.querySelector("iframe")) linkOnly("임베드를 불러오지 못했습니다(지워졌거나 민감한 글일 수 있음). 사이트에는 링크만 보여요.");
-  }, 12000);
+  box.innerHTML = `<div class="fx-post-loading">불러오는 중…</div>`;
+  fetchFxPost(id).then(show, failed);
+}
+// FxTwitter 가 안 될 때만 쓰는 예전 방식(X 공식 임베드). 민감한 글·지워진 글은 X 가 그려 주지 않음
+function drawXEmbed(box, url){
+  box.innerHTML = `<div class="meta">X 임베드 불러오는 중…</div>`;
+  const linkOnly = () => {
+    box.innerHTML = `<div class="post-card"><div class="meta">X 임베드도 불러오지 못했습니다(지워졌거나 민감한 글일 수 있음).</div>
+      <a class="meta" href="${escapeHtml(url)}" target="_blank" rel="noopener">X에서 내용 확인하기</a></div>`;
+  };
+  const fallback = setTimeout(() => { if(!box.querySelector("iframe")) linkOnly(); }, 12000);
   ensureWidgets(() => {
     box.innerHTML = "";
-    window.twttr.widgets.createTweet(id, box, { theme: theme(), dnt: true, conversation: "none" })
-      .then(el => {
-        clearTimeout(fallback);
-        if(!el) linkOnly("임베드를 불러오지 못했습니다(지워졌거나 민감한 글일 수 있음). 사이트에는 링크만 보여요.");
-      }, () => {});
+    window.twttr.widgets.createTweet(box.dataset.id, box, { theme: theme(), dnt: true, conversation: "none" })
+      .then(el => { clearTimeout(fallback); if(!el) linkOnly(); }, () => {});
   });
 }
 
@@ -1142,6 +1342,9 @@ function checkAdmin(user){
   area.hidden = true;
   if(!user){
     gate.textContent = "운영자 계정으로 로그인하세요.";
+    // 이 화면은 성인 글 이미지도 그대로 보여 주므로, 로그아웃하면 그려 둔 목록과 글 저장본을 지움 (2026-12-02)
+    if(adminLoaded){ document.getElementById("list").innerHTML = ""; adminLoaded = false; }
+    clearFxCache();
     return;
   }
   gate.textContent = "권한 확인 중…";
