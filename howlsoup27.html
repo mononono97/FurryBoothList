@@ -2803,6 +2803,8 @@ const I18N = {
     preorderStatusUpcoming: "예정",
     preorderStatusClosed: "끝남",
     preorderMineTag: "내 선입금 기록 있음",
+    preorderFlag: "선입금",
+    preorderFlagDone: "선입금 수령",
     preorderNoticeTitle: "작가 선입금 안내",
     preorderNoticeLink: "선입금 링크 열기",
     preorderNoticeLinkN: "선입금 링크 {n}",
@@ -3128,6 +3130,8 @@ const I18N = {
     preorderStatusUpcoming: "Soon",
     preorderStatusClosed: "Closed",
     preorderMineTag: "You have a pre-order here",
+    preorderFlag: "Pre-order",
+    preorderFlagDone: "Picked up",
     preorderNoticeTitle: "Artist pre-order info",
     preorderNoticeLink: "Open pre-order link",
     preorderNoticeLinkN: "Pre-order link {n}",
@@ -3453,6 +3457,8 @@ const I18N = {
     preorderStatusUpcoming: "予定",
     preorderStatusClosed: "終了",
     preorderMineTag: "自分の記録あり",
+    preorderFlag: "先入金",
+    preorderFlagDone: "受取済み",
     preorderNoticeTitle: "作家さんの事前通販案内",
     preorderNoticeLink: "事前通販のリンクを開く",
     preorderNoticeLinkN: "事前通販リンク {n}",
@@ -4141,6 +4147,7 @@ function savePreorders(){
     if(total > 0) p.amount = total; else delete p.amount;
   });
   updatePreorderTotalDisplay();
+  updatePreorderFlags();
   try {
     localStorage.setItem(PREORDER_KEY, JSON.stringify(preorders));
   } catch {
@@ -5528,6 +5535,31 @@ function refreshNotesList(){
   if(isBoothListRow() && listFilter !== "everything") renderGrid();
 }
 
+/* 목록 카드의 "선입금" 꼬리표 (2026-12-02 후기 요청: 카드만 보고도 내 선입금이 있는 부스인지 알게)
+   메모 꼬리표 바로 아래에 붙음. 아직 안 받은 항목이 있으면 주황 "선입금", 모두 받았으면 옅은 "선입금 수령".
+   방문 완료 카드는 메모·우선순위를 숨기지만, 안 받은 선입금은 남김(다녀갔는데 수령을 빠뜨린 경우를 잡으려고).
+   모두 받은 선입금은 방문 완료 카드에서 숨김(초록 + 방문 완료만 남기는 규칙 유지). */
+function syncPreorderFlag(card, boothId){
+  let flag = card.querySelector(":scope > .preorder-flag");
+  const has = getPreorderItems(boothId).length > 0;
+  if(!has){ if(flag) flag.remove(); card.classList.remove("has-preorder", "preorder-done"); return; }
+  const done = isPreorderReceived(boothId);
+  if(!flag){
+    flag = document.createElement("span");
+    flag.className = "preorder-flag";
+    const memo = card.querySelector(":scope > .memo-flag");
+    if(memo) memo.after(flag); else card.prepend(flag);
+  }
+  flag.textContent = t(done ? "preorderFlagDone" : "preorderFlag");
+  card.classList.add("has-preorder");
+  card.classList.toggle("preorder-done", done);
+}
+
+// 선입금을 바꾸면 화면에 있는 카드의 꼬리표를 모두 맞춤 (상세에서 수령 여부를 바꿔도 목록을 다시 그리지 않으므로)
+function updatePreorderFlags(){
+  document.querySelectorAll(".grid .booth[data-booth-id]").forEach(card => syncPreorderFlag(card, card.dataset.boothId));
+}
+
 function updateNoteVisuals(boothId){
   document.querySelectorAll(`.booth[data-booth-id="${boothId}"]`).forEach(card => {
     card.classList.toggle("has-note", !!getNote(boothId));
@@ -6367,6 +6399,7 @@ function renderGrid(){
     memoFlag.className = "memo-flag";
     memoFlag.textContent = "";
     card.appendChild(memoFlag);
+    syncPreorderFlag(card, booth.id);
 
     const badge = document.createElement("div");
     badge.className = "no-tw-badge";
