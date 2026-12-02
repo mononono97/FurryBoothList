@@ -1541,6 +1541,17 @@
   .money-breakdown .bd-tag{ display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:999px; border:1px solid var(--panel-border); margin-left:6px; opacity:.85; }
   .money-breakdown .over{ color:var(--accent); }
   .money-breakdown tfoot td{ font-weight:700; border-bottom:none; padding-top:10px; }
+  /* 2026-12-02: 부스별 묶음 — 부스 제목 줄은 굵게 + 위쪽 구분선, 품목 줄은 들여쓰고 줄 사이 선을 옅게 */
+  .money-breakdown tr.bd-group td{ padding-top:12px; padding-bottom:4px; border-bottom:none; border-top:1px solid var(--panel-border); }
+  .money-breakdown tbody tr.bd-group:first-child td{ border-top:none; }
+  .money-breakdown tr.bd-group td.num{ font-weight:700; }
+  .money-breakdown tr.bd-item td{ border-bottom:none; padding-top:3px; padding-bottom:3px; }
+  .money-breakdown tr.bd-item td:first-child{ padding-left:22px; }
+  .money-breakdown tr.bd-item:has(+ tr.bd-group) td, .money-breakdown tbody tr.bd-item:last-child td{ padding-bottom:10px; }
+  .money-breakdown tr.bd-item .bd-tag{ margin-left:0; margin-right:6px; }
+  .money-breakdown tr.bd-item td.num{ opacity:.85; }
+  .money-breakdown tfoot td{ border-top:1px solid var(--panel-border); }
+  .money-breakdown .bd-tag-done{ background:var(--visited-bg); border-color:#4a8f3c; }
   .breakdown-note{ font-size:12px; opacity:.75; margin:10px 2px 0; line-height:1.5; }
   /* 메모 탭 카드의 "✓ 방문 완료" / "방문 예정으로" 버튼 */
   /* 카드의 방문 완료 토글. 아직 안 갔으면 연한 칩 + 빈 동그라미, 다녀왔으면 초록 칩 + 체크 동그라미
@@ -2943,6 +2954,7 @@ const I18N = {
     purchaseBreakdownEmpty: "아직 가격을 적은 구매 예정 항목이 없어요. 부스를 열어 \"구매 예정\" 칸에 품목과 가격을 적어 보세요.",
     purchaseNoPrice: "가격을 안 적은 항목 {n}개는 목록에서 빠졌어요.",
     purchaseUnnamed: "(품목 없음)",
+    breakdownPreorderItem: "선입금",
     purchaseMoneyLine: "예정 {planned} · 완료 {bought}",
     purchaseLinePlanned: "예정 {amount}",
     purchaseLineBought: "완료 {amount}",
@@ -3272,6 +3284,7 @@ const I18N = {
     purchaseBreakdownEmpty: "No items with a price yet. Open a booth and add items to its shopping list.",
     purchaseNoPrice: "{n} items without a price are not listed.",
     purchaseUnnamed: "(no item name)",
+    breakdownPreorderItem: "Pre-order",
     purchaseMoneyLine: "To buy {planned} · Bought {bought}",
     purchaseLinePlanned: "To buy {amount}",
     purchaseLineBought: "Bought {amount}",
@@ -3601,6 +3614,7 @@ const I18N = {
     purchaseBreakdownEmpty: "まだ価格を入力した購入予定がありません。ブースを開いて「購入予定」に品目と価格を入力してください。",
     purchaseNoPrice: "価格未入力の {n}件は含まれていません。",
     purchaseUnnamed: "（品目なし）",
+    breakdownPreorderItem: "事前通販",
     purchaseMoneyLine: "予定 {planned} · 済み {bought}",
     purchaseLinePlanned: "予定 {amount}",
     purchaseLineBought: "済み {amount}",
@@ -4618,6 +4632,34 @@ function breakdownHeadRow(table, labels){
     tr.appendChild(th);
   });
 }
+// 2026-12-02: 부스별 묶음 — 부스 제목 줄(부스 번호·이름 + 소계)과 그 아래 들여쓴 항목 줄
+function breakdownGroupHead(body, booth, sum, sub){
+  const tr = body.insertRow();
+  tr.className = "bd-group";
+  tr.appendChild(breakdownBoothCell(booth, sub));
+  tr.appendChild(breakdownNumCell(formatWon(sum)));
+}
+function breakdownItemRow(body, tagText, done, name, sub, amount, cls){
+  const tr = body.insertRow();
+  tr.className = "bd-item " + cls;
+  const td = document.createElement("td");
+  const tag = document.createElement("span");
+  tag.className = "bd-tag" + (done ? " bd-tag-done" : "");
+  tag.textContent = tagText;
+  td.appendChild(tag);
+  const nm = document.createElement("span");
+  nm.className = "bd-name";
+  nm.textContent = name;
+  td.appendChild(nm);
+  if(sub){
+    const s = document.createElement("div");
+    s.className = "bd-sub";
+    s.textContent = sub;
+    td.appendChild(s);
+  }
+  tr.appendChild(td);
+  tr.appendChild(breakdownNumCell(formatWon(amount)));
+}
 function openMoneyBreakdownModal(kind){
   const backdrop = document.getElementById("modalBackdrop");
   const content = document.getElementById("modalContent");
@@ -4645,21 +4687,25 @@ function openMoneyBreakdownModal(kind){
   let rows = 0;
 
   if(kind === "preorder"){
+    // 2026-12-02: 같은 부스의 항목을 한 묶음으로 — 부스 제목 줄(소계) 아래에 항목 줄
     breakdownHeadRow(table, [t("breakdownBooth"), t("breakdownAmount")]);
     let total = 0, done = 0, noAmount = 0;
     BOOTHS.forEach(booth => {
       if(!preorders[booth.id]) return;
+      const items = [];
       getPreorderItems(booth.id).forEach(item => {
         if(!(item.amount > 0)){ noAmount++; return; }
+        items.push(item);
+      });
+      if(!items.length) return;
+      const sum = items.reduce((a, it) => a + it.amount, 0);
+      const doneSum = items.reduce((a, it) => a + (it.received ? it.amount : 0), 0);
+      breakdownGroupHead(body, booth, sum,
+        items.length > 1 && doneSum && doneSum < sum ? t("breakdownReceivedSum", { done: formatWon(doneSum), pending: formatWon(sum - doneSum) }) : "");
+      items.forEach(item => {
         const sub = [item.date, item.platform, item.memo].filter(Boolean).join(" · ");
-        const tr = body.insertRow();
-        const cell = breakdownBoothCell(booth, sub);
-        const tag = document.createElement("span");
-        tag.className = "bd-tag";
-        tag.textContent = t(item.received ? "breakdownReceived" : "breakdownPending");
-        cell.insertBefore(tag, cell.querySelector(".bd-sub"));
-        tr.appendChild(cell);
-        tr.appendChild(breakdownNumCell(formatWon(item.amount)));
+        breakdownItemRow(body, t(item.received ? "breakdownReceived" : "breakdownPending"), item.received,
+          sub || t("breakdownPreorderItem"), "", item.amount, item.received ? "bd-bought" : "bd-planned");
         total += item.amount;
         if(item.received) done += item.amount;
         rows++;
@@ -4678,22 +4724,26 @@ function openMoneyBreakdownModal(kind){
     }
     note.textContent = !rows ? t("preorderBreakdownEmpty") : noAmount ? t("breakdownNoAmount", { n: noAmount }) : "";
   } else if(kind === "purchase"){
-    // 구매 예정 항목(2026-12-02): 부스 순서대로 항목마다 한 줄, 구매 완료/구매 예정 꼬리표 + 품목 + 가격
+    // 구매 예정 항목(2026-12-02): 부스 번호 순서로 부스마다 제목 줄 한 번(부스 소계) + 그 아래 품목 줄
+    // 품목 줄은 구매 예정 먼저, 구매 완료는 아래로(같은 상태 안에서는 적은 순서 유지)
     breakdownHeadRow(table, [t("breakdownBooth"), t("breakdownAmount")]);
     let planned = 0, bought = 0, noPrice = 0;
     BOOTHS.forEach(booth => {
+      const items = [];
       getPurchaseItems(booth.id).forEach(item => {
         if(!purchaseItemHasDetails(item)) return;
         if(!(item.price > 0)){ noPrice++; return; }
-        const tr = body.insertRow();
-        tr.className = item.bought ? "bd-bought" : "bd-planned";
-        const cell = breakdownBoothCell(booth, item.name.trim() || t("purchaseUnnamed"));
-        const tag = document.createElement("span");
-        tag.className = "bd-tag" + (item.bought ? " bd-tag-done" : "");
-        tag.textContent = t(item.bought ? "breakdownBought" : "breakdownPlanned");
-        cell.insertBefore(tag, cell.querySelector(".bd-sub"));
-        tr.appendChild(cell);
-        tr.appendChild(breakdownNumCell(formatWon(item.price)));
+        items.push(item);
+      });
+      if(!items.length) return;
+      items.sort((a, b) => (a.bought ? 1 : 0) - (b.bought ? 1 : 0));
+      const sum = items.reduce((a, it) => a + it.price, 0);
+      const boughtSum = items.reduce((a, it) => a + (it.bought ? it.price : 0), 0);
+      breakdownGroupHead(body, booth, sum,
+        items.length > 1 && boughtSum && boughtSum < sum ? t("breakdownBoughtSum", { bought: formatWon(boughtSum), planned: formatWon(sum - boughtSum) }) : "");
+      items.forEach(item => {
+        breakdownItemRow(body, t(item.bought ? "breakdownBought" : "breakdownPlanned"), item.bought,
+          item.name.trim() || t("purchaseUnnamed"), "", item.price, item.bought ? "bd-bought" : "bd-planned");
         if(item.bought) bought += item.price; else planned += item.price;
         rows++;
       });
