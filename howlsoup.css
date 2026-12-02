@@ -428,6 +428,10 @@ html[data-hs] .preorder-section [data-state="empty"] .preorder-add-btn{ margin-t
 
 /* 작가 X 글: FxTwitter 로 받아 직접 그리는 카드 (2026-12-01, 예전엔 X 공식 임베드) */
 html[data-hs] .fx-post{ margin:6px 0; padding:12px; border:2px solid var(--hs-outline); border-radius:14px; background:var(--card-bg); color:var(--ink); }
+/* 부스 인포(상단 고정) 글: 주황 테두리 + 주황 라벨로 일반 글과 구분 (2026-12-02) */
+html[data-hs] .booth-post-info-tag{ background:var(--hs-orange); color:var(--hs-indigo-deep); padding:1px 9px; font-size:11px; }
+html[data-hs] .booth-post-wrap.is-pinned > div:last-child > .fx-post,
+html[data-hs] .booth-post-wrap.is-pinned > div:last-child > .booth-post-card{ border-color:var(--hs-orange); border-width:3px; }
 html[data-hs] .fx-post-quoted{ margin:8px 0 2px; padding:10px; border-width:1px; border-radius:10px; }
 html[data-hs] .fx-post-head{ display:flex; align-items:center; gap:8px; margin-bottom:8px; min-width:0; }
 html[data-hs] .fx-post-avatar{ width:36px; height:36px; border-radius:50%; flex:none; object-fit:cover; background:var(--panel-field); }

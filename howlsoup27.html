@@ -1511,6 +1511,11 @@
   .booth-post-preorder-tag{
     font-size:10.5px; font-weight:700; padding:0 7px; border-radius:999px; background:#2f8f8a; color:#eafcfb; margin-right:auto;
   }
+  /* 부스 인포(상단 고정) 글 표시 (2026-12-02) */
+  .booth-post-info-tag{
+    font-size:10.5px; font-weight:800; padding:0 7px; border-radius:999px; background:var(--accent); color:#fff; margin-right:auto;
+  }
+  .booth-post-info-tag:has(+ .booth-post-preorder-tag){ margin-right:0; }
   .booth .updated-on{ font-size:11px; color:var(--accent); font-weight:600; margin-top:2px; white-space:nowrap; }
   .booth .new-badge{
     display:inline-block; margin-right:4px; padding:0 5px; border-radius:4px;
@@ -2809,6 +2814,7 @@ const I18N = {
     preorderNoticePost: "선입금 글 보기",
     preorderNoticeHint: "기간은 운영자가 작가 글을 보고 적은 값이에요. 정확한 내용은 작가 글을 확인해 주세요.",
     preorderPostTag: "선입금 글",
+    boothInfoTag: "부스 인포",
     mapBtn: "배치도",
     mapHint: "부스를 눌러서 메모/부스 정보를 확인하세요 (공식 일요일 부스 안내 기준)",
     mapTitle: "하울수프 27 부스 배치도",
@@ -3134,6 +3140,7 @@ const I18N = {
     preorderNoticePost: "View pre-order post",
     preorderNoticeHint: "Dates were entered by the site operator from the artist's post. Please check the post for details.",
     preorderPostTag: "Pre-order post",
+    boothInfoTag: "Booth info",
     mapBtn: "Map",
     mapHint: "Click a booth to see notes/booth info (based on the official Sunday booth guide)",
     mapTitle: "Howl Soup 27 booth map",
@@ -3459,6 +3466,7 @@ const I18N = {
     preorderNoticePost: "事前通販の投稿を見る",
     preorderNoticeHint: "期間は運営者が作家さんの投稿を見て入力したものです。詳しくは投稿をご確認ください。",
     preorderPostTag: "事前通販の投稿",
+    boothInfoTag: "お品書き",
     mapBtn: "配置図",
     mapHint: "ブースを押してメモ・ブース情報を確認してください（公式の日曜日ブース案内に基づく）",
     mapTitle: "ハウルスープ27 ブース配置図",
@@ -5986,6 +5994,10 @@ function watchPostsListScroll(list){
   update();
 }
 
+// 운영자가 관리 화면에서 "부스 인포로 고정"한 글: approved.{글id}.pinned === true (2026-12-02).
+// 부스마다 여러 개를 고정할 수 있고, 고정이 없는 부스는 예전처럼 최신순 그대로.
+function isBoothInfoPost(entry){ return entry && entry.pinned === true ? 1 : 0; }
+
 // 부스 상세의 상품 정보 글 목록. 글마다 위에 "숨기기" 버튼을 달고, 숨긴 글은 목록에서 뺌.
 // 숨긴 글이 있으면 제목 옆 "모두 보기"로 숨긴 글까지 펼쳐 보고, 거기서 "다시 보이기"로 복구함 (2026-10-26).
 // 숨긴 글은 펼칠 때 처음 임베드함(가려진 칸에 X 임베드를 그리면 높이를 못 재서 빈 칸 판정이 틀어짐)
@@ -5997,7 +6009,9 @@ function buildBoothPosts(booth, onShown){
     const ids = Object.keys(approved)
       .filter(id => approved[id] && approved[id].booth === booth.id)
       .sort(newestPostFirst);
-    // 선입금 탭에서 열면 선입금 글을 맨 위로 (나머지는 최신순 그대로, 2026-11-15)
+    // 운영자가 관리 화면에서 "부스 인포"(메뉴판·가격표)로 고정한 글은 맨 위로. 고정 글끼리는 최신순 (2026-12-02)
+    ids.sort((a, b) => isBoothInfoPost(approved[b]) - isBoothInfoPost(approved[a]));
+    // 선입금 필터에서 열면 선입금 글을 그보다도 위로 (나머지 순서는 그대로, 2026-11-15)
     if(isPreorderListActive()) ids.sort((a, b) => !!preorderMeta(approved[b]) - !!preorderMeta(approved[a]));
     if(!ids.length || !box.isConnected) return;
     box.hidden = false;
@@ -6037,6 +6051,14 @@ function buildBoothPosts(booth, onShown){
         if(!ids.some(isPostHidden)) showAll = false;   // 숨긴 글이 다 복구되면 펼침도 끝냄
         update();
       });
+      // 고정한 부스 인포 글에는 "부스 인포" 표시 (2026-12-02)
+      if(isBoothInfoPost(approved[id])){
+        wrap.classList.add("is-pinned");
+        const tag = document.createElement("span");
+        tag.className = "booth-post-info-tag";
+        tag.textContent = t("boothInfoTag");
+        bar.appendChild(tag);
+      }
       // 운영자가 선입금 글로 표시한 글에는 "선입금 글" 표시 (2026-11-15)
       if(preorderMeta(approved[id])){
         const tag = document.createElement("span");
