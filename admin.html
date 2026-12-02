@@ -134,6 +134,12 @@
   .preorder-edit textarea.po-link{ flex:1 1 300px; font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); resize:vertical; min-height:32px; }
   .preorder-edit .hint{ flex-basis:100%; color:var(--muted); font-size:11.5px; }
   .preorder-tag{ color:var(--ok) !important; font-weight:700; }
+  /* 부스 인포(상단 고정, 2026-12-02): 사이트 부스 상세에서 맨 위에 "부스 인포" 라벨로 보일 글 */
+  .reasons span.pin-tag{ background:#e8a850; color:#2f3270; font-weight:700; }
+  .reasons span.pin-hint{ border:1px dashed #e8a850; background:transparent; }
+  .pin-check{ display:inline-flex; gap:4px; align-items:center; font-size:12.5px; }
+  .booth-card .pinned{ color:#9a6416; font-size:11px; font-weight:700; margin-top:2px; }
+  html[data-theme="dark"] .booth-card .pinned{ color:#e8a850; }
   @media (max-width:520px){ .booth-grid{ grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:8px; } }
 </style>
 </head>
@@ -483,12 +489,13 @@ function fetchPostInfo(id, candidate){
     })
     .catch(fromCandidate);
 }
-function approve(id, booth, handle, candidate, preorder, preorderChecked){
+function approve(id, booth, handle, candidate, preorder, preorderChecked, pinned){
   return fetchPostInfo(id, candidate).then(info => {
     const entry = { booth, handle: info.handle || handle, at: new Date().toISOString(), sensitive: info.sensitive, quoted: info.quoted || null };
     // 선입금 정보 칸을 보고 반영했으면 그 값도 함께 저장 (2026-11-15)
     if(preorder) entry.preorder = preorder;
     if(preorderChecked) entry.preorderChecked = true;
+    if(pinned) entry.pinned = true;   // 부스 인포로 고정 (2026-12-02)
     return writeDecision({
       approved: { [id]: entry },
       excluded: { [id]: FieldValue.delete() },
@@ -528,6 +535,20 @@ function exclude(id){
 function setLinkOnly(id, on){
   return writeDecision({ approved: { [id]: { sensitive: on } } }).then(() => {
     decisions.approved[id].sensitive = on;
+  });
+}
+/* 부스 인포 고정 (2026-12-02 사용자 요청)
+   메뉴판·가격표처럼 방문자가 제일 먼저 봐야 할 글을 approved.{id}.pinned = true 로 저장하면
+   하울수프27 사이트(howlsoup27.html) 부스 상세 글 목록 맨 위에 "부스 인포" 라벨과 함께 고정됨.
+   부스마다 여러 개를 고정할 수 있고(고정 글끼리는 최신순), 해제하면 필드를 지움.
+   어떤 글이 인포인지는 자동으로 정하지 않고, 수집기가 붙인 이유(인포, 또는 가격+품목)로 "부스 인포 추천"만 표시함. */
+function looksLikeBoothInfo(c){
+  const r = (c && c.reasons) || [];
+  return r.includes("인포") || (r.includes("가격") && r.includes("품목"));
+}
+function setPinned(id, on){
+  return writeDecision({ approved: { [id]: { pinned: on ? true : FieldValue.delete() } } }).then(() => {
+    if(on) decisions.approved[id].pinned = true; else delete decisions.approved[id].pinned;
   });
 }
 function undo(id){
@@ -726,6 +747,7 @@ function buildBoothCard(id, postIds){
     <div class="name">${escapeHtml(booth.name)}</div>
     ${booth.rep ? `<div class="rep">${escapeHtml(booth.rep)}</div>` : ""}
     ${latest.getTime() ? `<div class="latest">${latest.getMonth() + 1}/${latest.getDate()} 갱신</div>` : ""}
+    ${postIds.some(pid => (decisions.approved[pid] || {}).pinned) ? `<div class="pinned">부스 인포 고정됨</div>` : ""}
   `;
   // 사이트와 같은 순서로 대표 이미지를 고름: 부스컷 → 프로필 사진 → 부스명 첫 글자
   const thumb = card.querySelector(".thumb");
@@ -759,7 +781,9 @@ function renderBoothPosts(list, id, postIds){
   head.append(back, title, count);
   list.appendChild(head);
   const byId = new Map(candidates.map(c => [c.id, c]));
-  postIds.forEach(pid => {
+  // 사이트와 같은 순서: 부스 인포로 고정한 글이 맨 위, 나머지는 최신순 (2026-12-02)
+  const isPinned = pid => (decisions.approved[pid] || {}).pinned ? 1 : 0;
+  [...postIds].sort((a, b) => isPinned(b) - isPinned(a)).forEach(pid => {
     const saved = decisions.approved[pid] || {};
     list.appendChild(buildPost(byId.get(pid) || {
       id: pid, handle: saved.handle || "", booths: [saved.booth].filter(Boolean),
@@ -851,7 +875,7 @@ function buildPost(c){
       <span class="booth-tag">${official ? "행사 안내" : escapeHtml((approvedBooth ? [approvedBooth] : boothIds).map(id => `${id} ${boothName(id)}`).join(" · ") || "부스 미지정")}</span>
       ${c.handle ? `<span class="meta">@${escapeHtml(c.handle)}</span>` : ""}
       ${c.created ? `<span class="meta">${escapeHtml(fmtDate(c.created))}</span>` : ""}
-      <span class="reasons">${(c.reasons || []).map(r => `<span>${escapeHtml(r)}</span>`).join("")}${((decisions.approved[c.id] || {}).sensitive ?? c.sensitive) ? `<span class="sensitive-tag">${(decisions.approved[c.id] || {}).gone ? "지워진 글 · 링크 카드" : "민감한 글 · 링크 카드"}</span>` : ""}${(decisions.approved[c.id] || {}).preorder ? `<span class="preorder-tag">💳 선입금 글</span>` : ""}</span>
+      <span class="reasons">${(c.reasons || []).map(r => `<span>${escapeHtml(r)}</span>`).join("")}${((decisions.approved[c.id] || {}).sensitive ?? c.sensitive) ? `<span class="sensitive-tag">${(decisions.approved[c.id] || {}).gone ? "지워진 글 · 링크 카드" : "민감한 글 · 링크 카드"}</span>` : ""}${(decisions.approved[c.id] || {}).preorder ? `<span class="preorder-tag">💳 선입금 글</span>` : ""}${official ? "" : (decisions.approved[c.id] || {}).pinned ? `<span class="pin-tag">부스 인포 · 상단 고정</span>` : looksLikeBoothInfo(c) ? `<span class="pin-hint" title="수집기가 인포·가격·품목 단어를 찾은 글입니다. 메뉴판·가격표가 맞으면 고정하세요.">부스 인포 추천</span>` : ""}</span>
     </div>
     <div class="embed"></div>
     <div class="actions"></div>
@@ -886,6 +910,18 @@ function buildPost(c){
         choices.map(b => `<option value="${escapeHtml(b.id)}">${escapeHtml(b.id)} ${escapeHtml(b.name)}</option>`).join("");
       actions.appendChild(select);
     }
+    // 부스 인포로 고정: 추천 글이면 미리 체크해 두고, 운영자가 보고 맞으면 그대로 반영 (2026-12-02)
+    let pinBox = null, pinLabel = null;
+    if(!official){
+      const label = document.createElement("label");
+      label.className = "pin-check";
+      label.title = "사이트 부스 상세에서 이 글을 맨 위에 \"부스 인포\" 라벨로 고정합니다. 메뉴판·가격표 글에 쓰세요.";
+      pinBox = document.createElement("input");
+      pinBox.type = "checkbox";
+      pinBox.checked = looksLikeBoothInfo(c);
+      label.append(pinBox, document.createTextNode("부스 인포로 고정"));
+      pinLabel = label;
+    }
     const ok = document.createElement("button");
     ok.className = "ok";
     ok.textContent = "반영";
@@ -899,12 +935,13 @@ function buildPost(c){
       let preorder = null;
       try { preorder = poEditor ? poEditor.getValue() : null; }
       catch(err){ errBox.textContent = err.message; errBox.hidden = false; return; }
-      run(() => official ? approveOfficial([c.id]) : approve(c.id, booth, c.handle, c, preorder, !!poEditor));
+      run(() => official ? approveOfficial([c.id]) : approve(c.id, booth, c.handle, c, preorder, !!poEditor, !!(pinBox && pinBox.checked)));
     });
     const no = document.createElement("button");
     no.textContent = "제외";
     no.addEventListener("click", () => run(() => exclude(c.id)));
     actions.append(ok, no);
+    if(pinLabel) actions.appendChild(pinLabel);
   } else {
     const back = document.createElement("button");
     back.textContent = "대기로 되돌리기";
@@ -919,6 +956,15 @@ function buildPost(c){
         : "X 임베드가 \"Not found\" 등으로 나올 때 누르세요. 사이트에는 아이디·작성 날짜와 \"X에서 보기\" 링크만 보여요.";
       toggle.addEventListener("click", () => run(() => setLinkOnly(c.id, !linkOnly)));
       actions.appendChild(toggle);
+      const pinned = !!decisions.approved[c.id].pinned;
+      const pin = document.createElement("button");
+      if(!pinned) pin.className = "ok";
+      pin.textContent = pinned ? "부스 인포 고정 해제" : "부스 인포로 고정";
+      pin.title = pinned
+        ? "사이트에서 다른 글과 같이 최신순으로 보입니다."
+        : "사이트 부스 상세에서 이 글을 맨 위에 \"부스 인포\" 라벨로 고정합니다. 한 부스에 여러 개 고정할 수 있어요.";
+      pin.addEventListener("click", () => run(() => setPinned(c.id, !pinned)));
+      actions.appendChild(pin);
     }
     if(poEditor){
       const save = document.createElement("button");
