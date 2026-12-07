@@ -6485,13 +6485,18 @@ function loadOfficialFeed(box){
    - 목록은 기본으로 오늘 이후(끝나지 않은) 일정만. "지난 일정도 보기"로 지난 일정까지.
 ------------------------------------------------------------- */
 const CAL_CATS = ["event", "ticket", "print", "preorder", "booth", "recruit"];
-const CAL_FILTER_KEY = `${STORAGE_PREFIX}-calendar-filter`;
+// 분류 켜고 끄기(2026-12-07 사용자 요청): 아무것도 안 골랐으면 "전체"(모두 보임). 분류 버튼을 누르면 그 분류가 켜져
+// 켜진 분류만 달력·목록에 보이고, 다시 누르면 꺼짐(여러 개 함께 켤 수 있음). "전체"를 누르면 고른 것을 모두 풂.
+const CAL_FILTER_KEY = `${STORAGE_PREFIX}-calendar-cats`;
 const CAL_EVENT_DATE = "2027-01-16";
 let calMonth = null;          // "YYYY-MM" 지금 보는 달
 let calSelected = null;       // 누른 날짜 "YYYY-MM-DD" (없으면 목록 전체)
 let calShowPast = false;
-let calFilter = "all";
-try { const f = localStorage.getItem(CAL_FILTER_KEY); if(f === "all" || CAL_CATS.includes(f)) calFilter = f; } catch {}
+let calOn = new Set();   // 켠 분류. 비어 있으면 전체
+try {
+  const saved = JSON.parse(localStorage.getItem(CAL_FILTER_KEY) || "[]");
+  if(Array.isArray(saved)) calOn = new Set(saved.filter(c => CAL_CATS.includes(c)));
+} catch {}
 let calAutoSig = "";
 
 function calText(v){
@@ -6544,7 +6549,9 @@ function renderCalendarView(){
   const today = kstToday();
   if(!calMonth) calMonth = today.slice(0, 7);
   const all = calendarEvents();
-  const visible = all.filter(ev => calFilter === "all" || ev.cat === calFilter);
+  const cats = CAL_CATS.filter(c => all.some(ev => ev.cat === c));
+  const onCats = new Set([...calOn].filter(c => cats.includes(c)));   // 일정이 없는 분류를 켜 둔 건 무시
+  const visible = all.filter(ev => !onCats.size || onCats.has(ev.cat));
   const [y, m] = calMonth.split("-").map(Number);
   const first = calYmd(y, m, 1);
   const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -6605,7 +6612,6 @@ function renderCalendarView(){
     </li>`;
   }).join("");
 
-  const cats = CAL_CATS.filter(c => all.some(ev => ev.cat === c));
   el.innerHTML = `
     <div class="cal-layout">
       <section class="cal-month" aria-label="${escapeHtml(t("calendarBtn"))}">
@@ -6620,7 +6626,10 @@ function renderCalendarView(){
       </section>
       <section class="cal-list-wrap">
         <div class="cal-filters" role="group">
-          ${["all", ...cats].map(c => `<button type="button" data-cal-filter="${c}" class="${c === calFilter ? "active" : ""}${c !== "all" ? ` cat-${c}` : ""}">${escapeHtml(c === "all" ? t("calAll") : t("calCat_" + c))}</button>`).join("")}
+          ${["all", ...cats].map(c => {
+            const on = c === "all" ? !onCats.size : onCats.has(c);
+            return `<button type="button" data-cal-filter="${c}" aria-pressed="${on}" class="${on ? "active" : ""}${c !== "all" ? ` cat-${c}` : ""}">${escapeHtml(c === "all" ? t("calAll") : t("calCat_" + c))}</button>`;
+          }).join("")}
         </div>
         <div class="cal-list-head">
           <h2>${escapeHtml(listTitle)}</h2>
@@ -6648,8 +6657,14 @@ function renderCalendarView(){
     }
   }));
   el.querySelectorAll("[data-cal-filter]").forEach(btn => btn.addEventListener("click", () => {
-    calFilter = btn.dataset.calFilter;
-    try { localStorage.setItem(CAL_FILTER_KEY, calFilter); } catch {}
+    const c = btn.dataset.calFilter;
+    if(c === "all") calOn = new Set();
+    else {
+      calOn = new Set([...calOn].filter(x => cats.includes(x)));
+      if(calOn.has(c)) calOn.delete(c); else calOn.add(c);
+      if(cats.length && cats.every(x => calOn.has(x))) calOn = new Set();   // 다 켜면 "전체"와 같음
+    }
+    try { localStorage.setItem(CAL_FILTER_KEY, JSON.stringify([...calOn])); } catch {}
     renderCalendarView();
   }));
   const clear = el.querySelector("[data-cal-clear]");
