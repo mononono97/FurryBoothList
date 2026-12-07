@@ -3048,7 +3048,7 @@ const I18N = {
     calPreorderStartTitle: "{booth} 선입금 시작",
     calNote: "일정은 공식 공지를 옮겨 적은 것이라 바뀔 수 있어요. 정확한 내용은 공지를 확인해 주세요.",
     comingSoon: "Coming soon",
-    infoHint: "행사 일정 · 행사장 약도 · 날씨 정보",
+    infoHint: "공식 소식 · 행사 일정 · 날씨 · 행사장 약도",
     infoTransitTitle: "행사 일정 · 장소",
     infoOfficialSite: "공식 사이트에서 자세히 보기",
     infoFaqLink: "자주 묻는 질문(FAQ)",
@@ -3413,7 +3413,7 @@ const I18N = {
     calPreorderStartTitle: "{booth} pre-order opens",
     calNote: "Dates are copied from official notices and may change. Please check the notice for details.",
     comingSoon: "Coming soon",
-    infoHint: "Schedule · Venue map · Weather",
+    infoHint: "Announcements · Schedule · Weather · Venue map",
     infoTransitTitle: "Dates & Venue",
     infoOfficialSite: "More details on the official site",
     infoFaqLink: "FAQ",
@@ -3778,7 +3778,7 @@ const I18N = {
     calPreorderStartTitle: "{booth} 事前通販開始",
     calNote: "日程は公式告知を書き写したもので、変わることがあります。詳しくは告知をご確認ください。",
     comingSoon: "Coming soon",
-    infoHint: "日程・会場地図・天気",
+    infoHint: "公式のお知らせ・日程・天気・会場地図",
     infoTransitTitle: "日程・会場",
     infoOfficialSite: "公式サイトで詳しく見る",
     infoFaqLink: "よくある質問（FAQ）",
@@ -7684,6 +7684,7 @@ function renderTimetableView(){
   const el = document.getElementById("infoView");
   const modes = [["official", "timetableModeOfficial"], ["group", "timetableModeGroup"]];
   document.getElementById("currentCount").textContent = t(timetableMode === "group" ? "groupPhotoHint" : "timetableHint");
+  // 순서: 공식 계정 소식 → 행사 일정·장소 → 날씨 → 행사장 약도(맨 아래) (2026-12-07)
   el.innerHTML = `
     <section class="info-section">
       <div class="visit-filter timetable-modes" id="timetableModes">
@@ -7792,7 +7793,16 @@ function renderGroupPhotos(){
 function renderInfoView(){
   const el = document.getElementById("infoView");
   const venueName = VENUE_NAME[currentLang] || VENUE_NAME.ko;
+  // 순서: 공식 계정 소식 → 행사 일정·장소 → 날씨 → 행사장 약도(맨 아래) (2026-12-07 요청)
   el.innerHTML = `
+    <section class="info-section">
+      <h2>${escapeHtml(t("infoNewsTitle"))}</h2>
+      <div class="official-feed" id="officialFeed">
+        <div class="placeholder">${escapeHtml(t("infoNewsLoading"))}</div>
+      </div>
+      <a class="info-map-link" href="https://x.com/${OFFICIAL_X_HANDLE}" target="_blank" rel="noopener">${escapeHtml(t("infoNewsOpenX", { handle: OFFICIAL_X_HANDLE }))}</a>
+    </section>
+
     <section class="info-section">
       <h2>${escapeHtml(t("infoTransitTitle"))}</h2>
       <div class="venue-name">${escapeHtml(EVENT_PERIOD_TEXT[currentLang] || EVENT_PERIOD_TEXT.ko)}</div>
@@ -7805,24 +7815,16 @@ function renderInfoView(){
     </section>
 
     <section class="info-section">
+      <h2>${escapeHtml(t("infoWeatherTitle"))}</h2>
+      <div id="weatherDays">${escapeHtml(t("infoWeatherLoading"))}</div>
+    </section>
+
+    <section class="info-section">
       <h2>${escapeHtml(t("infoMapTitle"))}</h2>
       <div class="info-map-wrap">
         <iframe src="https://www.google.com/maps?q=${encodeURIComponent(VENUE_MAP_QUERY)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <a class="info-map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(VENUE_MAP_QUERY)}" target="_blank" rel="noopener">${escapeHtml(t("infoOpenMap"))}</a>
-    </section>
-
-    <section class="info-section">
-      <h2>${escapeHtml(t("infoNewsTitle"))}</h2>
-      <div class="official-feed" id="officialFeed">
-        <div class="placeholder">${escapeHtml(t("infoNewsLoading"))}</div>
-      </div>
-      <a class="info-map-link" href="https://x.com/${OFFICIAL_X_HANDLE}" target="_blank" rel="noopener">${escapeHtml(t("infoNewsOpenX", { handle: OFFICIAL_X_HANDLE }))}</a>
-    </section>
-
-    <section class="info-section">
-      <h2>${escapeHtml(t("infoWeatherTitle"))}</h2>
-      <div id="weatherDays">${escapeHtml(t("infoWeatherLoading"))}</div>
     </section>
   `;
 
