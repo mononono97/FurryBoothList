@@ -6246,23 +6246,71 @@ function buildBoothPosts(booth, onShown){
   return box;
 }
 
-// 행사 안내 탭: 공식 X 계정(@FURSTCLASS_KR)의 글을 정해진 높이 안에서 스크롤로 보여줌.
-// X 타임라인 위젯은 로그인하지 않은 방문자에게 막혀(429) 빈 상자만 보이므로 쓰지 않음.
-// 1) 보여줄 글은 운영자가 관리 화면(admin.html)의 "행사 안내 글"에서 반영한 글(boothPosts/main 의 official).
-//    예전에는 방문자 브라우저가 비공식 API(FxTwitter)에서 글 목록을 받았는데, X 약관에 맞추려고 뺌 (2026-10-05)
-// 2) 글마다 X 개별 글 임베드(createTweet, 로그인 불필요)로 그림. 한 번에 다 그리면 무거우므로
-//    처음 몇 개만 그리고, 상자 안에서 아래로 스크롤하면 이어서 그림.
-// 반영된 글이 하나도 없거나 읽지 못하면 OFFICIAL_POST_FALLBACK_IDS(2026-10-02 기준 최근 글)를 대신 씀.
+// 행사 안내 탭: 하울수프 공식 X 계정(@HowlSoup)의 글을 정해진 높이 안에서 스크롤로 보여줌 (2026-12-07 사용자 요청).
+// Furst Class 화면(index.html)은 관리 화면에서 반영한 글(boothPosts/main 의 official, @FURSTCLASS_KR)을 쓰지만,
+// 이 페이지는 그 공용 목록을 쓰지 않고 방문자 브라우저가 FxTwitter 에서 @HowlSoup 프로필 글 목록을 직접 받음
+// (수집기·관리 화면 없이 동작, 부스 상품 글과 같은 FxTwitter 방식). 그래서 index.html·admin.html 동작은 그대로.
+// - OFFICIAL_SINCE(2026-11-05 00:00 KST) 이후 글만. 리트윗과 다른 계정에 단 답글은 뺌(자기 글에 이어 단 답글은 넣음).
+// - 목록은 최신순. 프로필 목록 한 페이지는 약 20개라 OFFICIAL_SINCE 보다 오래된 글이 나올 때까지 최대 OFFICIAL_MAX_PAGES 쪽을 넘김.
+// - 받은 목록은 OFFICIAL_TIMELINE_KEY 에 저장하고 30분(FX_REFRESH_MS) 안에 다시 열면 저장본을 씀. 못 받으면 저장본, 그것도 없으면 X 링크 안내.
+// - 글 하나하나는 프로필 목록에 들어 있는 글 정보를 FxTwitter 글 저장본(FX_CACHE_KEY)에 넣어 두므로 다시 받지 않고 바로 그림.
 const OFFICIAL_POST_BATCH = 4;       // 한 번에 그리는 글 수
-const OFFICIAL_POST_FALLBACK_IDS = [
-  "2104521337406726510", "2103382992215560409", "2102277349509050694",
-  "2097718475032809727", "2091465987191136588", "2089244521016197369",
-];
+const OFFICIAL_SINCE_MS = Date.UTC(2026, 10, 4, 15, 0, 0);   // 2026-11-05 00:00 KST
+const OFFICIAL_MAX_PAGES = 6;
+const OFFICIAL_TIMELINE_KEY = `${STORAGE_PREFIX}-official-timeline`;
+const FX_PROFILE_API = "https://api.fxtwitter.com/2/profile/";
+
+function readOfficialTimelineCache(){
+  try {
+    const c = JSON.parse(localStorage.getItem(OFFICIAL_TIMELINE_KEY) || "null");
+    return c && Array.isArray(c.ids) ? c : null;
+  } catch { return null; }
+}
+
+function fetchOfficialProfilePage(cursor){
+  const ctrl = window.AbortController ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), FX_TIMEOUT_MS) : null;
+  // FxTwitter 는 대문자 아이디에 가끔 빈 결과를 줘서 소문자로 요청함
+  const url = FX_PROFILE_API + OFFICIAL_X_HANDLE.toLowerCase() + "/statuses" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
+  return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+    .then(r => r.ok ? r.json() : Promise.reject(new Error("fx profile " + r.status)))
+    .finally(() => { if(timer) clearTimeout(timer); });
+}
+
+async function fetchOfficialTimelineIds(){
+  const handle = OFFICIAL_X_HANDLE.toLowerCase();
+  const found = new Map();   // id -> 글 정보
+  let cursor = null;
+  for(let page = 0; page < OFFICIAL_MAX_PAGES; page++){
+    const d = await fetchOfficialProfilePage(cursor);
+    const results = (d && d.results) || [];
+    if(page === 0 && !results.length) throw new Error("fx profile empty");
+    let lastOwnTime = null;
+    results.forEach(p => {
+      const author = ((p.author || {}).screen_name || "").toLowerCase();
+      if(!p.id || p.reposted_by || author !== handle) return;
+      const time = (p.created_timestamp || 0) * 1000;
+      lastOwnTime = time;
+      const reply = p.replying_to;
+      if(reply && String(reply.screen_name || "").toLowerCase() !== handle) return;
+      if(time >= OFFICIAL_SINCE_MS && !found.has(String(p.id))) found.set(String(p.id), p);
+    });
+    cursor = d && d.cursor && d.cursor.bottom;
+    // 목록은 최신순(맨 위 고정 글·리트윗은 예외)이라, 쪽의 마지막 자기 글이 기준일보다 오래되면 그만 넘김
+    if(!cursor || !results.length || (lastOwnTime !== null && lastOwnTime < OFFICIAL_SINCE_MS)) break;
+  }
+  found.forEach((tw, id) => putFxCached(id, tw));
+  const ids = [...found.keys()].sort(newestPostFirst);
+  try { localStorage.setItem(OFFICIAL_TIMELINE_KEY, JSON.stringify({ t: Date.now(), ids })); } catch {}
+  return ids;
+}
 
 function fetchOfficialPostIds(){
-  return loadBoothPostsDoc().then(d => {
-    const ids = Object.keys(d.official || {}).sort(newestPostFirst);
-    return ids.length ? ids : OFFICIAL_POST_FALLBACK_IDS;
+  const cached = readOfficialTimelineCache();
+  if(cached && Date.now() - cached.t < FX_REFRESH_MS) return Promise.resolve(cached.ids);
+  return fetchOfficialTimelineIds().catch(e => {
+    if(cached) return cached.ids;   // 못 받으면 예전에 받은 목록이라도
+    throw e;
   });
 }
 
@@ -6273,6 +6321,7 @@ function loadOfficialFeed(box){
   };
   fetchOfficialPostIds().then(ids => {
     if(!box.isConnected) return;
+    if(!ids.length){ showFail(); return; }
     box.innerHTML = "";
     const sentinel = document.createElement("div");
     sentinel.className = "official-feed-more";
@@ -7434,8 +7483,8 @@ function renderInfoView(){
     </section>
   `;
 
-  // 하울수프 27: 공식 소식 수집은 아직 Furst Class 계정 기준이라 불러오지 않음(아래 @HowlSoup 바로가기만)
-  { const feed = document.getElementById("officialFeed"); if(feed) feed.closest(".official-feed").style.display = "none"; }
+  // 공식 계정 소식: @HowlSoup 글을 FxTwitter 로 받아 그림 (2026-12-07)
+  loadOfficialFeed(document.getElementById("officialFeed"));
 
   const weatherDays = document.getElementById("weatherDays");
   const renderUnavailable = () => {
