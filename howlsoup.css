@@ -577,3 +577,41 @@ html[data-hs][data-theme="dark"] .booth .visited-tag{ background:#7fd06b; color:
 @media (prefers-reduced-motion:reduce){
   html[data-hs] *{ animation:none !important; transition:none !important; }
 }
+
+/* =========================================================================
+   최상위 탭 "부스 정보 / 행사 안내" (2026-12-07)
+   부스 정보 탭일 때만 그 아래 줄(전체·A·B·C · 최근 갱신 · 검색)이 보임
+   ========================================================================= */
+html[data-hs] .section-nav{ max-width:1180px; margin:16px auto 0; display:flex; gap:8px; }
+html[data-hs] .section-nav button{
+  appearance:none; cursor:pointer; white-space:nowrap;
+  height:44px; padding:0 22px; border-radius:999px;
+  border:2px solid var(--hs-outline); background:transparent; color:var(--ink);
+  font-size:16px; font-weight:900; letter-spacing:-.01em;
+  transition:background-color .15s ease-out, color .15s ease-out, transform .12s ease-out;
+}
+html[data-hs] .section-nav button:hover{ background:var(--hover-tint); }
+html[data-hs] .section-nav button.active{
+  background:var(--hs-outline); color:#fff;
+  box-shadow:3px 3px 0 var(--hs-pink); transform:translate(-1px,-1px);
+}
+html[data-hs][data-theme="dark"] .section-nav button.active{ color:#15163a; }
+html[data-hs] .booth-subnav{ margin-top:12px; }
+html[data-hs] .booth-subnav-tabs{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; min-width:0; }
+html[data-hs] .booth-subnav nav.rows{ margin:0; max-width:none; }
+
+/* 부스 목록이 아직 없을 때 옅게 보이는 "Coming soon" */
+html[data-hs] .coming-soon{
+  padding:110px 0 130px; text-align:center;
+  font-family:var(--hs-logo-font); font-size:clamp(40px, 8vw, 84px); font-weight:900; letter-spacing:-.02em;
+  color:var(--muted); opacity:.38; user-select:none;
+}
+html[data-hs] .coming-soon[hidden]{ display:none; }
+
+@media (max-width:700px){
+  html[data-hs] .section-nav{ margin-top:4px; width:100%; }
+  html[data-hs] .section-nav button{ flex:1; height:40px; padding:0 12px; font-size:15px; }
+  html[data-hs] .booth-subnav{ margin-top:10px; }
+  html[data-hs] .booth-subnav-tabs{ width:100%; flex-wrap:nowrap; }
+  html[data-hs] .coming-soon{ padding:80px 0 100px; }
+}
