@@ -6267,14 +6267,26 @@ function readOfficialTimelineCache(){
   } catch { return null; }
 }
 
-function fetchOfficialProfilePage(cursor){
+function fetchOfficialProfilePageOnce(name, cursor){
   const ctrl = window.AbortController ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), FX_TIMEOUT_MS) : null;
-  // FxTwitter 는 대문자 아이디에 가끔 빈 결과를 줘서 소문자로 요청함
-  const url = FX_PROFILE_API + OFFICIAL_X_HANDLE.toLowerCase() + "/statuses" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+  const url = FX_PROFILE_API + encodeURIComponent(name) + "/statuses" + (cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
   return fetch(url, ctrl ? { signal: ctrl.signal } : {})
     .then(r => r.ok ? r.json() : Promise.reject(new Error("fx profile " + r.status)))
+    .then(d => (!cursor && !(d && d.results && d.results.length)) ? Promise.reject(new Error("fx profile empty")) : d)
     .finally(() => { if(timer) clearTimeout(timer); });
+}
+// FxTwitter 는 같은 계정도 가끔 빈 결과·404를 줌(대문자 아이디일 때 특히). 수집기(tools/collect_booth_posts.py)처럼
+// 소문자 → 표기 그대로 순서로, 잠깐 쉬었다가 다시 시도함
+async function fetchOfficialProfilePage(cursor){
+  let lastError = null;
+  for(const name of [...new Set([OFFICIAL_X_HANDLE.toLowerCase(), OFFICIAL_X_HANDLE])]){
+    for(let attempt = 0; attempt < 2; attempt++){
+      try { return await fetchOfficialProfilePageOnce(name, cursor); }
+      catch(e){ lastError = e; await new Promise(r => setTimeout(r, 1500)); }
+    }
+  }
+  throw lastError;
 }
 
 async function fetchOfficialTimelineIds(){
