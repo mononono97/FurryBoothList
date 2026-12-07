@@ -3815,8 +3815,11 @@ function applyStaticTexts(){
   updateBudgetTotalDisplay();
   updatePreorderTotalDisplay();
   updateAuthUI();
-  document.getElementById("siteFooter").innerHTML =
-    `${t("footerSource")}: <a href="https://howlsoup.com" style="color:inherit;" target="_blank" rel="noopener">howlsoup.com</a>`;
+  // 부스 목록·부스컷 출처 줄. 부스 목록이 아직 없으면(2026-12-07 사용자 요청) 숨기고, 부스가 들어오면 다시 보임
+  const siteFooter = document.getElementById("siteFooter");
+  siteFooter.hidden = !BOOTHS.length;
+  siteFooter.innerHTML = BOOTHS.length
+    ? `${t("footerSource")}: <a href="https://howlsoup.com" style="color:inherit;" target="_blank" rel="noopener">howlsoup.com</a>` : "";
   document.querySelectorAll("#langSwitch button").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
