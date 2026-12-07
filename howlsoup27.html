@@ -3044,7 +3044,8 @@ const I18N = {
     calCat_preorder: "부스 선입금",
     calCat_booth: "부스 참가자",
     calCat_recruit: "모집·신청",
-    calPreorderTitle: "{booth} 선입금",
+    calPreorderTitle: "{booth} 선입금 마감",
+    calPreorderStartTitle: "{booth} 선입금 시작",
     calNote: "일정은 공식 공지를 옮겨 적은 것이라 바뀔 수 있어요. 정확한 내용은 공지를 확인해 주세요.",
     comingSoon: "Coming soon",
     infoHint: "행사 일정 · 행사장 약도 · 날씨 정보",
@@ -3408,7 +3409,8 @@ const I18N = {
     calCat_preorder: "Booth pre-orders",
     calCat_booth: "For booths",
     calCat_recruit: "Applications",
-    calPreorderTitle: "{booth} pre-order",
+    calPreorderTitle: "{booth} pre-order closes",
+    calPreorderStartTitle: "{booth} pre-order opens",
     calNote: "Dates are copied from official notices and may change. Please check the notice for details.",
     comingSoon: "Coming soon",
     infoHint: "Schedule · Venue map · Weather",
@@ -3772,7 +3774,8 @@ const I18N = {
     calCat_preorder: "ブース事前通販",
     calCat_booth: "ブース参加者",
     calCat_recruit: "募集・申込",
-    calPreorderTitle: "{booth} 事前通販",
+    calPreorderTitle: "{booth} 事前通販締切",
+    calPreorderStartTitle: "{booth} 事前通販開始",
     calNote: "日程は公式告知を書き写したもので、変わることがあります。詳しくは告知をご確認ください。",
     comingSoon: "Coming soon",
     infoHint: "日程・会場地図・天気",
@@ -6521,11 +6524,15 @@ function calendarEvents(){
   BOOTHS.forEach(b => {
     const n = notices[b.id];
     if(!n) return;
+    // 달력에는 마감일 하루로만 표시(2026-12-07 사용자 결정: 선입금이 많아지면 기간 막대가 너무 많아짐). 기간은 목록에 글로.
+    // 마감일이 없으면 시작일 하루("선입금 시작")
     n.posts.forEach(p => {
-      const start = p.start || p.end;
-      if(!start) return;
-      list.push({ key: "p" + p.id, cat: "preorder", date: start, end: p.end && p.end > start ? p.end : null, time: "",
-        title: t("calPreorderTitle", { booth: `${b.id} ${b.name}` }), note: "", src: p.id, handle: p.handle, url: p.link || "", booth: b.id });
+      const day = p.end || p.start;
+      if(!day) return;
+      const name = `${b.id} ${b.name}`;
+      list.push({ key: "p" + p.id, cat: "preorder", date: day, end: null, time: "",
+        period: p.start && p.end && p.start < p.end ? `${calDateText(p.start)} ~ ${calDateText(p.end)}` : "",
+        title: t(p.end ? "calPreorderTitle" : "calPreorderStartTitle", { booth: name }), note: "", src: p.id, handle: p.handle, url: p.link || "", booth: b.id });
     });
   });
   return list.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || "") < (b.time || "") ? -1 : 1);
@@ -6592,7 +6599,7 @@ function renderCalendarView(){
     return `<li class="cal-item cat-${ev.cat}${last < today ? " is-past" : ""}">
       <div class="cal-item-head"><span class="cal-cat cat-${ev.cat}">${escapeHtml(t("calCat_" + ev.cat))}</span>${badge}</div>
       <div class="cal-item-title">${escapeHtml(ev.title)}</div>
-      <div class="cal-item-when">${escapeHtml(calShortRange(ev))}${ev.time ? ` · ${escapeHtml(ev.time)}` : ""}</div>
+      <div class="cal-item-when">${escapeHtml(ev.period || calShortRange(ev))}${ev.time ? ` · ${escapeHtml(ev.time)}` : ""}</div>
       ${ev.note ? `<div class="cal-item-note">${escapeHtml(ev.note)}</div>` : ""}
       ${links.length ? `<div class="cal-item-links">${links.join("")}</div>` : ""}
     </li>`;
