@@ -6277,14 +6277,14 @@ function fetchOfficialProfilePageOnce(name, cursor){
     .finally(() => { if(timer) clearTimeout(timer); });
 }
 // FxTwitter 는 같은 계정도 가끔 빈 결과·404를 줌(대문자 아이디일 때 특히). 수집기(tools/collect_booth_posts.py)처럼
-// 소문자 → 표기 그대로 순서로, 잠깐 쉬었다가 다시 시도함
+// 잠깐 쉬었다가 다시 시도함
 async function fetchOfficialProfilePage(cursor){
   let lastError = null;
-  for(const name of [...new Set([OFFICIAL_X_HANDLE.toLowerCase(), OFFICIAL_X_HANDLE])]){
-    for(let attempt = 0; attempt < 2; attempt++){
-      try { return await fetchOfficialProfilePageOnce(name, cursor); }
-      catch(e){ lastError = e; await new Promise(r => setTimeout(r, 1500)); }
-    }
+  // 소문자·표기 그대로를 번갈아 두 번씩 (2026-12-07 시험 때 소문자가 연달아 404, 표기 그대로는 바로 성공한 적이 있음)
+  const names = [OFFICIAL_X_HANDLE.toLowerCase(), OFFICIAL_X_HANDLE];
+  for(let attempt = 0; attempt < 4; attempt++){
+    try { return await fetchOfficialProfilePageOnce(names[attempt % 2], cursor); }
+    catch(e){ lastError = e; if(attempt < 3) await new Promise(r => setTimeout(r, 1000)); }
   }
   throw lastError;
 }
