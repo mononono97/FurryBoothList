@@ -627,11 +627,8 @@ html[data-hs][data-theme="dark"]{
   --cal-event:#f08aa1; --cal-ticket:#9da1f0; --cal-print:#f0bb6a; --cal-preorder:#7fd06b; --cal-booth:#c4a2f0; --cal-recruit:#80c1e6;
 }
 html[data-hs] .cat-event{ --cat:var(--cal-event); }
-html[data-hs] .cat-ticket{ --cat:var(--cal-ticket); }
 html[data-hs] .cat-print{ --cat:var(--cal-print); }
 html[data-hs] .cat-preorder{ --cat:var(--cal-preorder); }
-html[data-hs] .cat-booth{ --cat:var(--cal-booth); }
-html[data-hs] .cat-recruit{ --cat:var(--cal-recruit); }
 
 html[data-hs] .calendar-view[hidden]{ display:none; }
 html[data-hs] .cal-layout{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:28px; align-items:start; }
@@ -684,8 +681,8 @@ html[data-hs] .cal-filters button{
   appearance:none; cursor:pointer; height:32px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:800;
   border:2px solid var(--hs-outline); background:transparent; color:var(--ink);
 }
-html[data-hs] .cal-filters button.cat-event, html[data-hs] .cal-filters button.cat-ticket, html[data-hs] .cal-filters button.cat-print,
-html[data-hs] .cal-filters button.cat-preorder, html[data-hs] .cal-filters button.cat-booth, html[data-hs] .cal-filters button.cat-recruit{ border-color:var(--cat); }
+html[data-hs] .cal-filters button.cat-event, html[data-hs] .cal-filters button.cat-print,
+html[data-hs] .cal-filters button.cat-preorder{ border-color:var(--cat); }
 html[data-hs] .cal-filters button:hover{ background:var(--hover-tint); }
 html[data-hs] .cal-filters button.active{ background:var(--cat, var(--hs-outline)); border-color:var(--cat, var(--hs-outline)); color:#fff; }
 html[data-hs][data-theme="dark"] .cal-filters button.active{ color:#15163a; }
