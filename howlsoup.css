@@ -405,7 +405,8 @@ html[data-hs="a"] .search-box{ border:2px solid var(--hs-outline); border-radius
 /* 큰 블록 글자 밑에 색 막대 세 조각 */
 html[data-hs="a"] .row-heading .big-letter{ position:relative; padding-bottom:10px; }
 html[data-hs="a"] .row-heading .big-letter::after{
-  content:""; position:absolute; left:2px; bottom:0; width:54px; height:5px; border-radius:3px;
+  /* 길이는 위 글자 폭에 딱 맞춤 (2026-12-08 사용자 요청, 전에는 54px 고정) */
+  content:""; position:absolute; left:0; right:0; bottom:0; height:5px; border-radius:3px;
   background:linear-gradient(90deg,var(--hs-pink) 0 33%,var(--hs-orange) 33% 66%,var(--hs-sky) 66%);
 }
 html[data-hs="a"] .sort-priority-btn,
@@ -627,11 +628,8 @@ html[data-hs][data-theme="dark"]{
   --cal-event:#f08aa1; --cal-ticket:#9da1f0; --cal-print:#f0bb6a; --cal-preorder:#7fd06b; --cal-booth:#c4a2f0; --cal-recruit:#80c1e6;
 }
 html[data-hs] .cat-event{ --cat:var(--cal-event); }
-html[data-hs] .cat-ticket{ --cat:var(--cal-ticket); }
 html[data-hs] .cat-print{ --cat:var(--cal-print); }
 html[data-hs] .cat-preorder{ --cat:var(--cal-preorder); }
-html[data-hs] .cat-booth{ --cat:var(--cal-booth); }
-html[data-hs] .cat-recruit{ --cat:var(--cal-recruit); }
 
 html[data-hs] .calendar-view[hidden]{ display:none; }
 html[data-hs] .cal-layout{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr); gap:28px; align-items:start; }
@@ -684,8 +682,8 @@ html[data-hs] .cal-filters button{
   appearance:none; cursor:pointer; height:32px; padding:0 12px; border-radius:999px; font-size:12.5px; font-weight:800;
   border:2px solid var(--hs-outline); background:transparent; color:var(--ink);
 }
-html[data-hs] .cal-filters button.cat-event, html[data-hs] .cal-filters button.cat-ticket, html[data-hs] .cal-filters button.cat-print,
-html[data-hs] .cal-filters button.cat-preorder, html[data-hs] .cal-filters button.cat-booth, html[data-hs] .cal-filters button.cat-recruit{ border-color:var(--cat); }
+html[data-hs] .cal-filters button.cat-event, html[data-hs] .cal-filters button.cat-print,
+html[data-hs] .cal-filters button.cat-preorder{ border-color:var(--cat); }
 html[data-hs] .cal-filters button:hover{ background:var(--hover-tint); }
 html[data-hs] .cal-filters button.active{ background:var(--cat, var(--hs-outline)); border-color:var(--cat, var(--hs-outline)); color:#fff; }
 html[data-hs][data-theme="dark"] .cal-filters button.active{ color:#15163a; }

@@ -3,7 +3,7 @@
    - date: 시작(또는 그날) "YYYY-MM-DD" (한국 날짜)
    - end: 기간 일정이면 마지막 날 "YYYY-MM-DD" (없으면 하루 일정)
    - time: 표시할 시각 (자유 형식, 예 "10:00", "00:00 ~ 23:00"). 없으면 안 보임
-   - cat: 분류 — "event"(행사) | "ticket"(티켓) | "print"(인쇄·제작 마감) | "booth"(부스 참가자 안내) | "recruit"(모집·신청)
+   - cat: 분류 — "event"(행사: 행사 당일·티켓·부스 참가자 안내·모집·신청, 2026-12-08 하나로 합침) | "print"(인쇄·제작 마감)
           부스 선입금("preorder")은 관리 화면에서 반영한 작가 선입금 글 기간으로 자동으로 들어가므로 여기 적지 않음
    - title / note: { ko, en, jp } (en·jp 가 없으면 ko 로 보임)
    - src: 근거가 되는 공식 X 글 id (있으면 "공지 보기" 링크), url: 다른 링크(신청서 등)
@@ -20,18 +20,18 @@ window.HS27_EVENTS = [
     src: "2125152441775612381",
   },
   {
-    date: "2026-12-19", end: "2027-01-05", time: "12/19 00:00 ~ 1/5 23:00", cat: "ticket",
+    date: "2026-12-19", end: "2027-01-05", time: "12/19 00:00 ~ 1/5 23:00", cat: "event",
     title: { ko: "티켓 판매 (윗치폼)", en: "Ticket sales (Witchform)", jp: "チケット販売（Witchform）" },
     note: { ko: "얼리+ 25,000원 · 얼리 23,000원 · 기본 20,000원 · 현장 25,000원, 퍼슈터 옵션 +10,000원", en: "Early+ ₩25,000 · Early ₩23,000 · Regular ₩20,000 · On-site ₩25,000, fursuiter option +₩10,000", jp: "アーリー+ 25,000ウォン・アーリー 23,000ウォン・一般 20,000ウォン・当日 25,000ウォン、ファースーター +10,000ウォン" },
     src: "2125152441775612381",
   },
 
-  { date: "2026-11-29", time: "23:59", cat: "booth", title: { ko: "부스 모집 마감", en: "Booth applications close", jp: "ブース募集締切" }, src: "2124811106871120152" },
-  { date: "2026-12-06", time: "24:00", cat: "booth", title: { ko: "부스 정보 변경 마감 (부스컷·부스명·팀원)", en: "Last day to change booth info (cut, name, members)", jp: "ブース情報変更締切（カット・ブース名・メンバー）" }, src: "2129514447438037222" },
+  { date: "2026-11-29", time: "23:59", cat: "event", title: { ko: "부스 모집 마감", en: "Booth applications close", jp: "ブース募集締切" }, src: "2124811106871120152" },
+  { date: "2026-12-06", time: "24:00", cat: "event", title: { ko: "부스 정보 변경 마감 (부스컷·부스명·팀원)", en: "Last day to change booth info (cut, name, members)", jp: "ブース情報変更締切（カット・ブース名・メンバー）" }, src: "2129514447438037222" },
 
-  { date: "2026-12-05", time: "12:00", cat: "recruit", title: { ko: "퍼슈트 캐릭터 모집 마감", en: "Fursuit character applications close", jp: "ファースーツキャラクター募集締切" }, src: "2129128328833761467" },
-  { date: "2026-12-05", end: "2026-12-12", cat: "recruit", title: { ko: "자원봉사자 모집", en: "Volunteer applications", jp: "ボランティア募集" }, src: "2129219581143294004", url: "https://forms.gle/D89kmLN48fLNkGWX8" },
-  { date: "2026-12-15", cat: "recruit", title: { ko: "자원봉사자 결과 발표 (메일 개별 발송)", en: "Volunteer results (sent by email)", jp: "ボランティア結果発表（メールで個別送付）" }, src: "2129219581143294004" },
+  { date: "2026-12-05", time: "12:00", cat: "event", title: { ko: "퍼슈트 캐릭터 모집 마감", en: "Fursuit character applications close", jp: "ファースーツキャラクター募集締切" }, src: "2129128328833761467" },
+  { date: "2026-12-05", end: "2026-12-12", cat: "event", title: { ko: "자원봉사자 모집", en: "Volunteer applications", jp: "ボランティア募集" }, src: "2129219581143294004", url: "https://forms.gle/D89kmLN48fLNkGWX8" },
+  { date: "2026-12-15", cat: "event", title: { ko: "자원봉사자 결과 발표 (메일 개별 발송)", en: "Volunteer results (sent by email)", jp: "ボランティア結果発表（メールで個別送付）" }, src: "2129219581143294004" },
 
   { date: "2026-12-24", time: "10:00", cat: "print", title: { ko: "아이코믹스 10% 할인 마감 (전체항목)", en: "iComics 10% discount deadline (all items)", jp: "アイコミックス 10%割引締切（全項目）" }, note: { ko: "1/15 행사장 본품 도착 기준", en: "For delivery to the venue on 1/15", jp: "1/15 会場着の場合" }, src: "2118315189225558099" },
   { date: "2026-12-29", time: "10:00", cat: "print", title: { ko: "아이코믹스 8% 할인 마감 (전체항목)", en: "iComics 8% discount deadline (all items)", jp: "アイコミックス 8%割引締切（全項目）" }, note: { ko: "1/15 행사장 본품 도착 기준", en: "For delivery to the venue on 1/15", jp: "1/15 会場着の場合" }, src: "2118315189225558099" },
