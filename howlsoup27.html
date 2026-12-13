@@ -616,6 +616,7 @@
     transition:background .15s;
   }
   .settings-item:hover{background:var(--panel-hover);}
+  a.settings-item{display:block; text-decoration:none;}
   .settings-item:disabled{opacity:.5; cursor:default;}
   .settings-item:disabled:hover{background:transparent;}
   .settings-item.danger{
@@ -2309,6 +2310,8 @@
         <button type="button" class="settings-item" id="syncNowBtn" disabled></button>
         <button type="button" class="settings-item" id="helpBtn"></button>
         <button type="button" class="settings-item" id="bugReportBtn"></button>
+        <!-- 개인정보 처리방침(2026-12-13): 별도 페이지 privacy.html(/privacy), 한국어로만 안내 -->
+        <a class="settings-item" id="privacyLink" href="privacy"></a>
         <button type="button" class="settings-item danger" id="resetBtn"></button>
       </div>
     </div>
@@ -2783,6 +2786,7 @@ const I18N = {
     footerSource: "데이터 출처",
     helpBtn: "도움말",
     bugReportBtn: "버그 제보",
+    privacyLink: "개인정보 처리방침",
     bugTitle: "버그 제보",
     bugIntro: "아래 버튼을 누르면 개발자 주소({email})로 보낼 메일이 열려요. 메일에 적힌 안내대로 발생 시간과 상황을 적어 보내 주세요. 화면·오류 기록은 메일 본문 아래에 자동으로 들어가요.",
     bugIncludeData: "내 메모·선입금 등 저장한 데이터 원본도 기록에 넣기 (데이터가 이상할 때만)",
@@ -3145,6 +3149,7 @@ const I18N = {
     footerSource: "Data source",
     helpBtn: "Help",
     bugReportBtn: "Report a bug",
+    privacyLink: "Privacy policy (Korean)",
     bugTitle: "Report a bug",
     bugIntro: "The button below opens an email to the developer ({email}). Please fill in when it happened and what happened, as the email asks. Screen info and error logs are added below the message automatically.",
     bugIncludeData: "Also put my saved data (notes, pre-orders, etc.) in the log (only if your data looks wrong)",
@@ -3507,6 +3512,7 @@ const I18N = {
     footerSource: "データ出典",
     helpBtn: "ヘルプ",
     bugReportBtn: "不具合を報告",
+    privacyLink: "プライバシーポリシー（韓国語）",
     bugTitle: "不具合を報告",
     bugIntro: "下のボタンを押すと開発者({email})宛てのメールが開きます。メールの案内に沿って発生時間と状況を書いて送ってください。画面・エラーの記録は本文の下に自動で入ります。",
     bugIncludeData: "メモ・先払いなど保存したデータの中身も記録に入れる (データがおかしい時のみ)",
@@ -3899,6 +3905,7 @@ function applyStaticTexts(){
   document.getElementById("searchInput").placeholder = t(isNarrowHeader() ? "searchPlaceholderShort" : "searchPlaceholder");
   document.getElementById("helpBtn").textContent = t("helpBtn");
   document.getElementById("bugReportBtn").textContent = t("bugReportBtn");
+  document.getElementById("privacyLink").textContent = t("privacyLink");
   document.getElementById("resetBtn").textContent = t("resetBtn");
   document.querySelector('#visitFilter button[data-filter="everything"]').textContent = t("filterEverything");
   // "관심 부스 n" 버튼 글자는 renderNav()에서 개수와 함께 채움
