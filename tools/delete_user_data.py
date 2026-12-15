@@ -3,6 +3,9 @@
 지우는 것
   1. Firestore `users/*` 문서 전체 (메모·방문 상태·예산·쓴 돈·우선순위·선입금·입금자명 등 동기화된 앱 데이터)
   2. Firebase Authentication 사용자 계정 전체 (Google 로그인으로 남은 이름·이메일·사진)
+  3. 다른 행사 페이지의 기록 `events/{행사}/users/{uid}` 중 위 2에서 계정이 지워지는 사람의 문서
+     (하울수프 27 등. 2026-12-15부터 Furst Class 와 다른 문서에 저장함. 계정이 지워지면 UID가 바뀌어
+      다시 쓸 수 없는 기록이 되므로 함께 지움. 남기는 계정(운영자·헬스체크)의 문서는 남김)
 
 지우지 않는 것
   - 헬스체크 전용 계정 `healthcheck-bot` (계정·문서 모두. 매시간 다시 만들어지므로 지워도 의미 없음)
@@ -83,6 +86,30 @@ def list_user_docs(s):
         token = d.get("nextPageToken")
         if not token:
             return names
+
+
+def list_event_user_docs(s):
+    """events/{행사}/users/* 문서 이름 전체 (행사 문서 자체는 없어도 됨)."""
+    def list_names(path, what):
+        names, token = [], None
+        while True:
+            params = {"pageSize": 300, "showMissing": "true", "mask.fieldPaths": "__name__"}
+            if token:
+                params["pageToken"] = token
+            r = s.get(f"{FIRESTORE}/{path}", params=params, timeout=30)
+            if r.status_code == 404:
+                return names
+            d = check(r, what)
+            names += [x["name"] for x in d.get("documents", [])]
+            token = d.get("nextPageToken")
+            if not token:
+                return names
+
+    names = []
+    for ev in list_names("events", "Firestore events 목록"):
+        ev_id = ev.rsplit("/", 1)[-1]
+        names += list_names(f"events/{ev_id}/users", f"Firestore events/{ev_id}/users 목록")
+    return names
 
 
 def list_auth_users(s):
@@ -188,10 +215,13 @@ def main():
     users = list_auth_users(s)
     auth_del = [u["localId"] for u in users if u["localId"] not in keep]
     kept = [u["localId"] for u in users if u["localId"] in keep]
+    ev_docs = list_event_user_docs(s)
+    ev_del = [n for n in ev_docs if n.rsplit("/", 1)[-1] not in keep]
 
     log("")
     log("== 삭제 전 건수 ==")
     log(f"Firestore users/ 문서: 전체 {len(docs)}개 → 삭제 대상 {len(docs_del)}개 (헬스체크 문서 {len(docs) - len(docs_del)}개 남김)")
+    log(f"다른 행사 events/*/users/ 문서: 전체 {len(ev_docs)}개 → 삭제 대상 {len(ev_del)}개 (남기는 계정의 문서 {len(ev_docs) - len(ev_del)}개 남김)")
     log(f"로그인 계정: 전체 {len(users)}개 → 삭제 대상 {len(auth_del)}개, 남김 {len(kept)}개")
     if ok:
         log(f"  운영자 UID(규칙에서 찾음): {len(admins)}개 " + ", ".join(mask(u) for u in sorted(admins)))
@@ -212,11 +242,12 @@ def main():
         raise SystemExit(f"\n삭제 중단: 확인 문구가 다릅니다. \"{CONFIRM_TEXT}\" 를 정확히 입력하세요.")
 
     log("\n== 삭제 시작 ==")
-    n_docs = delete_docs(s, docs_del)
+    n_docs = delete_docs(s, docs_del + ev_del)
     n_auth, errors = delete_auth(s, auth_del)
     write_marker(s, n_docs, n_auth, len(kept))
 
     left_docs = [n for n in list_user_docs(s) if n.rsplit("/", 1)[-1] != TEST_UID]
+    left_docs += [n for n in list_event_user_docs(s) if n.rsplit("/", 1)[-1] not in keep]
     left_auth = [u for u in list_auth_users(s) if u["localId"] not in keep]
     log("\n== 결과 ==")
     log(f"지운 Firestore 문서 {n_docs}개, 지운 로그인 계정 {n_auth}개, 남긴 계정 {len(kept)}개")

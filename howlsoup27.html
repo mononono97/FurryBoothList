@@ -3,7 +3,7 @@
 <!--
   하울수프 27 부스 목록 (/howlsoup27, 2026-11-30 만들기 시작)
   Furst Class 화면(index.html)을 바탕으로 만든 하울수프 27 전용 페이지. 겉모습은 howlsoup.css 의 A 컨페티 팝(2026-11-30 사용자가 확정).
-  - 이 페이지의 기록은 Furst Class 와 따로 저장됨: 기기 저장 키 howlsoup27-*, 클라우드 users/{uid}.howlsoup27 필드.
+  - 이 페이지의 기록은 Furst Class 와 따로 저장됨: 기기 저장 키 howlsoup27-*, 클라우드 events/howlsoup27/users/{uid} 문서(2026-12-15부터. 예전 users/{uid}.howlsoup27 필드는 로그인 때 옮기고 지움).
   - 부스 데이터(const BOOTHS)는 하울수프 27 부스 목록이 나올 때까지 비워 둠(2026-12-07, 예시로 두었던 Furst Class 부스 삭제).
     비어 있는 동안 부스 정보 탭은 "Coming soon"만 보여줌.
   - 최상위 탭은 "부스 정보 / 행사 안내" 두 개(2026-12-07). 전체·A·B·C·최근 갱신·검색은 부스 정보 탭에서만 보임.
@@ -2427,7 +2427,7 @@ BOOTHS.forEach(b => { if(byRow[b.block]) byRow[b.block].push(b); });
 
 // 새로고침해도 보고 있던 탭(부스 열/전체/메모/배치도)이 유지되도록 저장해둠
 // 브라우저(localStorage)에 저장하는 모든 키의 앞부분.
-const STORAGE_PREFIX = "howlsoup27";   // 기기 저장 키 howlsoup27-*, 클라우드 users/{uid}.howlsoup27 (Furst Class 기록과 따로)
+const STORAGE_PREFIX = "howlsoup27";   // 기기 저장 키 howlsoup27-*, 클라우드 events/howlsoup27/users/{uid} (Furst Class 기록과 다른 문서)
 
 // 지난 행사(케모켓, 2026-09-20 종료) 때 이 브라우저에 저장된 "kemoket-*" 데이터는 더 이상
 // 쓰지 않으므로 접속할 때 지움.
@@ -5059,9 +5059,38 @@ function currentCloudData(){
   return { notes, visitStatus, budgets, spent, priority, preorders, hiddenPosts, myOrder, purchases };
 }
 
+/* 하울수프 27 기록은 Furst Class(index.html)와 완전히 다른 문서에 저장함 (2026-12-15 사용자 요청).
+   - 지금: events/howlsoup27/users/{uid} 문서의 howlsoup27 필드
+   - 예전(~2026-12-15): users/{uid} 문서의 howlsoup27 필드. Furst Class 와 같은 문서라서
+     Furst Class 페이지에서 로그인하면 문서를 통째로 덮어써 하울수프 기록이 지워질 수 있었음.
+   새 문서가 아직 없으면 예전 위치의 기록을 한 번 가져와 새 문서로 옮기고, 옮긴 뒤 예전 필드는 지움.
+   Firestore 규칙에 match /events/{eventId}/users/{userId} (본인 uid만 읽기·쓰기)가 있어야 함. */
+function cloudUserDoc(uid){
+  return firebase.firestore().collection("events").doc(STORAGE_PREFIX).collection("users").doc(uid);
+}
+function legacyCloudUserDoc(uid){
+  return firebase.firestore().collection("users").doc(uid);
+}
+let legacyCloudPending = false;   // 예전 위치(users/{uid})에 옮겨야 할 기록이 남아 있음
+// 새 문서에 올린 뒤 예전 위치의 하울수프 필드를 지움. 실패해도(오프라인 등) 다음 로그인 때 다시 시도
+function clearLegacyCloud(uid){
+  if(!legacyCloudPending) return Promise.resolve();
+  return legacyCloudUserDoc(uid).update({ [STORAGE_PREFIX]: firebase.firestore.FieldValue.delete() })
+    .then(() => { legacyCloudPending = false; bugTrace("sync", "legacy moved"); })
+    .catch((err) => { bugTrace("sync", `legacy clear fail ${(err && (err.code || err.message)) || ""}`); });
+}
+// 새 문서가 없을 때만 예전 위치를 읽음. 읽지 못하면 빈 값으로 보고 계속 진행
+function readLegacyCloud(uid){
+  return legacyCloudUserDoc(uid).get().then((old) => {
+    const data = old.exists && old.data()[STORAGE_PREFIX];
+    legacyCloudPending = !!data;
+    return data || {};
+  }).catch(() => ({}));
+}
+
 function pushToCloud(uid){
-  // 하울수프 27: 같은 사용자 문서에 다른 행사 필드(furstclass 등)가 있어도 지우지 않도록 이 행사 필드만 통째로 바꿈
-  return firebase.firestore().collection("users").doc(uid).set({
+  // 이 행사 전용 문서의 이 행사 필드만 통째로 바꿈
+  return cloudUserDoc(uid).set({
     [STORAGE_PREFIX]: {
       ...currentCloudData(),
       updatedAt: new Date().toISOString(),
@@ -5072,8 +5101,11 @@ function pushToCloud(uid){
 // 클라우드 값을 받아 이 기기 값과 병합함. 병합 결과가 클라우드와 같으면(올릴 게 없으면) false,
 // 다르면 true 를 돌려줌 다를 때만 다시 올려서 페이지를 열 때마다 쓰기가 생기지 않게 함.
 function pullAndMergeFromCloud(uid){
-  return firebase.firestore().collection("users").doc(uid).get().then((doc) => {
-    const cloud = (doc.exists && doc.data()[STORAGE_PREFIX]) || {};
+  return cloudUserDoc(uid).get().then((doc) => {
+    if(doc.exists) return { doc, cloud: doc.data()[STORAGE_PREFIX] || {} };
+    // 새 문서가 아직 없으면 예전 위치(users/{uid})의 하울수프 기록을 가져옴
+    return readLegacyCloud(uid).then((cloud) => ({ doc, cloud }));
+  }).then(({ doc, cloud }) => {
     const base = loadSyncBase(uid) || {};
     notes = mergeField(notes, cloud.notes, base.notes);
     visitStatus = mergeField(visitStatus, cloud.visitStatus, base.visitStatus);
@@ -5104,7 +5136,7 @@ function pullAndMergeFromCloud(uid){
     updateBudgetTotalDisplay();
     const cloudData = {};
     CLOUD_FIELDS.forEach(f => { cloudData[f] = cloud[f] || {}; });
-    // 예전 형식(케모켓 최상위 필드 등)이 남아 있으면 한 번은 통째로 덮어써서 정리함
+    // 이 문서에 다른 필드가 섞여 있으면 한 번은 통째로 덮어써서 정리함
     const hasLegacyTopLevel = doc.exists && Object.keys(doc.data()).some(k => k !== STORAGE_PREFIX);
     return hasLegacyTopLevel || !doc.exists || snapshotOf(currentCloudData()) !== snapshotOf(cloudData);
   });
@@ -5119,6 +5151,7 @@ function pullMergePush(uid){
       snap = snapshotOf(currentCloudData());   // 이 순간 값이 클라우드에 올라감
       return changed ? pushToCloud(uid) : null;
     })
+    .then(() => clearLegacyCloud(uid))
     .then(() => {
       markCloudSynced();
       setSyncBase(snap);
@@ -5234,7 +5267,7 @@ function flushCloudSave(){
   autoSync.lastWriteAt = Date.now();
   const startedPending = autoSync.pendingSince;
   autoSync.pendingSince = 0;
-  const ref = firebase.firestore().collection("users").doc(uid);
+  const ref = cloudUserDoc(uid);
   ref.update(...updates)
     .catch((err) => {
       // 문서가 아직 없으면(처음 로그인 직후 병합이 실패한 경우 등) 통째로 만들어 둠
@@ -5418,12 +5451,15 @@ async function resetAllData(){
 
   if(signedIn){
     try {
-      await firebase.firestore().collection("users").doc(currentUser.uid).set({
+      await cloudUserDoc(currentUser.uid).set({
         [STORAGE_PREFIX]: {
           notes: {}, visitStatus: {}, budgets: {}, spent: {}, priority: {}, preorders: {}, hiddenPosts: {}, myOrder: {}, purchases: {},
           updatedAt: new Date().toISOString(),
         },
       }, { mergeFields: [STORAGE_PREFIX] });
+      // 예전 위치(users/{uid})에 옮기지 못한 하울수프 기록이 남아 있으면 같이 지움(없으면 조용히 넘어감)
+      legacyCloudPending = true;
+      await clearLegacyCloud(currentUser.uid);
       // 클라우드가 빈 상태가 기준점이 됨 아래에서 로컬을 비울 때 자동 저장이 따로 쓰지 않음
       setSyncBase(snapshotOf({}));
       autoSync.pendingSince = 0;
@@ -5780,15 +5816,23 @@ function updateNoteVisuals(boothId){
 
 /* ---------- 부스 상품 정보 ----------
    운영자가 관리 화면(admin.html)에서 "반영"한 X 글을 부스 상세 창에 보여줌.
-   반영 목록은 Firestore boothPosts/main 문서의 approved 필드: { 글id: { booth: "A02", handle, at, sensitive } }.
+   반영 목록은 Firestore boothPosts/howlsoup27 문서(2026-12-15 전에는 Furst Class 와 같은 boothPosts/main)의 approved 필드: { 글id: { booth: "A02", handle, at, sensitive } }.
    X 약관(공식 임베드로 표시, 글 사본을 따로 두지 않기)에 맞추려고 글 본문·이미지는 저장하지도 직접 그리지도 않음 (2026-10-05).
    - 보통 글(인용한 글이 있는 글 포함): X 공식 임베드
    - 민감한 글(X 가 임베드를 막음)·임베드가 안 되는 글: 아이디와 "X에서 보기" 링크만
    같은 문서의 official 필드는 행사 안내 탭에 보여줄 공식 계정 글 목록: { 글id: { at } }.
    방문자마다 한 번만 읽고(첫 부스 상세를 열 때), 행사장처럼 오프라인일 때를 위해 마지막 값을 localStorage 에 둠.
 ------------------------------------------------- */
-const BOOTH_POSTS_CACHE_KEY = `${STORAGE_PREFIX}-booth-posts`;
-const OFFICIAL_POSTS_CACHE_KEY = `${STORAGE_PREFIX}-official-posts`;
+// 반영 목록은 Furst Class(boothPosts/main)와 따로 boothPosts/howlsoup27 문서에서 읽음 (2026-12-15 사용자 요청).
+// 관리 화면(admin.html?event=howlsoup27)이 이 문서에 씀. 저장 키 이름에도 문서 이름을 넣어,
+// 예전에 boothPosts/main 에서 받아 둔 저장본(Furst Class 글)은 쓰지 않고 지움.
+const BOOTH_POSTS_DOC = STORAGE_PREFIX;
+const BOOTH_POSTS_CACHE_KEY = `${STORAGE_PREFIX}-booth-posts-${BOOTH_POSTS_DOC}`;
+const OFFICIAL_POSTS_CACHE_KEY = `${STORAGE_PREFIX}-official-posts-${BOOTH_POSTS_DOC}`;
+try {
+  [`${STORAGE_PREFIX}-booth-posts`, `${STORAGE_PREFIX}-official-posts`, `${STORAGE_PREFIX}-booth-posts-fetched-at`]
+    .forEach(k => localStorage.removeItem(k));
+} catch {}
 let boothPostsDocPromise = null;
 function readCache(key){
   try { return JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch { return {}; }
@@ -5826,10 +5870,10 @@ function recentlyUpdatedBooths(){
 // 행사 당일처럼 많은 사람이 페이지를 자주 새로 열어도 Firestore 무료 읽기 한도(하루 5만)를 넘지 않도록,
 // 마지막으로 받은 지 이 시간이 안 지났으면 Firestore 를 다시 읽지 않고 저장해 둔 값을 씀 (2026-10-05).
 // 그래서 관리 화면에서 반영한 글은 방문자에게 최대 10분 늦게 보일 수 있음.
-const BOOTH_POSTS_FETCHED_AT_KEY = `${STORAGE_PREFIX}-booth-posts-fetched-at`;
+const BOOTH_POSTS_FETCHED_AT_KEY = `${STORAGE_PREFIX}-booth-posts-fetched-at-${BOOTH_POSTS_DOC}`;
 const BOOTH_POSTS_REFRESH_MS = 10 * 60 * 1000;
 
-// boothPosts/main 문서를 한 번 읽어 { approved, official } 로 돌려줌. 실패하면 저장해 둔 값
+// boothPosts/howlsoup27 문서를 한 번 읽어 { approved, official } 로 돌려줌. 실패하면 저장해 둔 값
 function loadBoothPostsDoc(){
   if(boothPostsDocPromise) return boothPostsDocPromise;
   const cached = () => ({ approved: renameApprovedBooths(readCache(BOOTH_POSTS_CACHE_KEY)), official: readCache(OFFICIAL_POSTS_CACHE_KEY) });
@@ -5842,7 +5886,7 @@ function loadBoothPostsDoc(){
   boothPostsDocPromise = Promise.race([firebaseLoaded, sdkTimeout])
     .then(ok => {
       if(!ok) throw new Error("firebase unavailable");
-      return firebase.firestore().collection("boothPosts").doc("main").get();
+      return firebase.firestore().collection("boothPosts").doc(BOOTH_POSTS_DOC).get();
     })
     .then(doc => {
       const data = doc.exists ? doc.data() : {};
