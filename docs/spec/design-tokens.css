@@ -1,0 +1,205 @@
+/* 하울수프 27(/howlsoup27) 화면이 실제로 쓰는 디자인 토큰 모음 — 자동 생성(2026-12-15)
+   howlsoup27.html 의 :root(기본값) 위에 howlsoup.css 의 html[data-hs] / html[data-hs="a"] 덮어쓰기를 합친 최종 값.
+   새 사이트에서는 이 파일을 그대로 가져가 쓰되, 바깥 사이트와 겹치지 않게 이름 앞에 접두사(예: --fb-)를 붙이는 것을 권장.
+   원본이 바뀌면 다시 만들어야 함 (python3 tools/make_design_tokens.py > docs/spec/design-tokens.css). 이 파일은 사이트가 읽지 않음. */
+:root{
+  --hs-indigo:#444894;
+  --hs-indigo-deep:#2f3270;
+  --hs-sky:#5ca0c8;
+  --hs-pink:#dc607c;
+  --hs-orange:#e8a850;
+  --hs-green:#4cac58;
+  --hs-sky-ink:#2a6f98;
+  --hs-pink-ink:#b8385a;
+  --hs-orange-ink:#9a6416;
+  --hs-green-ink:#2e7a3a;
+  --hs-num:"SF Mono","Cascadia Mono",Consolas,"Roboto Mono",ui-monospace,monospace;
+  --hs-logo-font:"Arial Rounded MT Bold","Arial Black","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --hs-cover:#ffffff;
+  --hs-cover-ink:var(--hs-indigo);
+  --hs-cover-sub:#5a5d8f;
+  --hs-outline:var(--hs-indigo); /* 카드·버튼 굵은 테두리 */
+  --hs-blk-a:var(--hs-pink);
+  --hs-blk-b:var(--hs-sky);
+  --hs-blk-c:var(--hs-green);
+  --hs-blk-ink:#ffffff;
+  --hs-focus:var(--hs-orange-ink);
+  --paper:#f6f6fb;
+  --page-glow:none;
+  --ink:#24275c;
+  --text-2:#4a4d80;
+  --muted:#6a6d98;
+  --line:#dcdcee;
+  --card-bg:#ffffff;
+  --hover-tint:#efeffa;
+  --qv-bg:#f6f3f2; /* 카드 방문 완료 버튼: 안 간 부스 */
+  --qv-line:#e4dedc;
+  --qv-fg:#6b6265;
+  --qv-on:#3f8a34; /* 다녀온 부스 */
+  --qv-on-text:#2f6f27;
+  --qv-glow:rgba(63,138,52,.28);
+  --moss:var(--hs-indigo);
+  --clay:var(--hs-pink-ink);
+  --accent:var(--hs-indigo);
+  --display-font:inherit;
+  --header-bg:#f6f6fb;
+  --header-fg:var(--ink);
+  --header-sub:var(--hs-cover-sub);
+  --header-border:0;
+  --chip-bg:#ffffff;
+  --chip-border:var(--hs-indigo);
+  --chip-hover:#efeffa;
+  --chip-active-bg:var(--hs-indigo);
+  --chip-active-fg:#ffffff;
+  --chip-active-glow:none;
+  --chip-radius:999px;
+  --search-bg:#ffffff;
+  --search-border:var(--hs-indigo);
+  --search-ph:#7c7fa6;
+  --card-border:var(--hs-indigo);
+  --card-border-hover:var(--hs-indigo);
+  --card-radius:16px;
+  --card-shadow:none;
+  --card-shadow-hover:none;
+  --id-color:#ffffff;
+  --id-bg:var(--hs-indigo);
+  --big-letter:var(--hs-indigo);
+  --heading-rule:transparent;
+  --pill-active-bg:var(--hs-indigo);
+  --pill-active-fg:#ffffff;
+  --note-bg:#fdeef2;
+  --planned-bg:#fff4dc;
+  --visited-bg:#e6f5e8;
+  --preorder-done:#3f7a33; /* 선입금 탭 카드의 "수령 완료" 글자 */
+  --panel:#ffffff;
+  --panel-2:#f6f6fb;
+  --panel-border:#dcdcee;
+  --on-panel:#24275c;
+  --on-panel-dim:#5a5d8f;
+  --moss-light:var(--hs-indigo);
+  --panel-line:#c9cae4;
+  --panel-divider:#e6e6f3;
+  --panel-field:#ffffff;
+  --panel-hover:#f0f0f9;
+  --panel-danger:#c23b3b; /* 설정 메뉴 "데이터 초기화" 글자 */
+  --panel-shadow:rgba(36,39,92,.22);
+  --panel-scroll:rgba(29,26,28,.22); /* 모달 스크롤바 */
+  --panel-scroll-hover:rgba(29,26,28,.4);
+  --scroll-thumb:#b9bbdc;
+  --scroll-thumb-hover:#8d90c0;
+  --thumb-bg:#eeeef7;
+  --map-wall:var(--hs-indigo);
+  --map-zone-a:#fbeef1;
+  --map-zone-bc:#ecf4fa;
+  --map-booth-a:var(--hs-pink-ink);
+  --map-booth-bc:var(--hs-sky-ink);
+  --map-stage:var(--hs-indigo);
+  --map-stage-fg:#ffffff;
+  --map-arrow:#f2a0ad; /* 출입구 화살표 */
+  --map-pill-dark:var(--hs-indigo);
+  --map-pill-fg:#ffffff;
+  --map-planned:#e0b12c;
+  --map-planned-fg:#241b06;
+  --map-visited:#4a8f3c;
+  --map-visited-fg:#eafce6;
+  --map-planned-line:#8a6400; /* 방문 예정 칸 가장자리(채움색보다 진하게) */
+  --map-visited-line:#2c5f22;
+  --map-prio-1:#d64545;
+  --map-prio-2:#8b5fbf;
+  --map-prio-3:#3b82c4;
+  --map-prio-fg:#ffffff; /* 우선순위 숫자 배지 글자 */
+}
+
+/* 다크 테마: <html data-theme="dark"> 일 때. 위 라이트 값과 다른 것만 적음 */
+:root[data-theme="dark"]{
+  --paper:#15163a;
+  --page-glow:radial-gradient(1200px 500px at 50% -100px, #2a1219 0%, transparent 70%);
+  --ink:#f1f1ff;
+  --text-2:#c9cbf0;
+  --muted:#a2a5d6;
+  --line:#2f3166;
+  --card-bg:#1f2150;
+  --hover-tint:#28295e;
+  --qv-bg:#241d22;
+  --qv-line:#3a3037;
+  --qv-fg:#b3a3aa;
+  --qv-on-text:#8fd07f;
+  --qv-glow:rgba(63,138,52,.35);
+  --moss:#a7abff;
+  --clay:#f07f99;
+  --accent:#a7abff;
+  --display-font:Georgia,"Times New Roman","Noto Serif KR",serif;
+  --header-bg:#15163a;
+  --header-fg:#f1f1ff;
+  --header-sub:#d6b46a;
+  --header-border:1px solid rgba(214,180,106,.45);
+  --chip-bg:#1f2150;
+  --chip-border:#8d91e6;
+  --chip-hover:#28295e;
+  --chip-active-bg:#a7abff;
+  --chip-active-fg:#15163a;
+  --chip-active-glow:0 0 18px rgba(224,52,79,.45);
+  --search-bg:#1f2150;
+  --search-border:#8d91e6;
+  --search-ph:#a2a5d6;
+  --card-border:#8d91e6;
+  --card-border-hover:#8d91e6;
+  --card-radius:12px;
+  --card-shadow-hover:0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(214,180,106,.4);
+  --id-color:#15163a;
+  --id-bg:#a7abff;
+  --big-letter:#a7abff;
+  --heading-rule:rgba(214,180,106,.35);
+  --pill-active-bg:#a7abff;
+  --pill-active-fg:#15163a;
+  --note-bg:#3a2140;
+  --planned-bg:#3a3020;
+  --visited-bg:#1d3a2a;
+  --preorder-done:#7cc46a;
+  --panel:#1f2150;
+  --panel-2:#28295e;
+  --panel-border:#3a3c7a;
+  --on-panel:#f1f1ff;
+  --on-panel-dim:#b9bbe8;
+  --moss-light:#a7abff;
+  --panel-line:#4a4d8f;
+  --panel-divider:#33356e;
+  --panel-field:#15163a;
+  --panel-hover:#28295e;
+  --panel-danger:#ff9a9a;
+  --panel-shadow:rgba(0,0,0,.55);
+  --panel-scroll:rgba(255,255,255,.3);
+  --panel-scroll-hover:rgba(255,255,255,.5);
+  --scroll-thumb:#3f4280;
+  --scroll-thumb-hover:#5a5ea8;
+  --thumb-bg:#28295e;
+  --map-wall:#a7abff;
+  --map-zone-a:#2a1f44;
+  --map-zone-bc:#1d2a4c;
+  --map-booth-a:#f07f99;
+  --map-booth-bc:#79bbe2;
+  --map-stage:#a7abff;
+  --map-stage-fg:#15163a;
+  --map-arrow:#e8899a;
+  --map-pill-dark:#a7abff;
+  --map-pill-fg:#15163a;
+  --map-planned-line:#ffe08a;
+  --map-visited-line:#8fd27e;
+  --map-prio-1:#ff6b6b;
+  --map-prio-2:#b892ec;
+  --map-prio-3:#6cb2f0;
+  --map-prio-fg:#1a1418;
+  --hs-cover:#1b1c44;
+  --hs-cover-ink:#ffffff;
+  --hs-cover-sub:#b9bbe8;
+  --hs-outline:#8d91e6;
+  --hs-blk-a:#f07f99;
+  --hs-blk-b:#79bbe2;
+  --hs-blk-c:#6cc879;
+  --hs-blk-ink:#15163a;
+  --hs-focus:var(--hs-orange);
+  --hs-pink-ink:#f07f99;
+  --hs-sky-ink:#79bbe2;
+  --hs-green-ink:#6cc879;
+  --hs-orange-ink:#f0bd6e;
+}
