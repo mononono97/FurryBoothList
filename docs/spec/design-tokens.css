@@ -1,0 +1,170 @@
+/* 디자인 토큰 모음(자동 생성): Furst Class 화면(index.html) — 라이트 "모던 미니멀", 다크 "카지노 나이트"
+   새 사이트에서는 이 파일을 그대로 가져가 쓰되, 바깥 사이트와 겹치지 않게 이름 앞에 접두사(예: --fb-)를 붙이는 것을 권장.
+   원본이 바뀌면 다시 만들어야 함 (python3 tools/make_design_tokens.py > docs/spec/design-tokens.css). 이 파일은 사이트가 읽지 않음. */
+:root{
+  --paper:#f6f4f3; /* 페이지 배경: 따뜻한 오프화이트 */
+  --page-glow:none; /* 페이지 상단 은은한 빛(다크에서만) */
+  --ink:#1d1a1c; /* 본문 글자 */
+  --text-2:#6b6265; /* 보조 글자 */
+  --muted:#8a8285; /* 흐린 글자 */
+  --line:#e7e2e1;
+  --card-bg:#ffffff;
+  --hover-tint:#f3efee; /* 밝은 버튼 마우스 오버 */
+  --qv-bg:#f6f3f2; /* 카드 방문 완료 버튼: 안 간 부스 */
+  --qv-line:#e4dedc;
+  --qv-fg:#6b6265;
+  --qv-on:#3f8a34; /* 다녀온 부스 */
+  --qv-on-text:#2f6f27;
+  --qv-glow:rgba(63,138,52,.28);
+  --moss:#c8102e; /* 주 강조색: Furst Class 로고 크림슨 */
+  --clay:#c8102e; /* 메모 표시 */
+  --accent:#c8102e; /* 저장 버튼 등 */
+  --display-font:inherit; /* 사이트 제목·열 글자 글꼴 */
+  --header-bg:rgba(255,255,255,.88);
+  --header-fg:#1d1a1c;
+  --header-sub:#8a8285;
+  --header-border:1px solid #e7e2e1;
+  --chip-bg:#f0ecea; /* 열·탭 버튼 */
+  --chip-border:transparent;
+  --chip-hover:#e6e0de;
+  --chip-active-bg:#1d1a1c;
+  --chip-active-fg:#ffffff;
+  --chip-active-glow:none;
+  --chip-radius:10px;
+  --search-bg:#f0ecea;
+  --search-border:transparent;
+  --search-ph:#9c9396;
+  --card-border:transparent;
+  --card-border-hover:transparent;
+  --card-radius:16px;
+  --card-shadow:0 1px 2px rgba(29,26,28,.06), 0 4px 14px rgba(29,26,28,.05);
+  --card-shadow-hover:0 2px 4px rgba(29,26,28,.06), 0 14px 28px rgba(29,26,28,.12);
+  --id-color:#1d1a1c;
+  --id-bg:#f3efee;
+  --big-letter:#1d1a1c;
+  --heading-rule:transparent;
+  --pill-active-bg:#1d1a1c; /* 우선순위 정렬·방문 필터 켜짐 */
+  --pill-active-fg:#ffffff;
+  --note-bg:#fff0f2;
+  --planned-bg:#fff6d1;
+  --visited-bg:#e3f3df;
+  --preorder-done:#3f7a33; /* 선입금 탭 카드의 "수령 완료" 글자 */
+  --panel:#ffffff;
+  --panel-2:#f0ecea;
+  --panel-border:#e7e2e1;
+  --on-panel:#1d1a1c; /* 패널 위 글자 */
+  --on-panel-dim:#6b6265; /* 패널 위 흐린 글자(로그인 상태, X 계정 없음, 부스컷 없음) */
+  --moss-light:#c8102e; /* 패널 위 보조 글자: 크림슨 */
+  --panel-line:rgba(29,26,28,.16); /* 패널 안 버튼·입력칸 테두리 */
+  --panel-divider:rgba(29,26,28,.1); /* 패널 안 구분선 */
+  --panel-field:rgba(29,26,28,.04); /* 패널 안 버튼·입력칸 바탕 */
+  --panel-hover:rgba(29,26,28,.07); /* 패널 안 버튼 마우스 오버 */
+  --panel-danger:#c23b3b; /* 설정 메뉴 "데이터 초기화" 글자 */
+  --panel-shadow:rgba(29,26,28,.18);
+  --panel-scroll:rgba(29,26,28,.22); /* 모달 스크롤바 */
+  --panel-scroll-hover:rgba(29,26,28,.4);
+  --scroll-thumb:#2c2729; /* 페이지 스크롤바 */
+  --scroll-thumb-hover:#1d1a1c;
+  --thumb-bg:#2c2729; /* 부스 카드의 부스컷·아바타 빈 바탕 */
+  --map-wall:#c8102e; /* 홀 벽 */
+  --map-zone-a:#ecebeb; /* A구역 바닥 */
+  --map-zone-bc:#fbe8ea; /* B·C구역 바닥 */
+  --map-booth-a:#1d1a1c; /* A구역 부스 테두리·글자 */
+  --map-booth-bc:#c8102e; /* B·C구역 부스 테두리·글자 */
+  --map-stage:#1d1a1c;
+  --map-stage-fg:#ffffff;
+  --map-arrow:#f2a0ad; /* 출입구 화살표 */
+  --map-pill-dark:#1d1a1c; /* 주성홀 이름표 */
+  --map-pill-fg:#ffffff;
+  --map-planned:#e0b12c;
+  --map-planned-fg:#241b06;
+  --map-visited:#4a8f3c;
+  --map-visited-fg:#eafce6;
+  --map-planned-line:#8a6400; /* 방문 예정 칸 가장자리(채움색보다 진하게) */
+  --map-visited-line:#2c5f22;
+  --map-prio-1:#d64545;
+  --map-prio-2:#8b5fbf;
+  --map-prio-3:#3b82c4;
+  --map-prio-fg:#ffffff; /* 우선순위 숫자 배지 글자 */
+}
+
+/* 다크 테마: <html data-theme="dark"> 일 때. 위 라이트 값과 다른 것만 적음 */
+:root[data-theme="dark"]{
+  --paper:#121013;
+  --page-glow:radial-gradient(1200px 500px at 50% -100px, #2a1219 0%, transparent 70%);
+  --ink:#f2e8ea;
+  --text-2:#b3a3aa;
+  --muted:#9a8890;
+  --line:#2e252c;
+  --card-bg:#1b161a;
+  --hover-tint:#2a2027;
+  --qv-bg:#241d22;
+  --qv-line:#3a3037;
+  --qv-fg:#b3a3aa;
+  --qv-on-text:#8fd07f;
+  --qv-glow:rgba(63,138,52,.35);
+  --moss:#e0344f;
+  --clay:#e0344f;
+  --accent:#e0344f;
+  --display-font:Georgia,"Times New Roman","Noto Serif KR",serif;
+  --header-bg:linear-gradient(180deg,#0a080a,#140d11);
+  --header-fg:#f2e8ea;
+  --header-sub:#d6b46a;
+  --header-border:1px solid rgba(214,180,106,.45);
+  --chip-bg:transparent;
+  --chip-border:rgba(214,180,106,.3);
+  --chip-hover:rgba(255,255,255,.08);
+  --chip-active-bg:#e0344f;
+  --chip-active-glow:0 0 18px rgba(224,52,79,.45);
+  --chip-radius:999px;
+  --search-bg:rgba(255,255,255,.05);
+  --search-border:rgba(214,180,106,.3);
+  --search-ph:#b3a3aa;
+  --card-border:#2e252c;
+  --card-border-hover:#d6b46a;
+  --card-radius:12px;
+  --card-shadow:none;
+  --card-shadow-hover:0 10px 30px rgba(0,0,0,.5), 0 0 0 1px rgba(214,180,106,.4);
+  --id-color:#d6b46a;
+  --id-bg:transparent;
+  --big-letter:#d6b46a;
+  --heading-rule:rgba(214,180,106,.35);
+  --pill-active-bg:#e0344f;
+  --note-bg:#2a1820;
+  --planned-bg:#2a2414;
+  --visited-bg:#172417;
+  --preorder-done:#7cc46a;
+  --panel:#0d0a0c;
+  --panel-2:#221b21;
+  --panel-border:rgba(214,180,106,.3);
+  --on-panel:#f2e8ea;
+  --on-panel-dim:rgba(248,240,242,.75);
+  --moss-light:#e8c98a; /* 패널 위 보조 글자: 골드 */
+  --panel-line:rgba(255,255,255,.25);
+  --panel-divider:rgba(255,255,255,.18);
+  --panel-field:rgba(255,255,255,.08);
+  --panel-hover:rgba(255,255,255,.12);
+  --panel-danger:#ff9a9a;
+  --panel-shadow:rgba(0,0,0,.4);
+  --panel-scroll:rgba(255,255,255,.3);
+  --panel-scroll-hover:rgba(255,255,255,.5);
+  --scroll-thumb:#221b21;
+  --scroll-thumb-hover:#0d0a0c;
+  --thumb-bg:#221b21;
+  --map-wall:#e0344f;
+  --map-zone-a:#211b20;
+  --map-zone-bc:#2a1820;
+  --map-booth-a:#e8dfe2;
+  --map-booth-bc:#ff5a73;
+  --map-stage:#2e252c;
+  --map-stage-fg:#f2e8ea;
+  --map-arrow:#e8899a;
+  --map-pill-dark:#2e252c;
+  --map-pill-fg:#f2e8ea;
+  --map-planned-line:#ffe08a;
+  --map-visited-line:#8fd27e;
+  --map-prio-1:#ff6b6b;
+  --map-prio-2:#b892ec;
+  --map-prio-3:#6cb2f0;
+  --map-prio-fg:#1a1418;
+}

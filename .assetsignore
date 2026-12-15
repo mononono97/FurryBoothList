@@ -8,3 +8,6 @@ data
 docs
 tools
 .claude
+# 에이전트 안내 파일(AGENTS.md, CLAUDE.md)은 저장소용이라 배포하지 않음 (2026-12-15)
+AGENTS.md
+CLAUDE.md
