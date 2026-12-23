@@ -145,6 +145,12 @@ def configure(event):
 # post_links() 가 모은 원래 주소(FxTwitter raw_text.facets)에서 따로 찾음
 FORM_LINK_RE = re.compile(r"witchform\.com|forms\.gle|docs\.google\.com/forms", re.I)
 FORM_LINK_POINTS = 2
+# 잡담·푸념 말투. 이런 단어가 있는 글은 후보에는 넣되 자동 반영하지 않고 관리 화면 대기 탭에 남김 (2026-12-23 사용자 요청:
+# 하울수프 27 자동 반영 글 중 내린 글 4개가 모두 "배송비 … 뒤지려고", "좃만한", "혼절", "ㅁㅊ" 같은 잡담이었음.
+# 반영된 다른 글 84개에는 이 단어가 하나도 없었음). RT 계정 글은 운영 쪽이 고른 글이라 이 판단을 하지 않음
+CHAT_RE = re.compile(r"씨발|시발|ㅅㅂ|ㅆㅂ|존나|졸라|ㅈㄴ|좆|좃|개같|병신|ㅂㅅ|미친|ㅁ\s?ㅊ|뒤지|뒤질|죽고\s?싶|고로시|변태|지랄|ㅈㄹ|"
+                     r"빡치|빡쳐|개떵|혼절|통장이\s?아파|fuck|shit", re.I)
+CHAT_REASON = "잡담 말투"
 
 # ---------- 선입금 추천값 (2026-11-15 사용자 요청) ----------
 # 선입금 글로 보이는 후보(통판·선입금 키워드 또는 주문서 링크)는 글에서 선입금 링크와 기간을 뽑아
@@ -555,6 +561,9 @@ def collect(feed_dir, dry_run=False, quick=False):
                 continue
             if target:
                 reasons = reasons + [SELF_REPLY_REASON]
+            chat = bool(CHAT_RE.search(text))
+            if chat:
+                reasons = reasons + [CHAT_REASON]
             known.add(pid)
             added.append({
                 "id": pid,
@@ -569,6 +578,7 @@ def collect(feed_dir, dry_run=False, quick=False):
                 **quoted_ref(p),
                 "reasons": reasons,
                 **({"preorderHint": preorder_hint(text, post_links(p))} if is_preorder_candidate(reasons) else {}),
+                **({"noAuto": True} if chat else {}),
                 "foundAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             })
         time.sleep(REQUEST_GAP_SECONDS)
@@ -691,9 +701,9 @@ def looks_like_booth_info(reasons):
 
 
 def auto_ready(c):
-    """자동 반영할 수 있는 후보: 부스가 하나로 정해졌고, 아직 자동 반영을 시도하지 않았고, 기준 날짜 이후 글"""
+    """자동 반영할 수 있는 후보: 부스가 하나로 정해졌고, 잡담 말투(noAuto)가 아니고, 아직 자동 반영을 시도하지 않았고, 기준 날짜 이후 글"""
     created = c.get("created")
-    return (not c.get("autoApproved") and len(c.get("booths") or []) == 1
+    return (not c.get("autoApproved") and not c.get("noAuto") and len(c.get("booths") or []) == 1
             and (not created or datetime.fromisoformat(created) >= min(POST_SINCE, RT_SINCE)))
 
 
