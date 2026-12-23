@@ -359,6 +359,7 @@ def collect_retweets(known, booths_for, names, first_run, booths_list=None):
         new_in_page = 0
         for p in results:
             pid = str(p.get("id") or "")
+            remember_preview(p)
             author = (p.get("author") or {}).get("screen_name") or ""
             # 이 계정이 직접 쓴 글(공지·인용 글)은 넣지 않고 리트윗한 남의 글만 봄
             if not pid or not author or author.lower() == RT_HANDLE.lower():
@@ -421,6 +422,28 @@ def post_links(p):
     # facets 가 없을 때를 대비해 펼친 주소가 들어 있는 text 의 링크도 봄
     urls += re.findall(r"\S*(?:\.com|\.gle)/\S*", p.get("text") or "")
     return " ".join(u for u in urls if u)
+
+
+# 성인(민감한 내용) 표시 글 미리보기 (2026-12-23 사용자 요청: 성인 글도 그림 없이 글 요약은 보이게).
+# FxTwitter 는 성인 글 하나를 따로 달라고 하면 404 를 줘서 방문자 브라우저가 본문을 못 받음.
+# 대신 이 수집기가 받는 계정 글 목록에는 본문이 들어 있어서, 여기서 앞부분만 잘라 반영 목록(approved)에 같이 넣음.
+# 그림·영상은 넣지 않고 개수만. 이번 실행에서 본 성인 글만 담아 둠: 글 id → {"text", "photos", "videos"}
+PREVIEW_LEN = 120
+SENSITIVE_PREVIEWS = {}
+
+
+def remember_preview(p):
+    """성인 표시 글이면 본문 앞부분(주소 빼고)과 첨부 개수를 SENSITIVE_PREVIEWS 에 적어 둠."""
+    pid = str(p.get("id") or "")
+    if not pid or not p.get("possibly_sensitive") or pid in SENSITIVE_PREVIEWS:
+        return
+    plain = re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", post_text(p))).strip()
+    media = p.get("media") or {}
+    SENSITIVE_PREVIEWS[pid] = {
+        "text": plain[:PREVIEW_LEN] + ("…" if len(plain) > PREVIEW_LEN else ""),
+        "photos": len(media.get("photos") or []),
+        "videos": len(media.get("videos") or []),
+    }
 
 
 def quoted_ref(p):
@@ -505,6 +528,7 @@ def collect(feed_dir, dry_run=False, quick=False):
             results = []
         for p in results:
             pid = str(p.get("id") or "")
+            remember_preview(p)
             author = ((p.get("author") or {}).get("screen_name") or "").lower()
             if not pid or pid in known:
                 continue
@@ -702,7 +726,7 @@ def auto_approve(posts):
     이미 반영·제외된 글은 건드리지 않음. 한 번 시도한 후보에는 autoApproved 를 붙여서, 운영자가 "대기로 되돌리기"나
     "제외"를 한 글이 다음 실행 때 다시 올라오지 않게 함. 반환: 이번에 반영한 후보 목록."""
     ready = [c for c in posts if auto_ready(c)]
-    if not ready:
+    if not ready and not SENSITIVE_PREVIEWS:
         return []
     s = firestore_session()
     url = f"https://firestore.googleapis.com/v1/projects/boothlist-4589c/databases/(default)/documents/boothPosts/{BOOTH_POSTS_DOC_ID}"
@@ -723,10 +747,24 @@ def auto_approve(posts):
             continue
         entry = {"booth": c["booths"][0], "handle": c.get("handle") or "", "at": now,
                  "sensitive": bool(c.get("sensitive")), "quoted": c.get("quoted") or None, "auto": True}
+        if c["id"] in SENSITIVE_PREVIEWS:
+            entry["preview"] = SENSITIVE_PREVIEWS[c["id"]]
         if looks_like_booth_info(c.get("reasons")):
             entry["pinned"] = True
         entries[c["id"]] = entry
         done.append(c)
+    # 이미 반영된 성인 글 중 미리보기가 없는 글에 이번에 본 미리보기를 채움(운영자가 직접 추가한 글, 이 기능 전에 반영된 글)
+    backfill = {pid: SENSITIVE_PREVIEWS[pid] for pid, e in approved.items()
+                if isinstance(e, dict) and pid in SENSITIVE_PREVIEWS and not e.get("preview")}
+    for i in range(0, len(backfill), 100):
+        chunk = list(backfill)[i:i + 100]
+        params = [("updateMask.fieldPaths", f"approved.`{pid}`.preview") for pid in chunk]
+        body = {"fields": {"approved": to_firestore({pid: {"preview": backfill[pid]} for pid in chunk})}}
+        w = s.patch(url, params=params, json=body, timeout=30)
+        if not w.ok:
+            raise RuntimeError(f"미리보기 쓰기 HTTP {w.status_code} {w.text[:200]}")
+    if backfill:
+        print(f"성인 글 미리보기 채움 {len(backfill)}개")
     ids = list(entries)
     for i in range(0, len(ids), 100):   # 한 번에 너무 많은 필드를 쓰지 않게 나눔
         chunk = ids[i:i + 100]
