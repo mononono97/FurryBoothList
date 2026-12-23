@@ -178,6 +178,51 @@ HANDLES = {
 }
 
 
+# 공식 페이지에 링크가 없는 부스원: 다른 출처에서 찾은 아이디 (2026-12-23, 사용자가 모두 반영하라고 함)
+#  - Furst Class 사이트 부스원 중 이름이 같은 사람(index.html BOOTHS), 구글 검색(site:x.com)의 하울수프 27 부스 공지
+#  - 확인이 덜 된 것: G10 홍설넴 → tpy1016(테이피 계정이 홍설넴 선입금 글을 올림), 이름만 같은 Furst Class 부스원
+HANDLES_EXTRA = {
+    "A13": {"하벨": "havelXP"},
+    "A14": {"벅벅": "furrybuckbuck"},
+    "A15": {"SBST": "SIRBST"},
+    "D01": {"Dodari": "FurPlus_Studio"},
+    "D08": {"한라봉": "hanlabong03"},
+    "D13": {"TITANIA": "Warningblackdog"},
+    "E01": {"이데아": "ideatami"},
+    "E14": {"콜리": "Colibri_1825"},
+    "F01": {"삼구": "39SAMGU"},
+    "F06": {"코치": "_K0CH1", "하치": "Hachi_duchi"},
+    "F08": {"largo": "largo_furry", "봉산": "Bongsan_furry"},
+    "F13": {"치폰": "chiffonpaw"},
+    "G04": {"뻐꾹": "pu_couck_"},
+    "G08": {"파라엘": "perel_fur"},
+    "G10": {"홍설넴": "tpy1016"},
+    "H01": {"해견": "seadogwal"},
+    "H02": {"드펜": "Furriverse"},
+    "H06": {"쏘셰": "pangpayaaaak"},
+    "H07": {"PHINY": "Yell0whale", "BLAEDIC": "blaedic"},
+    "I01": {"빵용": "breadragon"},
+    "I08": {"한라봉": "hanlabong03"},
+    "J01": {"쏘셰": "pangpayaaaak", "부들": "suinduckhu"},
+    "J09": {"sum": "ssums12"},
+    "K01": {"UZA": "art_uza"},
+    "K02": {"큰뿔양": "bighornsheeppic"},
+    "K04": {"해태": "ringo2ALS"},
+    "K06": {"QP": "qyesp"},
+    "K09": {"날랜돌이": "COOKEDMOCHI", "도로롱": "__Dororong__"},
+    "K10": {"날랜돌이": "COOKEDMOCHI"},
+    "M04": {"아차쿠라": "ACHAKOORA"},
+    "M06": {"퍼디": "Fuddyblog", "말콤": "Malcom508"},
+    "M07": {"Horung": "horung0226", "현록": "Tighnari_55", "청교": "connecting_Y"},
+    "M08": {"너울바다": "ED_in_FF14"},
+    "M09": {"개잉여": "J_ip721"},
+    "M10": {"wasp": "anthyutena"},
+}
+for _bid, _names in HANDLES_EXTRA.items():
+    for _n, _h in _names.items():
+        HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
+
+
 def person(bid, name, role):
     name = NAME_FIX.get(name, name).strip()
     return {"name": name, "twitter": HANDLES.get(bid, {}).get(name), "role": role}
