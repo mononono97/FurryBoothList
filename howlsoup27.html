@@ -894,12 +894,11 @@
   /* 2026-11-30: 관심 부스 필터 묶음과 선입금 필터 묶음 사이 구분선, 합계 버튼 두 개 */
   .visit-filter .filter-sep{ flex:0 0 1px; align-self:stretch; background:var(--line); margin:2px 4px; }
   .money-totals{ display:flex; gap:8px; flex-wrap:wrap; }
-  /* 2026-11-30: 목록 위 필터(5개)는 휴대폰에서 두 줄로 꺾이지 않게 옆으로 밀어 보게 함 */
+  /* 휴대폰: 필터를 옆으로 밀어 보던 것(2026-11-30)을 두 줄로 바꿈(2026-12-23 사용자 요청: 오른쪽 끝 버튼이 잘려 보여 어색함).
+     첫 줄 = 모든 부스 / 관심 부스 / 방문 완료, 둘째 줄 = 선입금 세 개. 구분선이 줄바꿈 역할을 함 */
   @media (max-width:600px){
-    #visitFilter{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; max-width:100%; }
-    #visitFilter::-webkit-scrollbar{ display:none; }
-    /* 옆으로 더 밀 수 있다는 걸 알 수 있게 오른쪽 끝을 흐리게 (2026-12-23). 끝까지 밀면 마지막 버튼이 흐린 곳 밖으로 나오게 여백 */
-    #visitFilter{ padding-right:28px; -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+    #visitFilter{ flex-wrap:wrap; row-gap:8px; max-width:100%; }
+    #visitFilter .filter-sep{ flex:0 0 100%; height:0; margin:0; background:none; }
     #notesExtra .budget-total{ max-width:100%; box-sizing:border-box; }
     #notesExtra .money-totals{ max-width:100%; }
   }
