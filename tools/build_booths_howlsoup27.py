@@ -223,7 +223,61 @@ HANDLES_EXTRA = {
     "M09": {"개잉여": "J_ip721"},
     "M10": {"wasp": "anthyutena"},
 }
-for _bid, _names in HANDLES_EXTRA.items():
+# X 검색 2차(사용자 X 계정으로 로그인한 PC 브라우저, 2026-12-23): "하울수프 (부스명 OR 부스원 이름)"으로
+# 부스마다 한 번 검색해, 부스원 이름과 같은 이름의 계정이 하울수프 부스 글(이번 부스명·지난 하울수프 부스)을
+# 직접 올렸거나 같은 부스 사람이 @로 걸어 준 경우만 넣음. 이름만 같은 계정은 넣지 않음.
+HANDLES_XSEARCH = {
+    "A14": {"BEY": "BEY_293821"},
+    "C06": {"밤비": "vamvi_"},
+    "D03": {"카까시": "KGS701"},
+    "D04": {"래팝": "RaPOP2340", "로게": "ROG_______33"},
+    "D05": {"달구": "kohanyang"},
+    "D07": {"yuumi": "ccyuumi"},
+    "D08": {"룡태": "YS_MANTIS", "감토": "Gamto_Artwork"},
+    "D14": {"영도씨": "Mr_YoungDo"},
+    "E03": {"멈머냥": "Wowmeow_house"},
+    "E04": {"몽달": "monglevxv"},
+    "E05": {"생록마을": "gre2ntown"},
+    "E10": {"엄팩": "UMFactorius"},
+    "E14": {"뽀르시": "Roundnuts"},
+    "F02": {"Shadowy Fursuit Studio™": "SFS_maker"},
+    "F05": {"치빌트": "chivilt_k"},
+    "F08": {"릴리": "bitterliesweet_"},
+    "F09": {"곽두": "Gwakdu_rem"},
+    "F10": {"리보": "ribo_geumsu"},
+    "F12": {"가날이": "Ganari_FUR"},
+    "F14": {"블로섬": "RoeDeer_Blossom"},
+    "G01": {"RYU": "RYUVX017"},
+    "G02": {"Teddy": "TEDDY_FUR"},
+    "G03": {"트립즈": "the_tripz730"},
+    "G07": {"세레스": "Seres_Frosty"},
+    "G09": {"야행성": "_NIGHT_PLANET", "말랑곰": "mojjibread"},
+    "G10": {"이즈": "iz_furry", "Dindin(딘딘)": "dndndam"},
+    "G11": {"나비": "fxnabi_", "루이": "Furry_Rui"},
+    "G12": {"오리": "Br_eaduck"},
+    "G13": {"레쿠": "reku_the_cat"},
+    "H03": {"즈세": "drawingfffiesta"},
+    "H05": {"아랑": "Arangfurry"},
+    "I02": {"캄보": "ArtistJanjin192"},
+    "I05": {"룡태": "YS_MANTIS"},
+    "I08": {"호야": "hoya__s", "룡태": "YS_MANTIS", "감토": "Gamto_Artwork"},
+    "I09": {"작은별": "ONLY_LOVETHEME"},
+    "I10": {"구들": "gudlmok99", "리코더방문판매원": "hufy926_2"},
+    "J01": {"돈돈": "DonDon_Fur"},
+    "J03": {"페러": "vpfj423423"},
+    "J05": {"엔아찌": "n_ozisan", "암리스": "amliseu"},
+    "J07": {"스바루": "its_cape"},
+    "K03": {"RANN": "RANN_AC"},
+    "K04": {"비화": "onion_y3"},
+    "K05": {"HolySpirit": "Spirit_Kimm"},
+    "K07": {"죵죵": "jjongjjongmk2"},
+    "K08": {"마요벌레": "mayobug_"},
+    "K10": {"작은개": "Smoldog_k"},
+    "K11": {"PAPAYA": "papayafurry", "Aguila": "aguila_photo"},
+    "M02": {"로글로": "rogulo_5554"},
+    "M11": {"로그": "macro_sergal"},
+}
+for _bid, _names in list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()):
     for _n, _h in _names.items():
         HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
 
