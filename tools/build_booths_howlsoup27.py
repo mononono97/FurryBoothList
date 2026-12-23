@@ -288,6 +288,7 @@ HANDLES_USER = {
     "H04": {"단양": "FLUFFY_Brand"},
     "H05": {"치에": "Chiech1_E", "Ju_E": "jyuri_8"},
     "A16": {"레비벅스": "Levy_comet"},
+    "A17": {"하모니아": "hamonia_ppn"},
     "D06": {"Art_gato": "Rlat_Katze"},
     "D10": {"manatails": "manatails"},
     "D12": {"하낌": "HAKKIM_ANI"},
@@ -311,7 +312,7 @@ HANDLES_USER = {
     "M05": {"orangetaming": "amorian8811"},
 }
 # 공식 리스트에 팀장 칸이 비어 있는 부스(카페): 사용자가 준 계정을 보여 주려고 이름을 채움
-LEADER_FILL = {"A16": "레비벅스"}
+LEADER_FILL = {"A16": "레비벅스", "A17": "하모니아"}
 for _bid, _names in list(HANDLES_USER.items()) + list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()):
     for _n, _h in _names.items():
         HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
