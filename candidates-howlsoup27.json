@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T15:27:50+00:00",
+ "updatedAt": "2026-12-23T16:43:12+00:00",
  "posts": [
   {
    "id": "2135723629522694341",
@@ -21,6 +21,29 @@
    ],
    "foundAt": "2026-12-23T14:00:44+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2135723055607681048",
+   "handle": "_NIGHT_PLANET",
+   "booths": [
+    "G09"
+   ],
+   "boothNames": [
+    "[Web 발신] 외노자 복귀 날짜 안내..."
+   ],
+   "created": "2026-12-23T13:03:50+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:17:36+00:00"
   },
   {
    "id": "2135718336000614863",
@@ -50,6 +73,31 @@
    },
    "foundAt": "2026-12-23T14:19:34+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2135714490016838122",
+   "handle": "UMFactorius",
+   "booths": [
+    "E10"
+   ],
+   "boothNames": [
+    "뭘 고를지 몰라 안 준비했어!"
+   ],
+   "created": "2026-12-23T12:29:48+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:40:45+00:00"
   },
   {
    "id": "2135710161797103999",
@@ -86,6 +134,32 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2135708315661550079",
+   "handle": "mayobug_",
+   "booths": [
+    "K08"
+   ],
+   "boothNames": [
+    "마요김개동"
+   ],
+   "created": "2026-12-23T12:05:16+00:00",
+   "score": 4,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/index.php?uuid=ZRYSXXGOLJ",
+    "links": [
+     "https://witchform.com/payform/index.php?uuid=ZRYSXXGOLJ"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:31:47+00:00"
+  },
+  {
    "id": "2135708218521498004",
    "handle": "mayobug_",
    "booths": [
@@ -114,6 +188,62 @@
    },
    "foundAt": "2026-12-23T13:47:48+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135707456944918929",
+   "handle": "mayobug_",
+   "booths": [
+    "K08"
+   ],
+   "boothNames": [
+    "마요김개동"
+   ],
+   "created": "2026-12-23T12:01:51+00:00",
+   "score": 4,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "주문서 링크",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/index.php?uuid=ZRYSXXGOLJ",
+    "links": [
+     "https://witchform.com/payform/index.php?uuid=ZRYSXXGOLJ"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:31:47+00:00"
+  },
+  {
+   "id": "2135700117693075861",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-23T11:32:42+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133840646062715248",
+    "handle": "iz_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:30:52+00:00"
   },
   {
    "id": "2135696677784949032",
@@ -201,6 +331,52 @@
    "foundAt": "2026-12-23T14:18:45+00:00"
   },
   {
+   "id": "2135690466498891910",
+   "handle": "nsy6228",
+   "booths": [
+    "A11"
+   ],
+   "boothNames": [
+    "변화할래? 변화하자!"
+   ],
+   "created": "2026-12-23T10:54:21+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135689597195866571",
+    "handle": "nsy6228",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:32:10+00:00"
+  },
+  {
+   "id": "2135689597195866571",
+   "handle": "nsy6228",
+   "booths": [
+    "A11"
+   ],
+   "boothNames": [
+    "변화할래? 변화하자!"
+   ],
+   "created": "2026-12-23T10:50:53+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:32:10+00:00"
+  },
+  {
    "id": "2135686263370121623",
    "handle": "dubit_sparkle",
    "booths": [
@@ -243,6 +419,34 @@
    ],
    "foundAt": "2026-12-23T14:18:55+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2135680855632941502",
+   "handle": "onion_y3",
+   "booths": [
+    "K04"
+   ],
+   "boothNames": [
+    "돈 워리 BE 햍비"
+   ],
+   "created": "2026-12-23T10:16:09+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135679650127065496",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:32:16+00:00"
   },
   {
    "id": "2135680175132074119",
@@ -631,6 +835,28 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2135360424837366120",
+   "handle": "_NIGHT_PLANET",
+   "booths": [
+    "G09"
+   ],
+   "boothNames": [
+    "[Web 발신] 외노자 복귀 날짜 안내..."
+   ],
+   "created": "2026-12-22T13:02:53+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2132644275741774040",
+    "handle": "_NIGHT_PLANET",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-23T16:17:36+00:00"
+  },
+  {
    "id": "2135342515683549377",
    "handle": "RyuA0229",
    "booths": [
@@ -853,6 +1079,24 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2135184339243806926",
+   "handle": "monglevxv",
+   "booths": [
+    "E04"
+   ],
+   "boothNames": [
+    "몽달"
+   ],
+   "created": "2026-12-22T01:23:10+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "인포",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:31:53+00:00"
+  },
+  {
    "id": "2135108932947554579",
    "handle": "Goyangeg",
    "booths": [
@@ -1038,6 +1282,35 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2134911849464492140",
+   "handle": "_NIGHT_PLANET",
+   "booths": [
+    "G09"
+   ],
+   "boothNames": [
+    "[Web 발신] 외노자 복귀 날짜 안내..."
+   ],
+   "created": "2026-12-21T07:20:24+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2132644275741774040",
+    "handle": "_NIGHT_PLANET",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:17:36+00:00"
+  },
+  {
    "id": "2134907803185873120",
    "handle": "YS_MANTIS",
    "booths": [
@@ -1120,6 +1393,29 @@
    },
    "foundAt": "2026-12-23T13:35:11+00:00",
    "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2134816578361495694",
+   "handle": "Levy_comet",
+   "booths": [
+    "A16"
+   ],
+   "boothNames": [
+    "리틀 레비벅스"
+   ],
+   "created": "2026-12-21T01:01:49+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2134621675048317003",
+    "handle": "39SAMGU",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:31:27+00:00"
   },
   {
    "id": "2134621675048317003",
@@ -1617,6 +1913,64 @@
    "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
+   "id": "2133573991566823876",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-17T14:44:14+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2131382848464867373",
+    "handle": "seolpi2",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:30:52+00:00"
+  },
+  {
+   "id": "2133572778028909039",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-17T14:39:24+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2132728308983071116",
+    "handle": "IX_HONGCHAN_XII",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T16:30:52+00:00"
+  },
+  {
    "id": "2133562153730982278",
    "handle": "BlueDog_BL",
    "booths": [
@@ -1837,6 +2191,23 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2133452516620960211",
+   "handle": "monglevxv",
+   "booths": [
+    "E04"
+   ],
+   "boothNames": [
+    "몽달"
+   ],
+   "created": "2026-12-17T06:41:32+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "인포"
+   ],
+   "foundAt": "2026-12-23T16:31:53+00:00"
+  },
+  {
    "id": "2133378204299841658",
    "handle": "tlzn01",
    "booths": [
@@ -2017,6 +2388,41 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2133148918338965582",
+   "handle": "UMFactorius",
+   "booths": [
+    "E10"
+   ],
+   "boothNames": [
+    "뭘 고를지 몰라 안 준비했어!"
+   ],
+   "created": "2026-12-16T10:35:08+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-23T16:40:45+00:00"
+  },
+  {
+   "id": "2133138581028012137",
+   "handle": "papayafurry",
+   "booths": [
+    "K11"
+   ],
+   "boothNames": [
+    "치타굴"
+   ],
+   "created": "2026-12-16T09:54:04+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:32:24+00:00"
+  },
+  {
    "id": "2132836024225325327",
    "handle": "Fursuit_Library",
    "booths": [
@@ -2127,6 +2533,67 @@
    },
    "foundAt": "2026-12-23T13:47:50+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132652221976481857",
+   "handle": "_NIGHT_PLANET",
+   "booths": [
+    "G09"
+   ],
+   "boothNames": [
+    "[Web 발신] 외노자 복귀 날짜 안내..."
+   ],
+   "created": "2026-12-15T01:41:27+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2120441413993459769",
+    "handle": "_NIGHT_PLANET",
+    "sensitive": false
+   },
+   "reasons": [
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/BBDTKWHMPH",
+    "links": [
+     "https://witchform.com/payform/BBDTKWHMPH"
+    ],
+    "start": "",
+    "end": "2027-01-05"
+   },
+   "foundAt": "2026-12-23T16:17:36+00:00"
+  },
+  {
+   "id": "2132644275741774040",
+   "handle": "_NIGHT_PLANET",
+   "booths": [
+    "G09"
+   ],
+   "boothNames": [
+    "[Web 발신] 외노자 복귀 날짜 안내..."
+   ],
+   "created": "2026-12-15T01:09:52+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2120441413993459769",
+    "handle": "_NIGHT_PLANET",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": "2026-12-22"
+   },
+   "foundAt": "2026-12-23T16:17:36+00:00"
   },
   {
    "id": "2132533293459620124",
@@ -2428,6 +2895,24 @@
    },
    "foundAt": "2026-12-23T13:47:50+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131915526905713115",
+   "handle": "KGS701",
+   "booths": [
+    "D03"
+   ],
+   "boothNames": [
+    "말랑복슬카까시"
+   ],
+   "created": "2026-12-13T00:54:05+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T16:31:12+00:00"
   },
   {
    "id": "2131751746150265329",
