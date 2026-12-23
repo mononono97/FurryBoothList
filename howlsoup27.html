@@ -2153,6 +2153,14 @@
   }
   /* 부스컷은 스크롤 없이 한 화면에 통째로 보이도록 화면 높이에 맞춤 */
   .modal.booth-modal .booth-cut img{ max-height:55vh; max-height:55dvh; }
+  /* 전체 보기: 열이 바뀌는 카드는 새 줄 첫 칸에서 시작 (2026-12-23) */
+  .grid .booth.row-start{ grid-column-start:1; }
+  /* PC 두 칸 상세 (2026-12-23): 왼쪽 부스컷·부스원, 오른쪽 기록 */
+  .modal.booth-modal.booth-modal-cols{ width:min(1080px, 94vw); padding:22px 24px; }
+  .booth-modal-cols .bm-cols{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:26px; align-items:start; }
+  .booth-modal-cols .bm-right{ padding-top:44px; }
+  .booth-modal-cols .bm-left .member-list{ margin-top:12px; }
+  .booth-modal-cols .bm-left .booth-cut img{ max-height:62vh; max-height:62dvh; }
   .modal .modal-close{
     float:right;
     background:none;
@@ -2924,7 +2932,8 @@ const I18N = {
     circleCount: "{n}개 부스",
     notesCount: "관심 부스 {n}개",
     emptyDefault: "검색 결과가 없어요.",
-    emptyNotes: "여기에는 아직 관심 부스가 없어요. 부스를 열어 \"방문 예정\"을 누르거나 메모·예산·우선순위를 적으면 모여요.",
+    emptyNotes: "아직 관심 부스가 없어요. 부스를 열어 우선순위를 고르거나 구매 예정·메모를 적으면 여기에 모여요.",
+    emptyVisited: "아직 방문 완료한 부스가 없어요. 다녀온 부스의 카드나 상세 화면에서 \"방문 완료\"를 누르면 여기에 모여요.",
     noBoothData: "표시할 부스 데이터가 없어요.",
     boothPostsTitle: "상품 정보",
     boothPostOpenX: "X에서 보기",
@@ -3294,7 +3303,8 @@ const I18N = {
     circleCount: "{n} booths",
     notesCount: "{n} of my booths",
     emptyDefault: "No search results.",
-    emptyNotes: "None of your booths here yet. Open a booth and tap \"Plan to Visit\" or add a note, budget or priority.",
+    emptyNotes: "No booths of interest yet. Open a booth and pick a priority, or add a planned purchase or a note.",
+    emptyVisited: "No visited booths yet. Tap \"Visited\" on a booth card or in its details after you stop by.",
     noBoothData: "No booth data to display.",
     boothPostsTitle: "Merch info",
     boothPostOpenX: "View on X",
@@ -3664,7 +3674,8 @@ const I18N = {
     circleCount: "{n}ブース",
     notesCount: "気になるブース {n}件",
     emptyDefault: "検索結果がありません。",
-    emptyNotes: "ここにはまだ気になるブースがありません。ブースを開いて「訪問予定」を押すか、メモ・予算・優先順位を書くと集まります。",
+    emptyNotes: "まだ気になるブースがありません。ブースを開いて優先順位を選ぶか、購入予定・メモを書くとここに集まります。",
+    emptyVisited: "まだ訪問済みのブースがありません。行ったブースのカードか詳細画面で「訪問済み」を押すとここに集まります。",
     noBoothData: "表示するブースデータがありません。",
     boothPostsTitle: "頒布物情報",
     boothPostOpenX: "Xで見る",
@@ -7012,6 +7023,7 @@ function renderGrid(){
   document.getElementById("emptyState").style.display = list.length ? "none" : "block";
   document.getElementById("emptyState").textContent = isMemoOnly && !currentQuery
     ? t("emptyMemo")
+    : isNotesView && listFilter === "visited" && !currentQuery ? t("emptyVisited")
     : isNotesView && !currentQuery ? t("emptyNotes")
     : isUpdatesView && updatesMineOnly && !currentQuery ? t("emptyUpdatesMine")
     : isUpdatesView && !currentQuery ? t("emptyUpdates")
@@ -7020,12 +7032,16 @@ function renderGrid(){
     : isPreorderView && !currentQuery ? t("emptyPreorder")
     : t("emptyDefault");
 
-  list.forEach(booth => {
+  // 전체 보기에서 부스 번호 순으로 놓였을 때는 열(A·B·C…)이 바뀌는 카드를 새 줄에서 시작 (2026-12-23 사용자 요청)
+  const blockOrder = list.map(b => ALL_ROWS.indexOf(b.block));
+  const breakRows = currentRow === "ALL" && blockOrder.every((v, i) => i === 0 || v >= blockOrder[i - 1]);
+  list.forEach((booth, i) => {
     const card = document.createElement("div");
     const visitCls = getVisitStatus(booth.id) === "visited" ? " visit-visited" : "";
     const priorityCls = getPriority(booth.id) ? ` priority-${getPriority(booth.id)}` : "";
     card.className = "booth" + (booth.twitter || !ANY_BOOTH_TWITTER ? "" : " no-tw") + (getNote(booth.id) ? " has-note" : "") + visitCls + priorityCls;
     card.dataset.boothId = booth.id;
+    if(breakRows && i > 0 && booth.block !== list[i - 1].block) card.classList.add("row-start");
 
     const memoFlag = document.createElement("div");
     memoFlag.className = "memo-flag";
@@ -7300,7 +7316,15 @@ function placeInlineDetail(scroll){
   const cards = Array.from(grid.children).filter(c => c !== el && c.classList.contains("booth"));
   const cols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length);
   const index = cards.indexOf(card);
-  const lastIndex = Math.min(cards.length - 1, Math.floor(index / cols) * cols + cols - 1);
+  // 줄 번호를 카드 순서대로 셈. 전체 보기에서 열이 바뀌는 카드(.row-start)는 새 줄에서 시작 (2026-12-23)
+  const rowOf = [];
+  let row = 0, col = 0;
+  cards.forEach((c, i) => {
+    if(i > 0 && (col >= cols || c.classList.contains("row-start"))){ row++; col = 0; }
+    rowOf.push(row); col++;
+  });
+  let lastIndex = index;
+  while(lastIndex + 1 < cards.length && rowOf[lastIndex + 1] === rowOf[index]) lastIndex++;
   const last = cards[lastIndex];
   if(el.parentNode !== grid){
     last.after(el);   // 처음 펼칠 때
@@ -8028,6 +8052,22 @@ function openBoothModal(boothId){
     if(posts) content.appendChild(posts);
     // 휴대폰 상세에서는 부스컷을 빼서 메모·예산·선입금이 바로 보이게 함(목록 카드에 이미 부스컷이 있음) (2026-12-02 사용자 요청)
     content.querySelectorAll(".booth-cut").forEach(el => el.remove());
+  } else if(window.matchMedia("(min-width: 900px)").matches){
+    // PC: 부스 정보 탭의 펼침 상세처럼 두 칸으로. 왼쪽 = 제목·배치도 버튼·부스컷(또는 글)·부스원, 오른쪽 = 방문·우선순위·구매 예정·선입금·메모 (2026-12-23 사용자 요청)
+    const left = document.createElement("div");
+    left.className = "bm-col bm-left";
+    const right = document.createElement("div");
+    right.className = "bm-col bm-right";
+    [...content.children].forEach(el => {
+      if(el.classList.contains("modal-close")) return;
+      const isInfo = el.matches(".booth-title, .map-locate-btn, .booth-posts, .booth-cut, .member-list");
+      (isInfo ? left : right).appendChild(el);
+    });
+    const cols = document.createElement("div");
+    cols.className = "bm-cols";
+    cols.append(left, right);
+    content.appendChild(cols);
+    content.classList.add("booth-modal-cols");
   }
   showBoothModal(booth);
 }
