@@ -767,3 +767,12 @@ html[data-hs] .booth .cut-thumb,
 html[data-hs] .booth .cut-thumb img,
 html[data-hs] .booth-cut,
 html[data-hs] .booth-cut img{ border-radius:2px; }
+
+/* 휴대폰: 열 버튼(전체·A~M·최근 갱신)이 한 줄을 넘어 페이지가 옆으로 넓어지던 것(약 634px) 고침 (2026-12-23).
+   넓어진 페이지 때문에 확인 창·안내 창이 화면 오른쪽으로 밀려 잘려 보였음. 두 줄로 감쌈 */
+@media (max-width:700px){
+  /* 열 버튼 묶음(nav)을 풀어서 "최근 갱신" 버튼까지 한 흐름으로 줄바꿈 */
+  html[data-hs] .booth-subnav-tabs{ flex-wrap:wrap; row-gap:6px; column-gap:5px; min-width:0; max-width:100%; }
+  html[data-hs] nav.rows{ display:contents; }
+  html[data-hs] .booth-subnav-tabs .tab-group{ width:auto; padding-right:0; -webkit-mask-image:none; mask-image:none; }
+}
