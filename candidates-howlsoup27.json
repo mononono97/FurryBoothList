@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T16:43:12+00:00",
+ "updatedAt": "2026-12-23T17:41:54+00:00",
  "posts": [
   {
    "id": "2135723629522694341",
@@ -447,6 +447,31 @@
     "end": ""
    },
    "foundAt": "2026-12-23T16:32:16+00:00"
+  },
+  {
+   "id": "2135680442468888941",
+   "handle": "RANN_AC",
+   "booths": [
+    "K03"
+   ],
+   "boothNames": [
+    "랏딜구함 님만오면 ㄱ"
+   ],
+   "created": "2026-12-23T10:14:31+00:00",
+   "score": 5,
+   "sensitive": true,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T17:32:33+00:00"
   },
   {
    "id": "2135680175132074119",
@@ -2027,6 +2052,35 @@
    "autoApproved": "2026-12-23T15:27:50.085Z"
   },
   {
+   "id": "2133516640860209339",
+   "handle": "reku_the_cat",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-17T10:56:20+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133511111064596757",
+    "handle": "__hairballs",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T17:32:37+00:00"
+  },
+  {
    "id": "2133511111064596757",
    "handle": "__hairballs",
    "booths": [
@@ -3100,7 +3154,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-23T13:43:15+00:00",
+  "checkedAt": "2026-12-23T17:42:37+00:00",
   "posts": {}
  }
 }
