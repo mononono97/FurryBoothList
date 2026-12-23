@@ -2451,7 +2451,9 @@ const ALL_ROWS = [...new Set(BOOTHS.map(b => b.block))].sort();
 
 const BOOTH_IDS = new Set(BOOTHS.map(b => b.id));
 // 하울수프 27 공식 리스트에는 X 아이디가 없음: 아무 부스에도 아이디가 없으면 "X 계정 없음" 주황 점을 모든 카드에 찍지 않음 (2026-12-23)
-const ANY_BOOTH_TWITTER = BOOTHS.some(b => b.twitter);
+// 2026-12-23 사용자 요청: 하울수프 27에서는 X 계정 없는 부스 카드에 주황 점을 표시하지 않음
+const SHOW_NO_TW_DOT = false;
+const ANY_BOOTH_TWITTER = SHOW_NO_TW_DOT && BOOTHS.some(b => b.twitter);
 const byRow = {};
 ALL_ROWS.forEach(r => byRow[r] = []);
 BOOTHS.forEach(b => { if(byRow[b.block]) byRow[b.block].push(b); });
