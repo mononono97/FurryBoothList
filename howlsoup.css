@@ -776,3 +776,24 @@ html[data-hs] .booth-cut img{ border-radius:2px; }
   html[data-hs] nav.rows{ display:contents; }
   html[data-hs] .booth-subnav-tabs .tab-group{ width:auto; padding-right:0; -webkit-mask-image:none; mask-image:none; }
 }
+
+/* 상단바 자동 숨김 (2026-12-24): 아래로 스크롤하면 상단바 전체가 위로 올라가 숨고, 위로 스크롤하면 다시 내려옴 */
+html[data-hs] header.top{ transition:transform .22s ease-out; will-change:transform; }
+html[data-hs] header.top.hs-header-hidden{ transform:translateY(-100%); }
+@media (prefers-reduced-motion:reduce){ html[data-hs] header.top{ transition:none; } }
+
+/* 맨 위로 버튼 (2026-12-24): 오른쪽 아래 동그란 버튼, 한 화면쯤 내려가면 나타남 */
+html[data-hs] .back-to-top{
+  position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); z-index:90;
+  width:46px; height:46px; border-radius:50%; padding:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--hs-indigo); color:#fff; border:2px solid var(--hs-outline);
+  box-shadow:2px 3px 0 var(--hs-outline);
+}
+html[data-hs] .back-to-top[hidden]{ display:none; }
+html[data-hs] .back-to-top svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+html[data-hs] .back-to-top:hover{ filter:brightness(1.1); }
+html[data-hs] .back-to-top:active{ transform:translate(1px,1px); box-shadow:1px 2px 0 var(--hs-outline); }
+html[data-hs] .back-to-top:focus-visible{ outline:3px solid var(--hs-sky); outline-offset:2px; }
+html[data-hs][data-theme="dark"] .back-to-top{ background:#a7abff; color:#15163a; }
+@media (max-width:700px){ html[data-hs] .back-to-top{ right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); width:44px; height:44px; } }
