@@ -151,6 +151,9 @@ FORM_LINK_POINTS = 2
 CHAT_RE = re.compile(r"씨발|시발|ㅅㅂ|ㅆㅂ|존나|졸라|ㅈㄴ|좆|좃|개같|병신|ㅂㅅ|미친|ㅁ\s?ㅊ|뒤지|뒤질|죽고\s?싶|고로시|변태|지랄|ㅈㄹ|"
                      r"빡치|빡쳐|개떵|혼절|통장이\s?아파|fuck|shit", re.I)
 CHAT_REASON = "잡담 말투"
+# 자동 반영은 RT 계정 글 전부 + 작가(부스장·부스원) 글 중 이 점수 이상만. 나머지 작가 글은 관리 화면 대기 탭에서 운영자가 검수
+# (2026-12-23 사용자 요청. 6점 = 보통 선입금·통판 + 굿즈 + 주문서 링크/가격 + 이미지가 함께 있는 글)
+AUTO_MIN_SCORE = 6
 
 # ---------- 선입금 추천값 (2026-11-15 사용자 요청) ----------
 # 선입금 글로 보이는 후보(통판·선입금 키워드 또는 주문서 링크)는 글에서 선입금 링크와 기간을 뽑아
@@ -701,8 +704,10 @@ def looks_like_booth_info(reasons):
 
 
 def auto_ready(c):
-    """자동 반영할 수 있는 후보: 부스가 하나로 정해졌고, 잡담 말투(noAuto)가 아니고, 아직 자동 반영을 시도하지 않았고, 기준 날짜 이후 글"""
+    """자동 반영할 수 있는 후보: RT 계정 글이거나 점수 AUTO_MIN_SCORE 이상인 작가 글이고, 부스가 하나로 정해졌고, 잡담 말투(noAuto)가 아니고, 아직 자동 반영을 시도하지 않았고, 기준 날짜 이후 글"""
     created = c.get("created")
+    if c.get("via") != RT_HANDLE and (c.get("score") or 0) < AUTO_MIN_SCORE:
+        return False   # 작가 글은 점수가 아주 높은 글만 자동 반영
     return (not c.get("autoApproved") and not c.get("noAuto") and len(c.get("booths") or []) == 1
             and (not created or datetime.fromisoformat(created) >= min(POST_SINCE, RT_SINCE)))
 
