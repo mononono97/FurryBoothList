@@ -1,0 +1,111 @@
+{
+ "updatedAt": "2026-12-23T13:43:11+00:00",
+ "posts": [
+  {
+   "id": "2135686263370121623",
+   "handle": "dubit_sparkle",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "설미문고"
+   ],
+   "created": "2026-12-23T10:37:38+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:36:14+00:00",
+   "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2135680175132074119",
+   "handle": "BKCHI_shelter",
+   "booths": [
+    "A12"
+   ],
+   "boothNames": [
+    "수상한 포식자님 상점"
+   ],
+   "created": "2026-12-23T10:13:27+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:35:11+00:00",
+   "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2135642296444174775",
+   "handle": "BKCHI_shelter",
+   "booths": [
+    "A12"
+   ],
+   "boothNames": [
+    "수상한 포식자님 상점"
+   ],
+   "created": "2026-12-23T07:42:56+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:35:11+00:00",
+   "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2134879230861439162",
+   "handle": "BKCHI_shelter",
+   "booths": [
+    "A12"
+   ],
+   "boothNames": [
+    "수상한 포식자님 상점"
+   ],
+   "created": "2026-12-21T05:10:47+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2129618796067614758",
+    "handle": "BKCHI_shelter",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:35:11+00:00",
+   "autoApproved": "2026-12-23T13:43:11.044Z"
+  }
+ ],
+ "official": [],
+ "edits": {},
+ "embedStatus": {
+  "checkedAt": "2026-12-23T13:43:15+00:00",
+  "posts": {}
+ }
+}
