@@ -7,7 +7,7 @@
   - 부스 데이터(const BOOTHS)는 하울수프 27 공식 부스 리스트(2026-12-23 공개, 152개)로 채움. tools/build_booths_howlsoup27.py 로 만듦. 부스컷은 booth-cuts/howlsoup27/.
     비어 있는 동안 부스 정보 탭은 "Coming soon"만 보여줌.
   - 최상위 탭은 "부스 정보 / 행사 안내" 두 개(2026-12-07). 전체·A·B·C·최근 갱신·검색은 부스 정보 탭에서만 보임.
-  - 배치도·행사 시간표 탭은 자료가 나올 때까지 숨김.
+  - 배치도 탭은 공식 내부도(2026-12-23)로 다시 그려서 보임. 행사 시간표 탭은 자료가 나올 때까지 숨김.
 -->
 <head>
 <meta charset="UTF-8">
@@ -1694,7 +1694,7 @@
     font-size:14px;
   }
 
-  /* 배치도(공식 일요일 부스 안내를 SVG로 다시 그림) */
+  /* 배치도(하울수프 27 공식 내부도를 SVG로 다시 그림) */
   .map-legend{
     display:flex;
     flex-wrap:wrap;
@@ -1775,6 +1775,27 @@
   .venue-map .map-booth.zone-b .map-booth-box, .venue-map .map-booth.zone-c .map-booth-box,
   .venue-map .map-booth.zone-b .map-booth-split, .venue-map .map-booth.zone-c .map-booth-split{ stroke:var(--map-booth-bc); }
   .venue-map .map-booth.zone-b .map-booth-text, .venue-map .map-booth.zone-c .map-booth-text{ fill:var(--map-booth-bc); }
+  /* 하울수프 27(2026-12-23): 일반 구역 = 하늘색, 엘더스페이스 = 분홍(공식 내부도의 빨간 구역) */
+  .venue-map .map-booth.zone-gen .map-booth-box, .venue-map .map-booth.zone-gen .map-booth-split{ stroke:var(--map-booth-bc); }
+  .venue-map .map-booth.zone-gen .map-booth-text{ fill:var(--map-booth-bc); }
+  .venue-map .map-booth.zone-elder .map-booth-box, .venue-map .map-booth.zone-elder .map-booth-split{ stroke:var(--map-booth-a); }
+  .venue-map .map-booth.zone-elder .map-booth-text{ fill:var(--map-booth-a); }
+  .venue-map .map-zone.zone-gen{ fill:var(--map-zone-bc); }
+  .venue-map .map-zone.zone-elder{ fill:var(--map-zone-a); stroke:var(--map-booth-a); stroke-width:3; }
+  .venue-map .map-zone-text.zone-elder{ fill:var(--map-booth-a); font-size:30px; opacity:.55; }
+  .venue-map .map-room{ fill:none; stroke:var(--line); stroke-width:2; }
+  .venue-map .map-room.headless{ stroke:var(--map-headless, #4cac58); }
+  .venue-map .map-room-text{ fill:var(--muted); font-size:20px; font-weight:800; }
+  .venue-map .map-room-text.headless{ fill:var(--map-headless, #4cac58); font-size:24px; }
+  .venue-map .map-room-text.small{ font-size:17px; }
+  /* 하울수프 27 배치도는 세로로 긴 모양이라 구역 하나만 볼 때 더 높게(2026-12-23) */
+  .venue-map.zoomed{ height:min(88vh, 960px); }
+  @media (max-width:640px){
+    .venue-map.zoomed{ height:auto; }
+    .venue-map.zoomed.zone-elder{ min-width:0; }
+  }
+  .venue-map .map-room-text.vertical{ writing-mode:vertical-rl; text-orientation:upright; letter-spacing:-2px; }
+  .venue-map .map-io-text{ fill:var(--map-booth-a); font-size:14px; font-weight:900; }
   .venue-map .map-booth:hover .map-booth-box, .venue-map .map-booth:focus-visible .map-booth-box{ stroke-width:4; }
   .venue-map .map-booth.has-note .map-booth-box{ fill:var(--clay); stroke:var(--clay); }
   /* 방문 예정·완료 칸은 채움색보다 진한 가장자리로 옆 칸·테두리와 구분 */
@@ -2281,7 +2302,6 @@
   }
 </style>
 <script>window.__nuIconSet={"sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","partly":"<path d=\"M8 3v1.5M3.5 7.5H2M4.6 4.6l1 1M12.4 4.6l-1 1\"/><path d=\"M5.2 10.5a3.5 3.5 0 0 1 6.3-3.3\"/><path d=\"M8 20h9a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 8 20z\"/>","cloud":"<path d=\"M7 19h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 11.5 3.8 3.8 0 0 0 7 19z\"/>","fog":"<path d=\"M4 9h16M2 13h20M5 17h14\"/>","rain":"<path d=\"M7 15h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 7.5 3.8 3.8 0 0 0 7 15z\"/><path d=\"M8 18l-1 3M12 18l-1 3M16 18l-1 3\"/>","snow":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01\"/>","storm":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M12 15l-2 4h4l-2 4\"/>","temp":"<path d=\"M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z\"/>","drop":"<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};window.__nuIcon=function(n){var s=window.__nuIconSet;return '<svg class="nu-icon" viewBox="0 0 24 24" aria-hidden="true">'+(s[n]||s.temp)+'</svg>';};window.__nuWeather=function(c){var n=c===0?"sun":(c===1||c===2)?"partly":c===3?"cloud":(c===45||c===48)?"fog":[51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(c)>=0?"rain":[71,73,75,77,85,86].indexOf(c)>=0?"snow":[95,96,99].indexOf(c)>=0?"storm":"temp";return window.__nuIcon(n);};window.__nuLetter=function(text,isWord){var el=document.getElementById("currentLetter");if(!el)return;el.textContent=text;el.classList.toggle("nu-word",!!isWord);};</script><link rel="stylesheet" href="/howlsoup.css?v=15"><meta name="robots" content="noindex">
-<style>/* 하울수프 27: 배치도가 나올 때까지 부스 상세의 "배치도에서 보기" 숨김 */ .map-locate-btn{ display:none !important; }</style>
 </head>
 <body>
 
@@ -2569,9 +2589,9 @@ function boothMatchesQuery(b, query){
     );
 }
 
-// 부스가 있는 홀 이름(문구 키). C구역은 주성홀, A·B구역은 그랜드볼룸
+// 부스가 있는 구역 이름(문구 키). 하울수프 27: 엘더스페이스 / 일반 구역 (2026-12-23)
 function boothHallKey(booth){
-  return booth.block === "C" ? "mapHallJusung" : "mapHallGrand";
+  return booth.adult ? "mapZoneElder" : "mapZoneGen";
 }
 
 // "내 부스": 메모·방문 상태·우선순위·예산·쓴 돈·선입금 중 하나라도 적어 둔 부스
@@ -2872,12 +2892,20 @@ const I18N = {
     preorderPostTag: "선입금 글",
     boothInfoTag: "부스 인포",
     mapBtn: "배치도",
-    mapHint: "부스를 눌러서 메모/부스 정보를 확인하세요 (공식 일요일 부스 안내 기준)",
+    mapHint: "부스를 눌러서 메모/부스 정보를 확인하세요 (하울수프 공식 내부도 기준)",
     mapTitle: "하울수프 27 부스 배치도",
     mapHallJusung: "주성홀",
     mapHallGrand: "그랜드볼룸",
     mapStage: "무대",
     mapZoneAll: "전체",
+    mapZoneGen: "일반 구역",
+    mapZoneElder: "엘더스페이스",
+    mapRowName: "{row}열",
+    mapEntrance: "출입구",
+    mapHeadless: "헤드리스존",
+    mapRoomWomen: "여자 탈의실",
+    mapRoomMen: "남자 탈의실",
+    mapCloakroom: "짐보관소",
     mapZoneA: "A구역",
     mapZoneB: "B구역",
     mapZoneC: "C구역",
@@ -3234,12 +3262,20 @@ const I18N = {
     preorderPostTag: "Pre-order post",
     boothInfoTag: "Booth info",
     mapBtn: "Map",
-    mapHint: "Click a booth to see notes/booth info (based on the official Sunday booth guide)",
+    mapHint: "Click a booth to see notes/booth info (based on the official Howl Soup floor plan)",
     mapTitle: "Howl Soup 27 booth map",
     mapHallJusung: "Jusung Hall",
     mapHallGrand: "Grand Ballroom",
     mapStage: "Stage",
     mapZoneAll: "All",
+    mapZoneGen: "General area",
+    mapZoneElder: "Elder Space",
+    mapRowName: "Row {row}",
+    mapEntrance: "Entrance",
+    mapHeadless: "Headless zone",
+    mapRoomWomen: "Women's changing room",
+    mapRoomMen: "Men's changing room",
+    mapCloakroom: "Cloakroom",
     mapZoneA: "Area A",
     mapZoneB: "Area B",
     mapZoneC: "Area C",
@@ -3596,12 +3632,20 @@ const I18N = {
     preorderPostTag: "事前通販の投稿",
     boothInfoTag: "お品書き",
     mapBtn: "配置図",
-    mapHint: "ブースを押してメモ・ブース情報を確認してください（公式の日曜日ブース案内に基づく）",
+    mapHint: "ブースを押してメモ・ブース情報を確認してください（ハウルスープ公式の内部図に基づく）",
     mapTitle: "ハウルスープ27 ブース配置図",
     mapHallJusung: "ジュソンホール",
     mapHallGrand: "グランドボールルーム",
     mapStage: "ステージ",
     mapZoneAll: "全体",
+    mapZoneGen: "一般エリア",
+    mapZoneElder: "エルダースペース",
+    mapRowName: "{row}列",
+    mapEntrance: "入口",
+    mapHeadless: "ヘッドレスゾーン",
+    mapRoomWomen: "女性更衣室",
+    mapRoomMen: "男性更衣室",
+    mapCloakroom: "荷物預かり",
     mapZoneA: "Aエリア",
     mapZoneB: "Bエリア",
     mapZoneC: "Cエリア",
@@ -5722,7 +5766,7 @@ function renderNav(){
   mapBtn.textContent = t("mapBtn");
   if(currentRow === "MAP") mapBtn.classList.add("active");
   mapBtn.addEventListener("click", () => goToRow("MAP"));
-  // tabNav.appendChild(mapBtn);   // 하울수프 27: 배치도 자료가 나올 때까지 숨김
+  tabNav.appendChild(mapBtn);   // 하울수프 27: 공식 내부도 공개(2026-12-23)로 다시 보임
 
   // 행사 안내는 2026-12-07부터 최상위 탭(sectionNav)으로 옮김
 
@@ -7259,43 +7303,16 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
 });
 
 /* ---------- 배치도 ----------
-   공식 "일요일 부스 안내" 이미지(2026-10-04 사용자 제공, 2026-11-15 C29·C30 반영본으로 갱신)를 보고 SVG로 다시 그린 배치도.
-   왼쪽 주성홀(탈의실 + C구역), 오른쪽 그랜드볼룸(무대 + A구역 + B구역), 출입구는 분홍 화살표.
-   칸 좌표는 MAP_SLOTS 에 부스 번호(예: "A1")별로 적어두고, BOOTHS 의 nums 와 맞춰 부스를 찾음.
-   두 칸 부스(A11-12 등)는 칸이 붙어 있으면 한 도형으로 합치고, 떨어져 있으면(A37·A38) 칸마다 그림.
-   색은 모두 CSS 토큰(--map-*)이라 라이트/다크 테마를 따라감.
+   하울수프 27 공식 "내부도"(홈페이지 내부도/부스컷 페이지, 2026-12-23 공개, 2173x2637 이미지)를 보고 SVG로 다시 그린 배치도.
+   수원메쎄 2홀: 왼쪽 일반 구역(A~H열), 오른쪽 빨간 테두리 엘더스페이스(I·J·K·M열, 성인 부스, 따로 IN/OUT),
+   위쪽 헤드리스존, 아래 여자·남자 탈의실, 맨 아래 출입구.
+   칸 좌표(x, y, 너비, 높이)는 원본 이미지에서 부스 테두리를 자동으로 찾아 1/2 크기로 옮긴 값(좌표계 = 원본의 절반 크기).
+   키는 부스 번호("A17")이고, BOOTHS 의 block + nums 로 부스를 찾음. 색은 CSS 토큰(--map-*)이라 라이트/다크 테마를 따라감.
 ------------------------------------------------------------- */
-const MAP_W = 40, MAP_H = 32, MAP_STEP = 34;
 const MAP_SLOTS = (() => {
+  const raw = {A17:[52,100,52,25.5],A16:[52,129,52,25.5],A15:[52,184.5,52,25.5],A14:[52,213.5,52,54.5],A13:[52,271.5,52,25.5],A12:[52,327,52,25.5],A11:[52,356,52,25.5],A10:[52,385,52,25.5],A9:[52,440.5,52,26],A8:[52,469.5,52,26],A7:[52,498.5,52,26],A6:[52,527.5,52,26],A5:[52,583,52,26],A4:[52,612,52,26],A3:[52,641,52,55],A2:[52,699,52,26],A1:[52,754.5,52,78],B15:[151.5,155.5,51.5,25.5],B14:[151.5,184.5,51.5,25.5],B13:[151.5,213.5,51.5,25.5],B12:[151.5,242.5,51.5,54.5],B11:[151.5,300,51.5,26],B10:[151.5,415,51.5,25.5],B9:[151.5,444,51.5,25.5],B8:[151.5,473,51.5,25.5],B7:[151.5,502,51.5,25.5],B6:[151.5,531,51.5,25.5],B5:[151.5,645.5,51.5,25.5],B4:[151.5,674.5,51.5,25.5],B3:[151.5,703.5,51.5,54.5],B2:[151.5,761.5,51.5,25.5],B1:[151.5,790.5,51.5,25.5],C15:[215.5,155.5,51.5,54.5],C14:[215.5,213,51.5,26],C13:[215.5,242,51.5,26],C12:[215.5,299.5,51.5,26],C11:[215.5,415,51.5,26],C10:[215.5,444,51.5,25.5],C9:[215.5,473,51.5,25.5],C8:[215.5,502,51.5,25.5],C7:[215.5,531,51.5,25.5],C6:[215.5,645.5,51.5,26],C5:[215.5,674.5,51.5,26],C4:[215.5,703.5,51.5,26],C3:[215.5,732.5,51.5,26],C2:[215.5,761.5,51.5,25.5],C1:[215.5,790.5,51.5,25.5],D14:[314.5,155.5,52,25.5],D13:[314.5,184.5,52,25.5],D12:[314.5,213.5,52,25.5],D11:[314.5,242.5,52,25.5],D10:[314.5,271.5,52,25.5],D9:[314.5,300.5,52,25.5],D8:[314.5,415,52,54.5],D7:[314.5,473,52,25.5],D6:[314.5,502,52,54.5],D5:[314.5,645.5,52,25.5],D4:[314.5,674.5,52,25.5],D3:[314.5,703.5,52,25.5],D2:[314.5,732.5,52,54.5],D1:[314.5,790.5,52,25.5],E15:[378.5,155.5,52,25.5],E14:[378.5,184.5,52,25.5],E13:[378.5,213.5,52,25.5],E12:[378.5,242.5,52,25.5],E11:[378.5,271.5,52,54.5],E10:[378.5,414.5,52,26],E9:[378.5,443.5,52,26],E8:[378.5,472.5,52,26],E7:[378.5,501.5,52,26],E6:[378.5,530.5,52,26],E5:[378.5,645.5,52,25.5],E4:[378.5,674.5,52,25.5],E3:[378.5,703.5,52,54.5],E2:[378.5,761.5,52,25.5],E1:[378.5,790.5,52,25.5],F14:[478,155.5,52,25.5],F13:[478,184.5,52,25.5],F12:[478,213.5,52,54.5],F11:[478,271,52,26],F10:[478,300,52,26],F9:[478,415,52,25.5],F8:[478,444,51.5,54.5],F7:[478,501.5,52,26],F6:[478,530.5,52,26],F5:[478,645.5,52,25.5],F4:[478,674.5,52,25.5],F3:[478,703.5,52,25.5],F2:[478,732.5,52,26],F1:[478,761.5,52,54.5],G13:[542,155.5,51.5,54.5],G12:[542,213,52,26],G11:[542,242,52,26],G10:[542,271,51.5,55],G9:[542,414.5,52,26],G8:[542,443.5,52,26],G7:[542,472.5,52,26],G6:[542,501.5,52,26],G5:[542,530.5,52,26],G4:[542,645.5,52,25.5],G3:[542,674.5,52,25.5],G2:[542,703.5,51.5,83],G1:[542,790.5,52,25.5],I1:[659,328,52.5,85],I2:[659,416,52.5,26],I3:[659,445,52.5,26],I4:[659.5,496,51.5,55],I5:[659.5,554,51.5,55],I6:[659,630,52.5,26],I7:[659,659,52.5,26],I8:[659,688,52.5,26],I9:[659,717,52.5,26],I10:[659,746,52.5,26],J1:[758.5,355,52,85],J2:[758.5,443,52,26],J3:[758.5,472,52,26],J4:[758.5,500.5,52,26],J5:[758.5,621.5,52,26],J6:[758.5,650.5,52,26],J7:[758.5,700,52,26],J8:[758.5,729,52,55],J9:[758.5,787,52,26],K1:[822.5,355.5,52,26.5],K2:[822.5,384.5,52,26.5],K3:[822.5,413.5,52,26.5],K4:[822.5,443,52,26],K5:[822.5,472,52,26],K6:[822.5,500.5,52,26],K7:[822.5,621.5,52,26],K8:[822.5,650.5,52,26],K9:[822.5,700,52,26],K10:[822.5,729,52,26],K11:[822.5,758,52,26],K12:[822.5,787,52,26],M1:[918.5,419.5,52.5,26],M2:[918.5,448.5,52.5,26],M3:[918.5,477.5,52.5,26],M4:[918.5,506.5,52.5,26],M5:[918.5,587,52.5,26],M6:[918.5,616,52.5,26],M7:[918.5,645,52.5,26],M8:[918.5,674,52.5,26],M9:[918.5,746.5,52.5,26],M10:[918.5,775.5,52.5,26],M11:[918.5,804.5,52,55],H7:[136.5,887.5,78,52],H1:[136.5,942.5,78,52],H2:[218,942.5,78,52],H6:[408.5,887.5,78,52],H3:[408.5,942.5,78,52],H5:[490,887.5,77.5,52],H4:[490,942.5,77.5,52]};
   const slots = {};
-  // 세로 줄: 위아래 순서로 번호 목록을 받음
-  const col = (block, nums, x, y0, step = MAP_STEP, h = MAP_H, w = MAP_W) =>
-    nums.forEach((n, i) => { slots[block + n] = { block, x, y: y0 + i * step, w, h }; });
-  // 가로 줄: 왼쪽오른쪽 순서
-  const row = (block, nums, x0, y, w, step) =>
-    nums.forEach((n, i) => { slots[block + n] = { block, x: x0 + i * step, y, w, h: MAP_H }; });
-  const range = (a, b) => { const r = []; for(let i = a; a <= b ? i <= b : i >= b; i += a <= b ? 1 : -1) r.push(i); return r; };
-
-  // C구역(주성홀)
-  row("C", range(17, 24), 193, 462, MAP_W, 42);
-  col("C", range(16, 9), 146, 506);
-  col("C", range(25, 30), 534, 506);   // C29·C30(옛 A14·A15)은 2026-11-15 새 배치도 기준
-  row("C", range(8, 1), 193, 790, MAP_W, 42);
-  // A구역(그랜드볼룸 왼쪽)
-  col("A", range(1, 9), 832, 440);
-  // A14·A15 자리는 비어 있음(C29·C30으로 옮김). 칸은 지우고 A13~A10 위치는 그대로 둠
-  col("A", [18, 17, 16], 900, 440);
-  col("A", range(13, 10), 900, 440 + 5 * MAP_STEP);
-  col("A", range(19, 23), 1040, 440, 40, 36);
-  col("A", range(28, 24), 1082, 440, 40, 36);
-  col("A", range(29, 37), 1312, 440);
-  row("A", range(41, 38), 1020, 790, 80, 84);
-  // B구역(그랜드볼룸 오른쪽)
-  col("B", range(1, 9), 1414, 440);
-  col("B", range(34, 30), 1540, 440, 40, 36);
-  col("B", range(25, 29), 1582, 440, 40, 36);
-  col("B", range(24, 15), 1734, 440);
-  row("B", range(10, 14), 1470, 790, 52, 56);
+  Object.entries(raw).forEach(([key, [x, y, w, h]]) => { slots[key] = { block: key[0], x, y, w, h }; });
   return slots;
 })();
 
@@ -7316,11 +7333,14 @@ function mapHallLabel(text, cx, cy, cls){
 // 구역 필터: "ALL"(전체) / "A" / "B" / "C". 고른 구역만 크게 보이도록 SVG viewBox 를 그 구역으로 잘라냄. 새로고침해도 유지
 const MAP_ZONE_KEY = `${STORAGE_PREFIX}-map-zone`;
 const MAP_ZONE_VIEWBOX = {
-  ALL: "100 330 1720 533",   // 탈의실을 빼서(2026-11-21) 위쪽 빈 곳을 잘라냄
-  A: "690 330 705 533",   // 무대 + A구역
-  B: "1375 330 445 533",  // B구역
-  C: "100 365 560 498",   // 주성홀(C구역)
+  ALL: "10 6 1066 1150",      // 홀 전체 + 출입구
+  GEN: "30 40 590 980",       // 일반 구역(A~H열)
+  ELDER: "598 276 414 636",   // 엘더스페이스(I·J·K·M열)
 };
+// 부스가 속한 배치도 구역: 엘더스페이스(성인 부스) / 일반 구역
+function mapZoneOf(booth){
+  return booth.adult ? "ELDER" : "GEN";
+}
 let mapZone = "ALL";
 try { const z = localStorage.getItem(MAP_ZONE_KEY); if(z && MAP_ZONE_VIEWBOX[z]) mapZone = z; } catch {}
 
@@ -7359,31 +7379,32 @@ function setMapZone(zone){
 function buildMapSvg(){
   const L = key => escapeHtml(t(key));
   const vb = (MAP_ZONE_VIEWBOX[mapZone] || MAP_ZONE_VIEWBOX.ALL).split(" ").map(Number);
-  let s = `<svg class="venue-map${mapZone === "ALL" ? "" : " zoomed"}" viewBox="${vb.join(" ")}" role="group" aria-label="${L("mapTitle")}" xmlns="http://www.w3.org/2000/svg">` +
+  let s = `<svg class="venue-map${mapZone === "ALL" ? "" : " zoomed zone-" + mapZone.toLowerCase()}" viewBox="${vb.join(" ")}" role="group" aria-label="${L("mapTitle")}" xmlns="http://www.w3.org/2000/svg">` +
     `<defs><marker id="mapArrowHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse">` +
     `<path d="M1,1 L7,5 L1,9" class="map-arrow-head"/></marker>` +
     // 구역만 볼 때 viewBox 바깥(옆 구역)이 화면 여백으로 비쳐 보이지 않게 잘라냄
     `<clipPath id="mapClip"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}"/></clipPath></defs>` +
     `<g clip-path="url(#mapClip)">`;
 
-  // 주성홀: C구역, 오른쪽 벽에 출입구. 탈의실 칸은 2026-11-21 사용자 요청으로 뺌(부스와 상관없는 자리라 지도만 길어졌음)
-  s += `<path class="map-wall" d="M600,670 V400 H120 V848 H600 V780 H628 M628,670 H600"/>` +
-    `<rect class="map-zone zone-c" x="132" y="450" width="456" height="386" rx="16"/>` +
-    `<text class="map-zone-text zone-c" x="360" y="650">${L("mapZoneC")}</text>` +
-    mapDoorArrows(645, 725, true) +
-    mapHallLabel(t("mapHallJusung"), 360, 400, "dark");
-
-  // 그랜드볼룸: 위쪽 벽에 출입구 두 곳, 무대, A·B구역(사이 칸막이)
-  s += `<path class="map-wall" d="M960,355 V380 H680 V848 H1800 V380 H1760 V355 M1640,355 V380 H1080 V355"/>` +
-    mapDoorArrows(1020, 372, false) + mapDoorArrows(1700, 372, false) +
-    `<rect class="map-stage" x="700" y="440" width="94" height="320" rx="14"/>` +
-    `<text class="map-stage-text" x="747" y="602">${L("mapStage")}</text>` +
-    `<rect class="map-zone zone-a" x="815" y="420" width="555" height="416" rx="16"/>` +
-    `<line class="map-wall" x1="1385" y1="420" x2="1385" y2="848"/>` +
-    `<rect class="map-zone zone-b" x="1400" y="420" width="388" height="416" rx="16"/>` +
-    `<text class="map-zone-text zone-a" x="1180" y="715">${L("mapZoneA")}</text>` +
-    `<text class="map-zone-text zone-b" x="1640" y="715">${L("mapZoneB")}</text>` +
-    mapHallLabel(t("mapHallGrand"), 1250, 380, "accent");
+  // 수원메쎄 2홀(공식 내부도 기준). 벽은 위쪽 오른편이 비스듬히 잘린 모양, 아래 벽 가운데에 출입구
+  s += `<path class="map-wall" d="M400,1142 H1058 V410 L675,28 H24 V1142 H320"/>` +
+    mapDoorArrows(360, 1142, false) +
+    `<text class="map-room-text" x="360" y="1100">${L("mapEntrance")}</text>` +
+    // 일반 구역 바닥(A~H열)
+    `<rect class="map-zone zone-gen" x="40" y="60" width="575" height="955" rx="16"/>` +
+    // 헤드리스존(초록 칸)
+    `<path class="map-room headless" d="M631,185 H777 L867,273 H631 Z"/>` +
+    `<text class="map-room-text headless" x="718" y="231">${L("mapHeadless")}</text>` +
+    // 엘더스페이스: 빨간 테두리, 왼쪽 벽 위 IN / 아래 OUT
+    `<path class="map-zone zone-elder" d="M631,282 H872 L998,407 V898 H631 Z"/>` +
+    `<text class="map-zone-text zone-elder" x="815" y="575">${L("mapZoneElder")}</text>` +
+    `<text class="map-io-text" x="612" y="309">IN</text><text class="map-io-text" x="652" y="871">OUT</text>` +
+    // 탈의실·짐 보관소
+    `<rect class="map-room" x="631" y="908" width="178" height="137"/>` +
+    `<text class="map-room-text" x="720" y="977">${L("mapRoomWomen")}</text>` +
+    `<rect class="map-room" x="818" y="908" width="179" height="187"/>` +
+    `<text class="map-room-text" x="907" y="1001">${L("mapRoomMen")}</text>` +
+    `<text class="map-room-text small vertical" x="1029" y="1030">${L("mapCloakroom")}</text>`;
 
   // 부스 칸: 부스 번호("A1")별 칸을 부스 단위로 묶음
   const used = new Set();
@@ -7398,7 +7419,7 @@ function buildMapSvg(){
     const level = getPriority(booth.id);
     const pre = getPreorder(booth.id);
     // 선입금 보기에서는 방문 예정/완료와 같은 노랑·초록을 선입금 수령 전/완료에 쓰고, 선입금이 없는 부스는 흐리게
-    const cls = "map-booth zone-" + booth.block.toLowerCase() + (mapMode === "preorder"
+    const cls = "map-booth zone-" + (booth.adult ? "elder" : "gen") + (mapMode === "preorder"
       ? (pre ? (isPreorderReceived(booth.id) ? " visit-visited" : " visit-planned") : " dim")
       : (getNote(booth.id) ? " has-note" : "") +
         (status === "planned" ? " visit-planned" : status === "visited" ? " visit-visited" : "") +
@@ -7471,7 +7492,7 @@ function renderMapView(){
 
   const zoneFilter = document.createElement("div");
   zoneFilter.className = "visit-filter map-zone-filter";
-  [["ALL", "mapZoneAll"], ["A", "mapZoneA"], ["B", "mapZoneB"], ["C", "mapZoneC"]].forEach(([zone, key]) => {
+  [["ALL", "mapZoneAll"], ["GEN", "mapZoneGen"], ["ELDER", "mapZoneElder"]].forEach(([zone, key]) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = t(key);
@@ -7517,7 +7538,7 @@ function renderMapView(){
     const note = document.createElement("div");
     note.className = "map-locate-note";
     note.innerHTML = `<span><strong>[${escapeHtml(locBooth.id)}] ${escapeHtml(locBooth.name)}</strong> · ` +
-      `${escapeHtml(t(boothHallKey(locBooth)))} ${escapeHtml(t("mapZone" + locBooth.block))}</span>`;
+      `${escapeHtml(t(boothHallKey(locBooth)))} ${escapeHtml(t("mapRowName", { row: locBooth.block }))}</span>`;
     const openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.textContent = t("mapLocateOpen");
@@ -7533,7 +7554,7 @@ function renderMapView(){
   }
   // 검색 중인데 찾은 부스 일부가 지금 보는 구역 밖에 있으면 알려줌
   if(currentQuery && mapZone !== "ALL"){
-    const outside = BOOTHS.filter(b => b.block !== mapZone && boothMatchesQuery(b, currentQuery)).length;
+    const outside = BOOTHS.filter(b => mapZoneOf(b) !== mapZone && boothMatchesQuery(b, currentQuery)).length;
     if(outside){
       const note = document.createElement("div");
       note.className = "map-search-note";
@@ -7546,7 +7567,7 @@ function renderMapView(){
   if(activeMapPrio()){
     const levelName = t("priority" + mapPrio);
     const matched = BOOTHS.filter(b => getPriority(b.id) === mapPrio);
-    const outside = mapZone === "ALL" ? 0 : matched.filter(b => b.block !== mapZone).length;
+    const outside = mapZone === "ALL" ? 0 : matched.filter(b => mapZoneOf(b) !== mapZone).length;
     const note = document.createElement("div");
     note.className = "map-search-note";
     note.textContent = !matched.length ? t("mapPrioNone", { level: levelName })
@@ -7595,13 +7616,13 @@ function showBoothOnMap(boothId){
   if(!booth) return;
   closeModal();
   closeInlineDetail();
-  mapZone = MAP_ZONE_VIEWBOX[booth.block] ? booth.block : "ALL";
+  mapZone = mapZoneOf(booth);
   try { localStorage.setItem(MAP_ZONE_KEY, mapZone); } catch {}
   mapLocateId = boothId;
   goToRow("MAP");
   const cell = document.querySelector(`#mapGrid .map-booth[data-booth-id="${boothId}"]`);
   // 휴대폰처럼 배치도가 옆으로 밀리는 화면에서도 칸이 화면 가운데 오게
-  if(cell) setTimeout(() => cell.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
+  if(cell) setTimeout(() => cell.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }), 50);
 }
 
 function clearMapLocate(){
@@ -7904,7 +7925,7 @@ function buildMapLocateBtn(booth){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "map-locate-btn";
-  btn.textContent = t("mapLocateBtn", { hall: t(boothHallKey(booth)), zone: t("mapZone" + booth.block) });
+  btn.textContent = t("mapLocateBtn", { hall: t(boothHallKey(booth)), zone: t("mapRowName", { row: booth.block }) });
   // 배치도에 아직 칸이 없는 부스(번호가 바뀌어 배치도 갱신 전인 C29·C30 등)는 버튼을 숨김 (2026-11-12)
   if(!(booth.nums || [booth.num]).some(n => MAP_SLOTS[booth.block + parseInt(n, 10)])) btn.style.display = "none";
   btn.addEventListener("click", (e) => {
