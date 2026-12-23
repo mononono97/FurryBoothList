@@ -277,7 +277,21 @@ HANDLES_XSEARCH = {
     "M02": {"로글로": "rogulo_5554"},
     "M11": {"로그": "macro_sergal"},
 }
-for _bid, _names in list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()):
+# 사용자가 직접 준 아이디(2026-12-24). 부스 공용 계정이면 계정이 없는 부스원에 붙임.
+HANDLES_USER = {
+    "J06": {"과자밀크sy": "Cookie_sy", "하랑": "HarangE_G"},
+    "M09": {"레오": "snow_meatball"},
+    "G01": {"HEART": "BLACKON000"},
+    "G03": {"서방": "Dreamfur_000"},
+    "G05": {"그니": "guni1636", "퍼:레이드": "furraid_kr"},
+    "G07": {"하볼": "KemoStar_"},
+    "H04": {"단양": "FLUFFY_Brand"},
+    "H05": {"치에": "Chiech1_E", "Ju_E": "jyuri_8"},
+    "A16": {"레비벅스": "Levy_comet"},
+}
+# 공식 리스트에 팀장 칸이 비어 있는 부스(카페): 사용자가 준 계정을 보여 주려고 이름을 채움
+LEADER_FILL = {"A16": "레비벅스"}
+for _bid, _names in list(HANDLES_USER.items()) + list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()):
     for _n, _h in _names.items():
         HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
 
@@ -303,6 +317,7 @@ def main():
         block, num = m.group(1), f"{int(m.group(2)):02d}"
         bid = block + num
         people = []
+        leader = leader or LEADER_FILL.get(bid, "")
         if leader:
             people.append(person(bid, leader, "leader"))
         for mem in members.split("|"):
