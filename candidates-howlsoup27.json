@@ -1,6 +1,51 @@
 {
- "updatedAt": "2026-12-23T13:43:11+00:00",
+ "updatedAt": "2026-12-23T13:47:55+00:00",
  "posts": [
+  {
+   "id": "2135710161797103999",
+   "handle": "kemoshonen",
+   "booths": [],
+   "boothNames": [],
+   "created": "2026-12-23T12:12:36+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:48+00:00"
+  },
+  {
+   "id": "2135708218521498004",
+   "handle": "mayobug_",
+   "booths": [
+    "K08"
+   ],
+   "boothNames": [
+    "마요김개동"
+   ],
+   "created": "2026-12-23T12:04:53+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
   {
    "id": "2135686263370121623",
    "handle": "dubit_sparkle",
@@ -70,6 +115,297 @@
    "autoApproved": "2026-12-23T13:43:11.044Z"
   },
   {
+   "id": "2135635464946393520",
+   "handle": "rogulo_5554",
+   "booths": [
+    "M02"
+   ],
+   "boothNames": [
+    "털감자! 순애!"
+   ],
+   "created": "2026-12-23T07:15:47+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135580544897573348",
+   "handle": "SNUFurry",
+   "booths": [
+    "C13"
+   ],
+   "boothNames": [
+    "SNUFURRY"
+   ],
+   "created": "2026-12-23T03:37:33+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1111009",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1111009"
+    ],
+    "start": "2026-12-23",
+    "end": "2026-12-29"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135342515683549377",
+   "handle": "RyuA0229",
+   "booths": [
+    "B05"
+   ],
+   "boothNames": [
+    "솜 발자국"
+   ],
+   "created": "2026-12-22T11:51:43+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/cCVnXfBnZBKQJm4w8",
+    "links": [
+     "https://forms.gle/cCVnXfBnZBKQJm4w8"
+    ],
+    "start": "",
+    "end": "2026-12-31"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135309138989297877",
+   "handle": "Chiech1_E",
+   "booths": [
+    "H05"
+   ],
+   "boothNames": [
+    "복슬책방"
+   ],
+   "created": "2026-12-22T09:39:05+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/NZRAjTa6kkbuYxhM7",
+    "links": [
+     "https://forms.gle/NZRAjTa6kkbuYxhM7",
+     "https://forms.gle/4wieqRSoc4mhMUuXA"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135302331365482848",
+   "handle": "BASTTIE_czmz",
+   "booths": [
+    "F05"
+   ],
+   "boothNames": [
+    "BASTTIE"
+   ],
+   "created": "2026-12-22T09:12:02+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "quoted": {
+    "id": "2135287111267844580",
+    "handle": "BASTTIE_czmz",
+    "sensitive": false
+   },
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=IXUALKHPIW",
+    "links": [
+     "https://witchform.com/payform/?uuid=IXUALKHPIW"
+    ],
+    "start": "",
+    "end": "2027-01-05"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135223473895272862",
+   "handle": "largo_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-22T03:58:41+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1110993",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1110993"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135036875354284115",
+   "handle": "FluffyHeevin",
+   "booths": [
+    "H01"
+   ],
+   "boothNames": [
+    "BAD PAW CO."
+   ],
+   "created": "2026-12-21T15:37:12+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1110955",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1110955"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2134971462234833392",
+   "handle": "ribo_geumsu",
+   "booths": [
+    "F10"
+   ],
+   "boothNames": [
+    "꿈꾸던퍼리가되었나요"
+   ],
+   "created": "2026-12-21T11:17:17+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=HXLSHMRCBT",
+    "links": [
+     "https://witchform.com/payform/?uuid=HXLSHMRCBT"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2134907803185873120",
+   "handle": "YS_MANTIS",
+   "booths": [
+    "D08",
+    "I08"
+   ],
+   "boothNames": [
+    "우리 부스 정시퇴근 합니다",
+    "우리 부스 정시퇴근 합니다"
+   ],
+   "created": "2026-12-21T07:04:19+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/BUJQTWARYS",
+    "links": [
+     "https://witchform.com/payform/BUJQTWARYS"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00"
+  },
+  {
    "id": "2134879230861439162",
    "handle": "BKCHI_shelter",
    "booths": [
@@ -100,6 +436,732 @@
    },
    "foundAt": "2026-12-23T13:35:11+00:00",
    "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2134621675048317003",
+   "handle": "39SAMGU",
+   "booths": [
+    "F01"
+   ],
+   "boothNames": [
+    "FUR CAKE"
+   ],
+   "created": "2026-12-20T12:07:21+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/3HhkrCK6tuP6gFr3A",
+    "links": [
+     "https://forms.gle/3HhkrCK6tuP6gFr3A"
+    ],
+    "start": "",
+    "end": "2026-12-27"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2134505967601737945",
+   "handle": "Bongsan_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-20T04:27:34+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1110354",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1110354"
+    ],
+    "start": "",
+    "end": "2026-12-25"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2134263924006760520",
+   "handle": "neukbeom",
+   "booths": [
+    "D09"
+   ],
+   "boothNames": [
+    "퍼리 한마당"
+   ],
+   "created": "2026-12-19T12:25:46+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1110238",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1110238"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133954358106820646",
+   "handle": "mohu_cms",
+   "booths": [
+    "I06"
+   ],
+   "boothNames": [
+    "크림파이 베이커리"
+   ],
+   "created": "2026-12-18T15:55:40+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/XIILWKSVFW",
+    "links": [
+     "https://witchform.com/payform/XIILWKSVFW"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133861376552739149",
+   "handle": "lokatgo",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2026-12-18T09:46:12+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/formViewer/payform.php?uuid=GXNZWIYXQD",
+    "links": [
+     "https://witchform.com/formViewer/payform.php?uuid=GXNZWIYXQD"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133840646062715248",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-18T08:23:49+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109820",
+    "links": [
+     "https://witchform.com/deposit_form/1109820"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133562153730982278",
+   "handle": "BlueDog_BL",
+   "booths": [
+    "J04"
+   ],
+   "boothNames": [
+    "퍼렁개 쇼캐 제작소"
+   ],
+   "created": "2026-12-17T13:57:11+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/kfH4Hon4z9yrVhat8",
+    "links": [
+     "https://forms.gle/kfH4Hon4z9yrVhat8"
+    ],
+    "start": "",
+    "end": "2026-12-30"
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133511111064596757",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-17T10:34:22+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109573",
+    "links": [
+     "https://witchform.com/deposit_form/1109573"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133470654662095228",
+   "handle": "efi_arts",
+   "booths": [
+    "C04"
+   ],
+   "boothNames": [
+    "시안 앤 마젠타"
+   ],
+   "created": "2026-12-17T07:53:36+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLScPuXj1Zw0vvKRStJ4gq3IOIrJB0pBxGOtAFj8t6tFAwiyh1w/viewform?usp=dialog",
+    "links": [
+     "https://docs.google.com/forms/d/e/1FAIpQLScPuXj1Zw0vvKRStJ4gq3IOIrJB0pBxGOtAFj8t6tFAwiyh1w/viewform?usp=dialog"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133457174504341575",
+   "handle": "Smoldog_k",
+   "booths": [
+    "K10"
+   ],
+   "boothNames": [
+    "불법강아지와 불법참치"
+   ],
+   "created": "2026-12-17T07:00:02+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1109314",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1109314"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133193469661478941",
+   "handle": "fursuiter_99",
+   "booths": [
+    "B02"
+   ],
+   "boothNames": [
+    "포켓디지몬스터"
+   ],
+   "created": "2026-12-16T13:32:10+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2133185437867053428",
+   "handle": "happy_mad_sfw",
+   "booths": [],
+   "boothNames": [],
+   "created": "2026-12-16T13:00:15+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "quoted": {
+    "id": "2133180825474859319",
+    "handle": "happy_mad_sfw",
+    "sensitive": false
+   },
+   "reasons": [
+    "RT 계정"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00"
+  },
+  {
+   "id": "2133180825474859319",
+   "handle": "happy_mad_sfw",
+   "booths": [],
+   "boothNames": [],
+   "created": "2026-12-16T12:41:56+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=DFBAQFYVBV",
+    "links": [
+     "https://witchform.com/payform/?uuid=DFBAQFYVBV"
+    ],
+    "start": "",
+    "end": "2026-12-25"
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00"
+  },
+  {
+   "id": "2133155426342457575",
+   "handle": "kannip_3",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2026-12-16T11:01:00+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=GXNZWIYXQD",
+    "links": [
+     "https://witchform.com/payform/?uuid=GXNZWIYXQD"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132836024225325327",
+   "handle": "Fursuit_Library",
+   "booths": [
+    "F07"
+   ],
+   "boothNames": [
+    "퍼슈트도서관"
+   ],
+   "created": "2026-12-15T13:51:49+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/bcFJrLYmYDjHj8No6",
+    "links": [
+     "https://forms.gle/bcFJrLYmYDjHj8No6"
+    ],
+    "start": "",
+    "end": "2027-01-10"
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132728308983071116",
+   "handle": "IX_HONGCHAN_XII",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-15T06:43:47+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1108810",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1108810"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132703091501994071",
+   "handle": "nonos103",
+   "booths": [
+    "C05"
+   ],
+   "boothNames": [
+    "보틀 히어로"
+   ],
+   "created": "2026-12-15T05:03:35+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/LLHQIPFNIJ",
+    "links": [
+     "https://witchform.com/payform/LLHQIPFNIJ"
+    ],
+    "start": "2026-12-15",
+    "end": "2026-12-23"
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132484089706160533",
+   "handle": "Br_eaduck",
+   "booths": [
+    "G12"
+   ],
+   "boothNames": [
+    "냥피아 패밀리"
+   ],
+   "created": "2026-12-14T14:33:21+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132381280985891132",
+   "handle": "nonos103",
+   "booths": [
+    "C05"
+   ],
+   "boothNames": [
+    "보틀 히어로"
+   ],
+   "created": "2026-12-14T07:44:49+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132379169996894233",
+   "handle": "Sora__fur",
+   "booths": [],
+   "boothNames": [],
+   "created": "2026-12-14T07:36:26+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00"
+  },
+  {
+   "id": "2132042276415345037",
+   "handle": "Bongsan_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-13T09:17:44+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131751746150265329",
+   "handle": "Ehqo_Zuma",
+   "booths": [
+    "C08"
+   ],
+   "boothNames": [
+    "에코 로어 디자인"
+   ],
+   "created": "2026-12-12T14:03:16+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/pgLQpvwFEZPnRz4z8",
+    "links": [
+     "https://forms.gle/pgLQpvwFEZPnRz4z8"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131712732877775320",
+   "handle": "kannip_3",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2026-12-12T11:28:15+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131706814190481778",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-12T11:04:44+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131670198340235635",
+   "handle": "__hairballs",
+   "booths": [
+    "C15",
+    "G13"
+   ],
+   "boothNames": [
+    "수상한 털뭉치",
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-12T08:39:14+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지",
+    "부스 이름으로 찾음"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00"
+  },
+  {
+   "id": "2131594892946055348",
+   "handle": "SIRBST",
+   "booths": [
+    "A15"
+   ],
+   "boothNames": [
+    "HIGH WOLF GRAVITY"
+   ],
+   "created": "2026-12-12T03:40:00+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00",
+   "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131576378785165591",
+   "handle": "dndndam",
+   "booths": [],
+   "boothNames": [],
+   "created": "2026-12-12T02:26:26+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "quoted": {
+    "id": "2124070932126089500",
+    "handle": "dndndam",
+    "sensitive": false
+   },
+   "reasons": [
+    "RT 계정",
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-23T13:47:50+00:00"
   }
  ],
  "official": [],
