@@ -182,6 +182,11 @@ HANDLES = {
 #  - Furst Class 사이트 부스원 중 이름이 같은 사람(index.html BOOTHS), 구글 검색(site:x.com)의 하울수프 27 부스 공지
 #  - 확인이 덜 된 것: G10 홍설넴 → tpy1016(테이피 계정이 홍설넴 선입금 글을 올림), 이름만 같은 Furst Class 부스원
 HANDLES_EXTRA = {
+    # X 검색(사용자 X 계정으로 로그인한 PC 브라우저, 2026-12-23): 본인이 올린 하울수프 27 부스 공지
+    "D09": {"김녹용": "KNY1234124"},
+    "D11": {"삼해(Samhae)": "huk2852_hukhuk2"},
+    "F07": {"퍼슈트도서관": "Fursuit_Library"},
+    "M01": {"JECK": "jeck_kr"},
     "A13": {"하벨": "havelXP"},
     "A14": {"벅벅": "furrybuckbuck"},
     "A15": {"SBST": "SIRBST"},
@@ -196,7 +201,7 @@ HANDLES_EXTRA = {
     "F13": {"치폰": "chiffonpaw"},
     "G04": {"뻐꾹": "pu_couck_"},
     "G08": {"파라엘": "perel_fur"},
-    "G10": {"홍설넴": "tpy1016"},
+    "G10": {"홍설넴": "tpy1016", "설피": "seolpi2"},
     "H01": {"해견": "seadogwal"},
     "H02": {"드펜": "Furriverse"},
     "H06": {"쏘셰": "pangpayaaaak"},
