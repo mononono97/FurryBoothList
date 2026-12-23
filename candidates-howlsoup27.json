@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T14:01:29+00:00",
+ "updatedAt": "2026-12-23T14:28:34+00:00",
  "posts": [
   {
    "id": "2135723629522694341",
@@ -21,6 +21,35 @@
    ],
    "foundAt": "2026-12-23T14:00:44+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2135718336000614863",
+   "handle": "largo_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-23T12:45:05+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135223473895272862",
+    "handle": "largo_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T14:19:34+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2135710161797103999",
@@ -106,6 +135,72 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2135694300642226299",
+   "handle": "KNY1234124",
+   "booths": [
+    "D09"
+   ],
+   "boothNames": [
+    "퍼리 한마당"
+   ],
+   "created": "2026-12-23T11:09:35+00:00",
+   "score": 6,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1110238",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1110238"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T14:19:28+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2135692144052683175",
+   "handle": "hanlabong03",
+   "booths": [
+    "D08",
+    "I08"
+   ],
+   "boothNames": [
+    "우리 부스 정시퇴근 합니다",
+    "우리 부스 정시퇴근 합니다"
+   ],
+   "created": "2026-12-23T11:01:01+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T14:18:45+00:00"
+  },
+  {
    "id": "2135686263370121623",
    "handle": "dubit_sparkle",
    "booths": [
@@ -128,6 +223,26 @@
    ],
    "foundAt": "2026-12-23T13:36:14+00:00",
    "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2135681950673473868",
+   "handle": "huk2852_hukhuk2",
+   "booths": [
+    "D11"
+   ],
+   "boothNames": [
+    "Samhae's house"
+   ],
+   "created": "2026-12-23T10:20:30+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:18:55+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2135680175132074119",
@@ -176,6 +291,50 @@
    ],
    "foundAt": "2026-12-23T13:51:31+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2135678448157016221",
+   "handle": "kongzorim",
+   "booths": [
+    "A02"
+   ],
+   "boothNames": [
+    "콩조림과 찹쌀털공장"
+   ],
+   "created": "2026-12-23T10:06:35+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-23T14:19:32+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2135675499779432934",
+   "handle": "kannip_3",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2026-12-23T09:54:52+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:19:13+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2135666970511262000",
@@ -564,6 +723,26 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2135223753953190267",
+   "handle": "largo_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-22T03:59:48+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-23T14:19:34+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
    "id": "2135223473895272862",
    "handle": "largo_furry",
    "booths": [
@@ -623,6 +802,24 @@
    },
    "foundAt": "2026-12-23T13:49:33+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2135108932947554579",
+   "handle": "Goyangeg",
+   "booths": [
+    "C11"
+   ],
+   "boothNames": [
+    "홍대의 전설 홍복실"
+   ],
+   "created": "2026-12-21T20:23:32+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-23T14:18:40+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2135036875354284115",
@@ -878,6 +1075,25 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2134530513864155541",
+   "handle": "KKULLOOK",
+   "booths": [
+    "A03"
+   ],
+   "boothNames": [
+    "호떡엔터테인먼트"
+   ],
+   "created": "2026-12-20T06:05:06+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:19:15+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
    "id": "2134505967601737945",
    "handle": "Bongsan_furry",
    "booths": [
@@ -1029,6 +1245,31 @@
    },
    "foundAt": "2026-12-23T13:48:36+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2134099539561001285",
+   "handle": "hanlabong03",
+   "booths": [
+    "D08",
+    "I08"
+   ],
+   "boothNames": [
+    "우리 부스 정시퇴근 합니다",
+    "우리 부스 정시퇴근 합니다"
+   ],
+   "created": "2026-12-19T01:32:34+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133967690872357220",
+    "handle": "savrrey8787",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:18:45+00:00"
   },
   {
    "id": "2134099078749565225",
@@ -1205,6 +1446,48 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2133836597930176569",
+   "handle": "hachi_duchi",
+   "booths": [
+    "F06"
+   ],
+   "boothNames": [
+    "치치.exe"
+   ],
+   "created": "2026-12-18T08:07:44+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-23T14:18:42+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2133836345202352166",
+   "handle": "hachi_duchi",
+   "booths": [
+    "F06"
+   ],
+   "boothNames": [
+    "치치.exe"
+   ],
+   "created": "2026-12-18T08:06:44+00:00",
+   "score": 5,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:18:42+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
    "id": "2133562153730982278",
    "handle": "BlueDog_BL",
    "booths": [
@@ -1330,6 +1613,44 @@
    },
    "foundAt": "2026-12-23T13:51:31+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2133470052116557859",
+   "handle": "kongzorim",
+   "booths": [
+    "A02"
+   ],
+   "boothNames": [
+    "콩조림과 찹쌀털공장"
+   ],
+   "created": "2026-12-17T07:51:13+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "가격",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-23T14:19:32+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2133465569789870167",
+   "handle": "kongzorim",
+   "booths": [
+    "A02"
+   ],
+   "boothNames": [
+    "콩조림과 찹쌀털공장"
+   ],
+   "created": "2026-12-17T07:33:24+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:19:32+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2133457174504341575",
@@ -1548,6 +1869,25 @@
    },
    "foundAt": "2026-12-23T13:47:50+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2132782175200420229",
+   "handle": "Furriverse",
+   "booths": [
+    "H02"
+   ],
+   "boothNames": [
+    "FURRIVERSE"
+   ],
+   "created": "2026-12-15T10:17:50+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:18:27+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2132728308983071116",
@@ -1984,6 +2324,25 @@
    "foundAt": "2026-12-23T13:47:50+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z",
    "preorderHint": null
+  },
+  {
+   "id": "2131579790755053660",
+   "handle": "ideatami",
+   "booths": [
+    "E01"
+   ],
+   "boothNames": [
+    "또롱별"
+   ],
+   "created": "2026-12-12T02:39:59+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T14:19:02+00:00",
+   "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
    "id": "2131576378785165591",
