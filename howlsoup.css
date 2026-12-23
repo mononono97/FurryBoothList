@@ -308,7 +308,7 @@ html[data-hs] .booth.priority-3{ outline-offset:3px; z-index:2; }
 /* 메모 표시: 이모지 대신 "메모" 꼬리표(부스컷 오른쪽 위) */
 html[data-hs] .memo-flag{ font-size:0; padding:0; width:auto; top:14px; right:14px; left:auto; z-index:2; }
 html[data-hs] .memo-flag::after{
-  content:"메모";
+  content:attr(data-label);
   display:block;
   font-size:10.5px; font-weight:800; line-height:1;
   padding:4px 7px; border-radius:999px;
@@ -494,6 +494,14 @@ html[data-hs] .fx-post-media.n1 img, html[data-hs] .fx-post-media.n1 video{ heig
 html[data-hs] .fx-post-media.n2 img, html[data-hs] .fx-post-media.n2 video{ aspect-ratio:3/4; }
 html[data-hs] .fx-post-media.n4 img, html[data-hs] .fx-post-media.n4 video{ aspect-ratio:1/1; }
 html[data-hs] .fx-post-quoted-label{ margin-top:10px; font-size:12px; font-weight:700; opacity:.75; }
+/* 부스 글의 인용한 글: 기본으로 접어 둔 펼치기 버튼 (2026-12-23) */
+html[data-hs] .fx-post-quoted-toggle{ display:flex; width:fit-content; align-items:center; gap:6px; margin-top:10px; padding:5px 12px; border:1.5px solid var(--hs-outline); border-radius:999px; background:var(--panel-field); color:var(--ink); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-hs] .fx-post-quoted-toggle::after{ content:""; width:6px; height:6px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); flex:none; }
+html[data-hs] .fx-post-quoted-toggle.open::after{ transform:translateY(2px) rotate(-135deg); }
+html[data-hs] .fx-post-quoted-toggle:hover{ border-color:var(--hs-indigo); }
+html[data-hs] .fx-post-quoted-toggle:focus-visible{ outline:2px solid var(--hs-indigo); outline-offset:2px; }
+html[data-hs] .booth-post-card .fx-post-summary{ margin:6px 0 2px; }
+html[data-hs] .booth-post-card .fx-post-attach{ margin:0 0 6px; }
 html[data-hs] .fx-post-adult-note{ font-size:12.5px; font-weight:700; color:var(--hs-pink, #DC607C); margin-bottom:6px; }
 html[data-hs] .fx-post-summary{ font-size:14px; line-height:1.5; overflow-wrap:anywhere; padding:8px 10px; border-radius:10px; background:var(--panel-field); }
 html[data-hs] .fx-post-attach{ margin-top:6px; font-size:12px; opacity:.75; }
