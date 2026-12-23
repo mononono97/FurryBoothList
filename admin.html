@@ -168,7 +168,8 @@
 </head>
 <body>
 <main>
-  <h1>X 글 관리</h1>
+  <h1>X 글 관리 <span id="eventLabel" style="font-size:0.7em; color:var(--muted);"></span></h1>
+  <div class="tabs" id="eventTabs" style="margin:8px 0 6px;"></div>
   <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 FxTwitter 에서 받아 보여주며, 이 화면에서는 성인(민감한) 글도 본문·이미지를 그대로 보여 줍니다. 본문·이미지는 서버에 저장하지 않습니다.</div>
 
   <div class="panel">
@@ -183,7 +184,7 @@
       <div style="margin-top:6px;">
         Firebase 콘솔 → Firestore Database → 규칙에서, 기존 <code>match /databases/{database}/documents { ... }</code> 안에
         아래 블록을 추가하고 게시하세요. UID는 로그인하면 위에 표시됩니다.
-        사이트는 반영 목록(<code>main</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
+        사이트는 행사별 반영 목록(Furst Class <code>main</code>, 하울수프 27 <code>howlsoup27</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
         <pre id="rulesText"></pre>
         <button type="button" id="copyRulesBtn">규칙 복사</button>
       </div>
@@ -266,9 +267,39 @@ if(!window.firebase){
 }
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-const decisionsRef = db.collection("boothPosts").doc("main");
+/* 행사별로 반영 기록을 따로 씀 (2026-12-15 사용자 요청: 하울수프 데이터를 Furst Class 와 완전히 분리).
+   주소 뒤 ?event=howlsoup27 이면 하울수프 27, 없으면 Furst Class. 위쪽 행사 버튼으로 바꿈.
+     doc:        Firestore boothPosts/<doc> (사이트도 같은 문서를 읽음)
+     page:       부스 목록(BOOTHS 줄)을 읽어 올 사이트 파일
+     candidates: 수집기 후보 파일. 하울수프 27 은 아직 수집기가 없어 null(직접 추가만)
+     official:   행사 안내 글을 고르는 공식 계정. 하울수프 27 페이지는 공식 글을 FxTwitter 로 직접 받아서 이 화면에서 고르지 않음 */
+const EVENTS = {
+  furstclass: { label: "Furst Class", doc: "main", page: "index.html", candidates: CANDIDATES_URL, official: "FURSTCLASS_KR" },
+  howlsoup27: { label: "하울수프 27", doc: "howlsoup27", page: "howlsoup27.html", candidates: null, official: null },
+};
+const EVENT_ID = (() => {
+  const v = new URLSearchParams(location.search).get("event");
+  return EVENTS[v] ? v : "furstclass";
+})();
+const EV = EVENTS[EVENT_ID];
+const decisionsRef = db.collection("boothPosts").doc(EV.doc);
 const FieldValue = firebase.firestore.FieldValue;
-const OFFICIAL_HANDLE = "FURSTCLASS_KR";
+const OFFICIAL_HANDLE = EV.official || "";
+(function renderEventTabs(){
+  document.getElementById("eventLabel").textContent = `· ${EV.label}`;
+  document.title = `X 글 관리 · ${EV.label}`;
+  const tabs = document.getElementById("eventTabs");
+  tabs.innerHTML = Object.keys(EVENTS).map(id =>
+    `<button type="button" data-event="${id}"${id === EVENT_ID ? ' class="active"' : ""}>${EVENTS[id].label}</button>`).join("");
+  // 행사를 바꾸면 주소만 바꿔 새로 엶(읽어 둔 후보·반영 기록이 섞이지 않게)
+  tabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-event]");
+    if(!btn || btn.dataset.event === EVENT_ID) return;
+    location.search = btn.dataset.event === "furstclass" ? "" : `?event=${btn.dataset.event}`;
+  });
+  // 공식 글을 이 화면에서 고르지 않는 행사는 "행사 안내 글" 버튼을 숨김
+  if(!EV.official) document.querySelector('#modes button[data-mode="official"]').hidden = true;
+})();
 
 let booths = [];
 let boothIdRenames = {};   // index.html 의 BOOTH_ID_RENAMES (예전 부스 번호 → 새 번호)
@@ -305,9 +336,9 @@ function fmtDate(iso){
 // 글 id 는 시간이 지날수록 커지는 숫자(문자열)라 길이 → 사전순으로 비교하면 최신순 정렬이 됨
 function newestFirst(a, b){ return b.length - a.length || (b > a ? 1 : b < a ? -1 : 0); }
 
-/* 부스 목록: index.html 의 BOOTHS 줄을 그대로 읽음 (tools/build_booths.py 가 한 줄로 만들어 둠) */
+/* 부스 목록: 고른 행사 페이지(index.html / howlsoup27.html)의 BOOTHS 줄을 그대로 읽음 (tools/build_booths.py 가 한 줄로 만들어 둠) */
 function loadBooths(){
-  return fetch("index.html", { cache: "no-cache" }).then(r => r.text()).then(html => {
+  return fetch(EV.page, { cache: "no-cache" }).then(r => r.text()).then(html => {
     const m = html.match(/^const BOOTHS = (.*);$/m);
     booths = m ? JSON.parse(m[1]) : [];
     // 번호가 바뀐 부스: 예전 번호 → 새 번호 (index.html 의 BOOTH_ID_RENAMES 줄, 2026-11-12~)
@@ -317,6 +348,10 @@ function loadBooths(){
 }
 const renamedBoothId = id => boothIdRenames[id] || id;
 function loadCandidates(){
+  if(!EV.candidates){
+    candidates = []; officialCandidates = []; postEdits = {}; embedStatus = {};
+    return Promise.resolve();
+  }
   return fetch(`${CANDIDATES_URL}?t=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : { posts: [] })
     .then(data => {
@@ -1214,6 +1249,7 @@ function refresh(){
     msg.textContent = (!decisionsReadable
       ? "Firebase 규칙이 아직 없어 반영 기록을 읽지 못했습니다. 위쪽 \"반영 권한 설정 방법\"을 먼저 해 주세요."
       : moved.length ? `X에서 수정된 글 ${moved.length}개를 최신 판으로 바꿨습니다 (${moved.map(m => m.booth).join(", ")}).`
+      : !EV.candidates ? `${EV.label}은(는) 자동 후보 수집이 아직 없습니다. 아래 "글 주소로 직접 추가"로 넣어 주세요.`
       : candidates.length || officialCandidates.length ? "" : "아직 모인 후보가 없습니다. 후보는 1시간마다 자동으로 모입니다.")
       + (decisionsReadable ? fixedNote : "");
     if(!decisionsReadable) msg.className = "msg err";
@@ -1305,7 +1341,7 @@ document.getElementById("approveAllBtn").addEventListener("click", (e) => {
 /* ---------- 로그인 ---------- */
 function rulesText(uid){
   return `match /boothPosts/{doc} {
-  allow read: if doc == "main" || isBoothPostsAdmin();
+  allow read: if doc in ["main", "howlsoup27"] || isBoothPostsAdmin();
   allow write: if isBoothPostsAdmin();
 }
 function isBoothPostsAdmin() {
