@@ -3,6 +3,9 @@
 # (2026-10 실제로 1시간 예약이 4~7시간에 한 번만 돎) 예약 시각이 많을수록 실제로 도는 횟수도 늘어서 공식 글이 덜 늦게 들어옴.
 # main 에 커밋하지 않는 이유: main 에 커밋할 때마다 Cloudflare 가 사이트를 다시 배포하기 때문.
 # 관리 화면(admin.html)이 이 파일을 raw.githubusercontent.com 에서 읽음.
+# 2026-12-23 부터 예약 실행은 하울수프 27(--event=howlsoup27)만 모음. 후보는 candidates-howlsoup27.json,
+# 부스가 하나로 정해진 후보는 Firestore boothPosts/howlsoup27 에 바로 반영(자동 반영, 비밀값 FIREBASE_SA_KEY 사용).
+# Furst Class 는 행사가 끝나 예약 실행에서 뺐고, 수동 실행 때 event 를 furstclass 로 고르면 예전처럼 돎.
 name: 부스 상품 글 후보 모으기
 on:
   schedule:
@@ -10,6 +13,11 @@ on:
     - cron: "2,32,47 * * * *"   # 공식·RT 계정만 빠르게 (17분 전체 실행과 합쳐 15분 간격)
   workflow_dispatch:        # Actions 탭에서 "Run workflow" 로 바로 실행
     inputs:
+      event:
+        description: "행사 (howlsoup27 = 하울수프 27, furstclass = Furst Class)"
+        type: choice
+        options: [howlsoup27, furstclass]
+        default: howlsoup27
       quick:
         description: "공식·RT 계정만 빠르게 (공식 글을 바로 받고 싶을 때)"
         type: boolean
@@ -37,8 +45,12 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    env:
+      EVENT_ARG: --event=${{ inputs.event || 'howlsoup27' }}
+      FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth requests
       - name: 후보 브랜치 가져오기
         run: |
           git config user.name "github-actions[bot]"
@@ -56,23 +68,23 @@ jobs:
         if: inputs.check
         env:
           CHECK: ${{ inputs.check }}
-        run: python3 tools/collect_booth_posts.py feed "--check=$CHECK"
+        run: python3 tools/collect_booth_posts.py feed $EVENT_ARG "--check=$CHECK"
       - name: 빠진 글 점검
         if: inputs.audit
         env:
           AUDIT: ${{ inputs.audit }}
-        run: python3 tools/collect_booth_posts.py feed "--audit=$AUDIT" ${{ github.ref_name == 'main' && '--write' || '' }}
+        run: python3 tools/collect_booth_posts.py feed $EVENT_ARG "--audit=$AUDIT" ${{ github.ref_name == 'main' && '--write' || '' }}
       - name: 임베드 점검
         if: inputs.embeds
-        run: python3 tools/collect_booth_posts.py feed --embeds ${{ github.ref_name == 'main' && '--write' || '' }}
+        run: python3 tools/collect_booth_posts.py feed $EVENT_ARG --embeds ${{ github.ref_name == 'main' && '--write' || '' }}
       - name: 후보 모으기
         if: ${{ !inputs.check && !inputs.audit && !inputs.embeds }}
-        run: python3 tools/collect_booth_posts.py feed ${{ github.ref_name != 'main' && '--dry-run' || '' }} ${{ ((github.event_name == 'schedule' && github.event.schedule != '17 * * * *') || inputs.quick) && '--quick' || '' }}
+        run: python3 tools/collect_booth_posts.py feed $EVENT_ARG ${{ github.ref_name != 'main' && '--dry-run' || '' }} ${{ ((github.event_name == 'schedule' && github.event.schedule != '17 * * * *') || inputs.quick) && '--quick' || '' }}
       # 전체 수집 때 3시간마다 반영된 글의 임베드 상태도 점검 (민감한 글·지워진 글 → 관리 화면이 링크 카드로 전환, 2026-11-21)
       - name: 임베드 점검 (자동)
         if: ${{ github.ref_name == 'main' && !inputs.check && !inputs.audit && !inputs.embeds && !((github.event_name == 'schedule' && github.event.schedule != '17 * * * *') || inputs.quick) }}
         continue-on-error: true
-        run: python3 tools/collect_booth_posts.py feed --embeds --write --auto
+        run: python3 tools/collect_booth_posts.py feed $EVENT_ARG --embeds --write --auto
       - name: 후보 저장
         if: github.ref_name == 'main' && !inputs.check
         run: |
