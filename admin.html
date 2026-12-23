@@ -870,9 +870,9 @@ function rowsForTab(){
   });
 }
 
-function render(){
+function tabLabels(){
   const { approvedKey, excludedKey } = modeInfo();
-  const labels = {
+  return {
     pending: `대기 ${pendingRows().length}`,
     auto: `자동 반영 확인 ${currentMode === "official" ? 0 : autoRows().length}`,
     approved: `반영됨 ${Object.keys(decisions[approvedKey]).length}`,
@@ -883,6 +883,22 @@ function render(){
       return `선입금 정보 ${rows.filter(c => decisions.approved[c.id].preorder).length}` + (todo ? ` · 확인 필요 ${todo}` : "");
     })(),
   };
+}
+// 글 하나만 목록에서 빼고 탭 숫자만 고침. 위쪽 글이 빠져도 보던 자리가 밀리지 않게, 빠진 높이만큼 스크롤을 되돌림
+function removePostInPlace(el){
+  const top = el.getBoundingClientRect().top;
+  const h = el.offsetHeight + (parseFloat(getComputedStyle(el).marginBottom) || 0);
+  el.remove();
+  if(top < 0) window.scrollBy(0, -h);
+  const labels = tabLabels();
+  document.querySelectorAll("#tabs button[data-tab]").forEach(btn => { if(labels[btn.dataset.tab]) btn.textContent = labels[btn.dataset.tab]; });
+  const left = document.querySelectorAll("#list .post").length;
+  const all = document.querySelector("#list > button.ok");
+  if(all) all.textContent = `이 탭 글 ${left}개 모두 확인`;
+  if(!left){ if(all) all.remove(); document.getElementById("list").insertAdjacentHTML("beforeend", `<div class="empty">확인할 자동 반영 글이 없습니다.</div>`); }
+}
+function render(){
+  const labels = tabLabels();
   if(currentMode === "official" && (currentTab === "preorder" || currentTab === "auto")) currentTab = "pending";
   document.querySelectorAll("#tabs button[data-tab]").forEach(btn => {
     btn.textContent = labels[btn.dataset.tab];
@@ -947,7 +963,8 @@ function render(){
       all.textContent = `이 탭 글 ${rows.length}개 모두 확인`;
       all.addEventListener("click", () => {
         all.disabled = true;
-        markAutoChecked(rows.map(c => c.id)).then(render).catch(err => { all.disabled = false; alert(err.message || String(err)); });
+        const ids = [...document.querySelectorAll("#list .post .embed")].map(b => b.dataset.id).filter(Boolean);
+        markAutoChecked(ids).then(render).catch(err => { all.disabled = false; alert(err.message || String(err)); });
       });
       list.appendChild(all);
     }
@@ -1151,7 +1168,9 @@ function buildPost(c){
   const run = (fn) => {
     actions.querySelectorAll("button, select").forEach(b => b.disabled = true);
     errBox.hidden = true;
-    fn().then(render).catch(err => {
+    // 자동 반영 확인 탭에서는 목록을 다시 그리지 않고 처리한 글만 빼서 스크롤 위치가 그대로 있게 함 (2026-12-23 사용자 요청)
+    const after = currentTab === "auto" ? () => removePostInPlace(el) : render;
+    fn().then(after).catch(err => {
       errBox.textContent = err.message || String(err);
       errBox.hidden = false;
       actions.querySelectorAll("button, select").forEach(b => b.disabled = false);
