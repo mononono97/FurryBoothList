@@ -4,10 +4,10 @@
   하울수프 27 부스 목록 (/howlsoup27, 2026-11-30 만들기 시작)
   Furst Class 화면(index.html)을 바탕으로 만든 하울수프 27 전용 페이지. 겉모습은 howlsoup.css 의 A 컨페티 팝(2026-11-30 사용자가 확정).
   - 이 페이지의 기록은 Furst Class 와 따로 저장됨: 기기 저장 키 howlsoup27-*, 클라우드 events/howlsoup27/users/{uid} 문서(2026-12-15부터. 예전 users/{uid}.howlsoup27 필드는 로그인 때 옮기고 지움).
-  - 부스 데이터(const BOOTHS)는 하울수프 27 부스 목록이 나올 때까지 비워 둠(2026-12-07, 예시로 두었던 Furst Class 부스 삭제).
+  - 부스 데이터(const BOOTHS)는 하울수프 27 공식 부스 리스트(2026-12-23 공개, 152개)로 채움. tools/build_booths_howlsoup27.py 로 만듦. 부스컷은 booth-cuts/howlsoup27/.
     비어 있는 동안 부스 정보 탭은 "Coming soon"만 보여줌.
   - 최상위 탭은 "부스 정보 / 행사 안내" 두 개(2026-12-07). 전체·A·B·C·최근 갱신·검색은 부스 정보 탭에서만 보임.
-  - 배치도·행사 시간표 탭은 자료가 나올 때까지 숨김.
+  - 배치도 탭은 공식 내부도(2026-12-23)로 다시 그려서 보임. 행사 시간표 탭은 자료가 나올 때까지 숨김.
 -->
 <head>
 <meta charset="UTF-8">
@@ -1694,7 +1694,7 @@
     font-size:14px;
   }
 
-  /* 배치도(공식 일요일 부스 안내를 SVG로 다시 그림) */
+  /* 배치도(하울수프 27 공식 내부도를 SVG로 다시 그림) */
   .map-legend{
     display:flex;
     flex-wrap:wrap;
@@ -1775,6 +1775,27 @@
   .venue-map .map-booth.zone-b .map-booth-box, .venue-map .map-booth.zone-c .map-booth-box,
   .venue-map .map-booth.zone-b .map-booth-split, .venue-map .map-booth.zone-c .map-booth-split{ stroke:var(--map-booth-bc); }
   .venue-map .map-booth.zone-b .map-booth-text, .venue-map .map-booth.zone-c .map-booth-text{ fill:var(--map-booth-bc); }
+  /* 하울수프 27(2026-12-23): 일반 구역 = 하늘색, 엘더스페이스 = 분홍(공식 내부도의 빨간 구역) */
+  .venue-map .map-booth.zone-gen .map-booth-box, .venue-map .map-booth.zone-gen .map-booth-split{ stroke:var(--map-booth-bc); }
+  .venue-map .map-booth.zone-gen .map-booth-text{ fill:var(--map-booth-bc); }
+  .venue-map .map-booth.zone-elder .map-booth-box, .venue-map .map-booth.zone-elder .map-booth-split{ stroke:var(--map-booth-a); }
+  .venue-map .map-booth.zone-elder .map-booth-text{ fill:var(--map-booth-a); }
+  .venue-map .map-zone.zone-gen{ fill:var(--map-zone-bc); }
+  .venue-map .map-zone.zone-elder{ fill:var(--map-zone-a); stroke:var(--map-booth-a); stroke-width:3; }
+  .venue-map .map-zone-text.zone-elder{ fill:var(--map-booth-a); font-size:30px; opacity:.55; }
+  .venue-map .map-room{ fill:none; stroke:var(--line); stroke-width:2; }
+  .venue-map .map-room.headless{ stroke:var(--map-headless, #4cac58); }
+  .venue-map .map-room-text{ fill:var(--muted); font-size:20px; font-weight:800; }
+  .venue-map .map-room-text.headless{ fill:var(--map-headless, #4cac58); font-size:24px; }
+  .venue-map .map-room-text.small{ font-size:17px; }
+  /* 하울수프 27 배치도는 세로로 긴 모양이라 구역 하나만 볼 때 더 높게(2026-12-23) */
+  .venue-map.zoomed{ height:min(88vh, 960px); }
+  @media (max-width:640px){
+    .venue-map.zoomed{ height:auto; }
+    .venue-map.zoomed.zone-elder{ min-width:0; }
+  }
+  .venue-map .map-room-text.vertical{ writing-mode:vertical-rl; text-orientation:upright; letter-spacing:-2px; }
+  .venue-map .map-io-text{ fill:var(--map-booth-a); font-size:14px; font-weight:900; }
   .venue-map .map-booth:hover .map-booth-box, .venue-map .map-booth:focus-visible .map-booth-box{ stroke-width:4; }
   .venue-map .map-booth.has-note .map-booth-box{ fill:var(--clay); stroke:var(--clay); }
   /* 방문 예정·완료 칸은 채움색보다 진한 가장자리로 옆 칸·테두리와 구분 */
@@ -2280,8 +2301,7 @@
     .budget-input-row input{ font-size:16px; }
   }
 </style>
-<script>window.__nuIconSet={"sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","partly":"<path d=\"M8 3v1.5M3.5 7.5H2M4.6 4.6l1 1M12.4 4.6l-1 1\"/><path d=\"M5.2 10.5a3.5 3.5 0 0 1 6.3-3.3\"/><path d=\"M8 20h9a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 8 20z\"/>","cloud":"<path d=\"M7 19h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 11.5 3.8 3.8 0 0 0 7 19z\"/>","fog":"<path d=\"M4 9h16M2 13h20M5 17h14\"/>","rain":"<path d=\"M7 15h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 7.5 3.8 3.8 0 0 0 7 15z\"/><path d=\"M8 18l-1 3M12 18l-1 3M16 18l-1 3\"/>","snow":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01\"/>","storm":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M12 15l-2 4h4l-2 4\"/>","temp":"<path d=\"M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z\"/>","drop":"<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};window.__nuIcon=function(n){var s=window.__nuIconSet;return '<svg class="nu-icon" viewBox="0 0 24 24" aria-hidden="true">'+(s[n]||s.temp)+'</svg>';};window.__nuWeather=function(c){var n=c===0?"sun":(c===1||c===2)?"partly":c===3?"cloud":(c===45||c===48)?"fog":[51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(c)>=0?"rain":[71,73,75,77,85,86].indexOf(c)>=0?"snow":[95,96,99].indexOf(c)>=0?"storm":"temp";return window.__nuIcon(n);};window.__nuLetter=function(text,isWord){var el=document.getElementById("currentLetter");if(!el)return;el.textContent=text;el.classList.toggle("nu-word",!!isWord);};</script><link rel="stylesheet" href="/howlsoup.css?v=13"><meta name="robots" content="noindex">
-<style>/* 하울수프 27: 배치도가 나올 때까지 부스 상세의 "배치도에서 보기" 숨김 */ .map-locate-btn{ display:none !important; }</style>
+<script>window.__nuIconSet={"sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>","partly":"<path d=\"M8 3v1.5M3.5 7.5H2M4.6 4.6l1 1M12.4 4.6l-1 1\"/><path d=\"M5.2 10.5a3.5 3.5 0 0 1 6.3-3.3\"/><path d=\"M8 20h9a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.2 3.2 0 0 0 8 20z\"/>","cloud":"<path d=\"M7 19h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 11.5 3.8 3.8 0 0 0 7 19z\"/>","fog":"<path d=\"M4 9h16M2 13h20M5 17h14\"/>","rain":"<path d=\"M7 15h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 7.5 3.8 3.8 0 0 0 7 15z\"/><path d=\"M8 18l-1 3M12 18l-1 3M16 18l-1 3\"/>","snow":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01\"/>","storm":"<path d=\"M7 14h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 6.5 3.8 3.8 0 0 0 7 14z\"/><path d=\"M12 15l-2 4h4l-2 4\"/>","temp":"<path d=\"M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z\"/>","drop":"<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>","gear":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>"};window.__nuIcon=function(n){var s=window.__nuIconSet;return '<svg class="nu-icon" viewBox="0 0 24 24" aria-hidden="true">'+(s[n]||s.temp)+'</svg>';};window.__nuWeather=function(c){var n=c===0?"sun":(c===1||c===2)?"partly":c===3?"cloud":(c===45||c===48)?"fog":[51,53,55,56,57,61,63,65,66,67,80,81,82].indexOf(c)>=0?"rain":[71,73,75,77,85,86].indexOf(c)>=0?"snow":[95,96,99].indexOf(c)>=0?"storm":"temp";return window.__nuIcon(n);};window.__nuLetter=function(text,isWord){var el=document.getElementById("currentLetter");if(!el)return;el.textContent=text;el.classList.toggle("nu-word",!!isWord);};</script><link rel="stylesheet" href="/howlsoup.css?v=15"><meta name="robots" content="noindex">
 </head>
 <body>
 
@@ -2407,10 +2427,11 @@
    팝오버는 twitter 핸들로 X 공식 타임라인 위젯(createTimeline)을 1개만 불러와서
    보여줍니다. 계정에 고정 트윗이 있으면 그게, 없으면 가장 최근 트윗이 뜹니다.
 ------------------------------- */
-// 하울수프 27: 부스 목록이 공개될 때까지 비워 둠 (2026-12-07 사용자 요청으로 예시 Furst Class 부스 삭제).
-// 비어 있으면 부스 정보 탭은 "Coming soon"만 보여주고, 저장된 메모·선입금 등 기록은 지우지 않고 그대로 둠.
-// 부스 목록이 나오면 이 줄을 같은 형식의 부스 배열로 바꾸면 됨(관리 화면 admin.html 은 아직 index.html 의 줄을 읽음).
-const BOOTHS = [];
+// 하울수프 27 공식 부스 리스트(2026-12-23 공개, 152개 부스). tools/build_booths_howlsoup27.py 가
+// data/howlsoup27_booths.tsv 를 읽어서 만드는 줄이므로 직접 고치지 말 것.
+// kind: general(일반) | large(일반(대형)) | cafe(카페) | elder(엘더스페이스 = 성인 구역, adult: true)
+// 비워 두면([]) 부스 정보 탭은 다시 "Coming soon"만 보여줌.
+const BOOTHS = [{"id": "A01", "block": "A", "num": "01", "adult": false, "kind": "large", "name": "WEARBEAST°", "rep": "Ruvan", "twitter": null, "members": [{"name": "Ruvan", "twitter": null, "role": "leader"}], "cut": true, "nums": ["01"]}, {"id": "A02", "block": "A", "num": "02", "adult": false, "kind": "general", "name": "콩조림과 찹쌀털공장", "rep": "콩조림", "twitter": null, "members": [{"name": "콩조림", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "A03", "block": "A", "num": "03", "adult": false, "kind": "general", "name": "호떡엔터테인먼트", "rep": "껄룩", "twitter": null, "members": [{"name": "껄룩", "twitter": null, "role": "leader"}, {"name": "켄트", "twitter": null, "role": "member"}], "cut": true, "nums": ["03"]}, {"id": "A04", "block": "A", "num": "04", "adult": false, "kind": "general", "name": "푸딩파르페", "rep": "슈까퐁", "twitter": null, "members": [{"name": "슈까퐁", "twitter": null, "role": "leader"}, {"name": "막스", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "A05", "block": "A", "num": "05", "adult": false, "kind": "general", "name": "오스카 컴퍼니", "rep": "오스카", "twitter": null, "members": [{"name": "오스카", "twitter": null, "role": "leader"}, {"name": "구마", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "A06", "block": "A", "num": "06", "adult": false, "kind": "general", "name": "가지볶음대작전", "rep": "칸닙", "twitter": null, "members": [{"name": "칸닙", "twitter": null, "role": "leader"}, {"name": "소류", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "A07", "block": "A", "num": "07", "adult": false, "kind": "general", "name": "프로젝트 테일 하울수프 지점", "rep": "닥터매드", "twitter": null, "members": [{"name": "닥터매드", "twitter": null, "role": "leader"}], "cut": true, "nums": ["07"]}, {"id": "A08", "block": "A", "num": "08", "adult": false, "kind": "general", "name": "우리가 \"히어로\" 라고? (본점)", "rep": "루도", "twitter": null, "members": [{"name": "루도", "twitter": null, "role": "leader"}, {"name": "하레레", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "A09", "block": "A", "num": "09", "adult": false, "kind": "general", "name": "우리가 \"히어로\" 라고? (2호점)", "rep": "플룸", "twitter": null, "members": [{"name": "플룸", "twitter": null, "role": "leader"}, {"name": "호랑고양", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "A10", "block": "A", "num": "10", "adult": false, "kind": "general", "name": "글레이프니르 드론 연구소", "rep": "하콘이", "twitter": null, "members": [{"name": "하콘이", "twitter": null, "role": "leader"}, {"name": "마노", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "A11", "block": "A", "num": "11", "adult": false, "kind": "general", "name": "변화할래? 변화하자!", "rep": "푸퓨푸", "twitter": null, "members": [{"name": "푸퓨푸", "twitter": null, "role": "leader"}, {"name": "AwO", "twitter": null, "role": "member"}], "cut": true, "nums": ["11"]}, {"id": "A12", "block": "A", "num": "12", "adult": false, "kind": "general", "name": "수상한 포식자님 상점", "rep": "블랙치이", "twitter": null, "members": [{"name": "블랙치이", "twitter": null, "role": "leader"}], "cut": true, "nums": ["12"]}, {"id": "A13", "block": "A", "num": "13", "adult": false, "kind": "general", "name": "TTB", "rep": "Adoketa", "twitter": null, "members": [{"name": "Adoketa", "twitter": null, "role": "leader"}, {"name": "하벨", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "A14", "block": "A", "num": "14", "adult": false, "kind": "general", "name": "베이네 문방구", "rep": "BEY", "twitter": null, "members": [{"name": "BEY", "twitter": null, "role": "leader"}, {"name": "벅벅", "twitter": null, "role": "member"}, {"name": "다루쥐", "twitter": null, "role": "member"}, {"name": "포로", "twitter": null, "role": "member"}], "cut": true, "nums": ["14"]}, {"id": "A15", "block": "A", "num": "15", "adult": false, "kind": "general", "name": "HIGH WOLF GRAVITY", "rep": "SBST", "twitter": null, "members": [{"name": "SBST", "twitter": null, "role": "leader"}], "cut": true, "nums": ["15"]}, {"id": "A16", "block": "A", "num": "16", "adult": false, "kind": "cafe", "name": "리틀 레비벅스", "rep": "", "twitter": null, "members": [], "cut": false, "nums": ["16"]}, {"id": "A17", "block": "A", "num": "17", "adult": false, "kind": "cafe", "name": "하모니아", "rep": "", "twitter": null, "members": [], "cut": false, "nums": ["17"]}, {"id": "B01", "block": "B", "num": "01", "adult": false, "kind": "general", "name": "도그마퍼슈트", "rep": "개만두", "twitter": null, "members": [{"name": "개만두", "twitter": null, "role": "leader"}], "cut": true, "nums": ["01"]}, {"id": "B02", "block": "B", "num": "02", "adult": false, "kind": "general", "name": "포켓디지몬스터", "rep": "구구", "twitter": null, "members": [{"name": "구구", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "B03", "block": "B", "num": "03", "adult": false, "kind": "general", "name": "포획, 완료입니다!", "rep": "테라플루", "twitter": null, "members": [{"name": "테라플루", "twitter": null, "role": "leader"}, {"name": "칠리", "twitter": null, "role": "member"}], "cut": true, "nums": ["03"]}, {"id": "B04", "block": "B", "num": "04", "adult": false, "kind": "general", "name": "꼬리 갈무리합시다!", "rep": "개산", "twitter": null, "members": [{"name": "개산", "twitter": null, "role": "leader"}, {"name": "이플", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "B05", "block": "B", "num": "05", "adult": false, "kind": "general", "name": "솜 발자국", "rep": "류아", "twitter": null, "members": [{"name": "류아", "twitter": null, "role": "leader"}, {"name": "하이렐", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "B06", "block": "B", "num": "06", "adult": false, "kind": "general", "name": "용과 늑대의 시간", "rep": "폴라", "twitter": null, "members": [{"name": "폴라", "twitter": null, "role": "leader"}, {"name": "뉼도리", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "B07", "block": "B", "num": "07", "adult": false, "kind": "general", "name": "도마뱀의 보물함", "rep": "해룡", "twitter": null, "members": [{"name": "해룡", "twitter": null, "role": "leader"}], "cut": true, "nums": ["07"]}, {"id": "B08", "block": "B", "num": "08", "adult": false, "kind": "general", "name": "종족의맛TV", "rep": "굗", "twitter": null, "members": [{"name": "굗", "twitter": null, "role": "leader"}, {"name": "견", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "B09", "block": "B", "num": "09", "adult": false, "kind": "general", "name": "천둥 마켓", "rep": "들소", "twitter": null, "members": [{"name": "들소", "twitter": null, "role": "leader"}, {"name": "프냐", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "B10", "block": "B", "num": "10", "adult": false, "kind": "general", "name": "코믹스 퍼리", "rep": "WE 위", "twitter": null, "members": [{"name": "WE 위", "twitter": null, "role": "leader"}, {"name": "이서형", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "B11", "block": "B", "num": "11", "adult": false, "kind": "general", "name": "연구소 폭발 5초전", "rep": "반범", "twitter": null, "members": [{"name": "반범", "twitter": null, "role": "leader"}], "cut": true, "nums": ["11"]}, {"id": "B12", "block": "B", "num": "12", "adult": false, "kind": "general", "name": "HUNTING SEASON", "rep": "진", "twitter": null, "members": [{"name": "진", "twitter": null, "role": "leader"}], "cut": true, "nums": ["12"]}, {"id": "B13", "block": "B", "num": "13", "adult": false, "kind": "general", "name": "룬테라쓸애긔모듬전", "rep": "TOFU", "twitter": null, "members": [{"name": "TOFU", "twitter": null, "role": "leader"}, {"name": "더푸", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "B14", "block": "B", "num": "14", "adult": false, "kind": "general", "name": "두부콩밥집", "rep": "두부", "twitter": null, "members": [{"name": "두부", "twitter": null, "role": "leader"}], "cut": true, "nums": ["14"]}, {"id": "B15", "block": "B", "num": "15", "adult": false, "kind": "general", "name": "공식이 굿즈를 내주지 않아서 자급자족하는 부스", "rep": "하누", "twitter": null, "members": [{"name": "하누", "twitter": null, "role": "leader"}], "cut": true, "nums": ["15"]}, {"id": "C01", "block": "C", "num": "01", "adult": false, "kind": "general", "name": "WHERE IS NEST", "rep": "점멸", "twitter": null, "members": [{"name": "점멸", "twitter": null, "role": "leader"}], "cut": true, "nums": ["01"]}, {"id": "C02", "block": "C", "num": "02", "adult": false, "kind": "general", "name": "빵용베이커리", "rep": "빵용", "twitter": null, "members": [{"name": "빵용", "twitter": null, "role": "leader"}, {"name": "리뉴", "twitter": null, "role": "member"}], "cut": true, "nums": ["02"]}, {"id": "C03", "block": "C", "num": "03", "adult": false, "kind": "general", "name": "드래곤에 취한다", "rep": "지미", "twitter": null, "members": [{"name": "지미", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "C04", "block": "C", "num": "04", "adult": false, "kind": "general", "name": "시안 앤 마젠타", "rep": "에피", "twitter": null, "members": [{"name": "에피", "twitter": null, "role": "leader"}, {"name": "치룡", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "C05", "block": "C", "num": "05", "adult": false, "kind": "general", "name": "보틀 히어로", "rep": "노노스", "twitter": null, "members": [{"name": "노노스", "twitter": null, "role": "leader"}], "cut": true, "nums": ["05"]}, {"id": "C06", "block": "C", "num": "06", "adult": false, "kind": "general", "name": "밤비부스!", "rep": "밤비", "twitter": null, "members": [{"name": "밤비", "twitter": null, "role": "leader"}], "cut": true, "nums": ["06"]}, {"id": "C07", "block": "C", "num": "07", "adult": false, "kind": "general", "name": "설미문고", "rep": "두빛", "twitter": null, "members": [{"name": "두빛", "twitter": null, "role": "leader"}, {"name": "Noa Himesaka", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "C08", "block": "C", "num": "08", "adult": false, "kind": "general", "name": "에코 로어 디자인", "rep": "에코", "twitter": null, "members": [{"name": "에코", "twitter": null, "role": "leader"}], "cut": true, "nums": ["08"]}, {"id": "C09", "block": "C", "num": "09", "adult": false, "kind": "general", "name": "Voydworks(보이드웍스)", "rep": "보이드웍스", "twitter": null, "members": [{"name": "보이드웍스", "twitter": null, "role": "leader"}], "cut": true, "nums": ["09"]}, {"id": "C10", "block": "C", "num": "10", "adult": false, "kind": "general", "name": "사망원인: 짐승털과다흡입 질식사", "rep": "차도크", "twitter": null, "members": [{"name": "차도크", "twitter": null, "role": "leader"}], "cut": true, "nums": ["10"]}, {"id": "C11", "block": "C", "num": "11", "adult": false, "kind": "general", "name": "홍대의 전설 홍복실", "rep": "홍복실", "twitter": null, "members": [{"name": "홍복실", "twitter": null, "role": "leader"}], "cut": true, "nums": ["11"]}, {"id": "C12", "block": "C", "num": "12", "adult": false, "kind": "general", "name": "Gwangju Paws Society: GPS", "rep": "냥냥", "twitter": null, "members": [{"name": "냥냥", "twitter": null, "role": "leader"}, {"name": "KEN", "twitter": null, "role": "member"}], "cut": true, "nums": ["12"]}, {"id": "C13", "block": "C", "num": "13", "adult": false, "kind": "general", "name": "SNUFURRY", "rep": "차이", "twitter": null, "members": [{"name": "차이", "twitter": null, "role": "leader"}], "cut": true, "nums": ["13"]}, {"id": "C14", "block": "C", "num": "14", "adult": false, "kind": "general", "name": "Y-Fur", "rep": "두야머조자기", "twitter": null, "members": [{"name": "두야머조자기", "twitter": null, "role": "leader"}, {"name": "가나하카", "twitter": null, "role": "member"}], "cut": true, "nums": ["14"]}, {"id": "C15", "block": "C", "num": "15", "adult": false, "kind": "general", "name": "수상한 털뭉치", "rep": "수상한 털뭉치", "twitter": null, "members": [{"name": "수상한 털뭉치", "twitter": null, "role": "leader"}], "cut": true, "nums": ["15"]}, {"id": "D01", "block": "D", "num": "01", "adult": false, "kind": "general", "name": "메스케모 미트업", "rep": "Dodari", "twitter": null, "members": [{"name": "Dodari", "twitter": null, "role": "leader"}, {"name": "타쟈도르", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "D02", "block": "D", "num": "02", "adult": false, "kind": "general", "name": "아주 먼 옛날 저 판타지 너머에서는...", "rep": "허니밀크", "twitter": null, "members": [{"name": "허니밀크", "twitter": null, "role": "leader"}, {"name": "낙타표", "twitter": null, "role": "member"}], "cut": true, "nums": ["02"]}, {"id": "D03", "block": "D", "num": "03", "adult": false, "kind": "general", "name": "말랑복슬카까시", "rep": "카까시", "twitter": null, "members": [{"name": "카까시", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "D04", "block": "D", "num": "04", "adult": false, "kind": "general", "name": "바나나나나포포포폿푸", "rep": "래팝", "twitter": null, "members": [{"name": "래팝", "twitter": null, "role": "leader"}, {"name": "로게", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "D05", "block": "D", "num": "05", "adult": false, "kind": "general", "name": "♥퍼리백합앤솔로지있어요♥", "rep": "달구", "twitter": null, "members": [{"name": "달구", "twitter": null, "role": "leader"}], "cut": true, "nums": ["05"]}, {"id": "D06", "block": "D", "num": "06", "adult": false, "kind": "general", "name": "털말리는중", "rep": "Art_gato", "twitter": null, "members": [{"name": "Art_gato", "twitter": null, "role": "leader"}, {"name": "Naru", "twitter": null, "role": "member"}, {"name": "P. Gecko72 서코태쉬", "twitter": null, "role": "member"}, {"name": "한벌옷", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "D07", "block": "D", "num": "07", "adult": false, "kind": "general", "name": "너랑,유미랑!", "rep": "yuumi", "twitter": null, "members": [{"name": "yuumi", "twitter": null, "role": "leader"}], "cut": true, "nums": ["07"]}, {"id": "D08", "block": "D", "num": "08", "adult": false, "kind": "general", "name": "우리 부스 정시퇴근 합니다", "rep": "한라봉", "twitter": null, "members": [{"name": "한라봉", "twitter": null, "role": "leader"}, {"name": "자귤", "twitter": null, "role": "member"}, {"name": "감토", "twitter": null, "role": "member"}, {"name": "룡태", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "D09", "block": "D", "num": "09", "adult": false, "kind": "general", "name": "퍼리 한마당", "rep": "늑범", "twitter": null, "members": [{"name": "늑범", "twitter": null, "role": "leader"}, {"name": "김녹용", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "D10", "block": "D", "num": "10", "adult": false, "kind": "general", "name": "토끼행성", "rep": "manatails", "twitter": null, "members": [{"name": "manatails", "twitter": null, "role": "leader"}], "cut": true, "nums": ["10"]}, {"id": "D11", "block": "D", "num": "11", "adult": false, "kind": "general", "name": "Samhae's house", "rep": "삼해(Samhae)", "twitter": null, "members": [{"name": "삼해(Samhae)", "twitter": null, "role": "leader"}], "cut": true, "nums": ["11"]}, {"id": "D12", "block": "D", "num": "12", "adult": false, "kind": "general", "name": "하낌", "rep": "하낌", "twitter": null, "members": [{"name": "하낌", "twitter": null, "role": "leader"}], "cut": true, "nums": ["12"]}, {"id": "D13", "block": "D", "num": "13", "adult": false, "kind": "general", "name": "메스케모 굿즈를 만들려고 했을 뿐인데, 어쩌다 보니 퍼슈트에 방송인 퍼리 굿즈까지 전부 만들게 되었습니다?!", "rep": "TITANIA", "twitter": null, "members": [{"name": "TITANIA", "twitter": null, "role": "leader"}, {"name": "커피새", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "D14", "block": "D", "num": "14", "adult": false, "kind": "general", "name": "어쩌다 보니 퍼리 그림 까지 그리게 된", "rep": "영도씨", "twitter": null, "members": [{"name": "영도씨", "twitter": null, "role": "leader"}], "cut": true, "nums": ["14"]}, {"id": "E01", "block": "E", "num": "01", "adult": false, "kind": "general", "name": "또롱별", "rep": "이데아", "twitter": null, "members": [{"name": "이데아", "twitter": null, "role": "leader"}], "cut": true, "nums": ["01"]}, {"id": "E02", "block": "E", "num": "02", "adult": false, "kind": "general", "name": "퍼리깎이소녀", "rep": "퍼깍소", "twitter": null, "members": [{"name": "퍼깍소", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "E03", "block": "E", "num": "03", "adult": false, "kind": "general", "name": "멈머냥", "rep": "멈머냥", "twitter": null, "members": [{"name": "멈머냥", "twitter": null, "role": "leader"}, {"name": "마마냥", "twitter": null, "role": "member"}, {"name": "파파냥", "twitter": null, "role": "member"}], "cut": true, "nums": ["03"]}, {"id": "E04", "block": "E", "num": "04", "adult": false, "kind": "general", "name": "몽달", "rep": "몽달", "twitter": null, "members": [{"name": "몽달", "twitter": null, "role": "leader"}], "cut": true, "nums": ["04"]}, {"id": "E05", "block": "E", "num": "05", "adult": false, "kind": "general", "name": "생록마을", "rep": "생록마을", "twitter": null, "members": [{"name": "생록마을", "twitter": null, "role": "leader"}], "cut": true, "nums": ["05"]}, {"id": "E06", "block": "E", "num": "06", "adult": false, "kind": "general", "name": "사카나 사카나 사카나", "rep": "시트러스", "twitter": null, "members": [{"name": "시트러스", "twitter": null, "role": "leader"}], "cut": true, "nums": ["06"]}, {"id": "E07", "block": "E", "num": "07", "adult": false, "kind": "general", "name": "달콤바삭 마지리시아 카페", "rep": "시야와", "twitter": null, "members": [{"name": "시야와", "twitter": null, "role": "leader"}, {"name": "그냥케익", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "E08", "block": "E", "num": "08", "adult": false, "kind": "general", "name": "커넥션 대기중!", "rep": "산길", "twitter": null, "members": [{"name": "산길", "twitter": null, "role": "leader"}, {"name": "꼼쥐", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "E09", "block": "E", "num": "09", "adult": false, "kind": "general", "name": "털알레르기 퍼리", "rep": "PSI (Ψ)", "twitter": null, "members": [{"name": "PSI (Ψ)", "twitter": null, "role": "leader"}, {"name": "241", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "E10", "block": "E", "num": "10", "adult": false, "kind": "general", "name": "뭘 고를지 몰라 안 준비했어!", "rep": "엄팩", "twitter": null, "members": [{"name": "엄팩", "twitter": null, "role": "leader"}], "cut": true, "nums": ["10"]}, {"id": "E11", "block": "E", "num": "11", "adult": false, "kind": "general", "name": "멍멍야옹깡총!", "rep": "에우스", "twitter": null, "members": [{"name": "에우스", "twitter": null, "role": "leader"}], "cut": true, "nums": ["11"]}, {"id": "E12", "block": "E", "num": "12", "adult": false, "kind": "general", "name": "탐정 캘러헌", "rep": "까악", "twitter": null, "members": [{"name": "까악", "twitter": null, "role": "leader"}], "cut": true, "nums": ["12"]}, {"id": "E13", "block": "E", "num": "13", "adult": false, "kind": "general", "name": "복슬복슬 카드뭉치", "rep": "KREN", "twitter": null, "members": [{"name": "KREN", "twitter": null, "role": "leader"}, {"name": "라즈베리", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "E14", "block": "E", "num": "14", "adult": false, "kind": "general", "name": "우리 부스 어떡하죠", "rep": "뽀르시", "twitter": null, "members": [{"name": "뽀르시", "twitter": null, "role": "leader"}, {"name": "콜리", "twitter": null, "role": "member"}], "cut": true, "nums": ["14"]}, {"id": "E15", "block": "E", "num": "15", "adult": false, "kind": "general", "name": "FLOBÉ DOLL", "rep": "플로라(Flora)", "twitter": null, "members": [{"name": "플로라(Flora)", "twitter": null, "role": "leader"}, {"name": "스텔라 (Stella)", "twitter": null, "role": "member"}], "cut": true, "nums": ["15"]}, {"id": "F01", "block": "F", "num": "01", "adult": false, "kind": "general", "name": "FUR CAKE", "rep": "삼구", "twitter": null, "members": [{"name": "삼구", "twitter": null, "role": "leader"}, {"name": "비로르", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "F02", "block": "F", "num": "02", "adult": false, "kind": "general", "name": "Shadowy Fursuit의 첫 부스에용", "rep": "Shadowy Fursuit Studio™", "twitter": null, "members": [{"name": "Shadowy Fursuit Studio™", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "F03", "block": "F", "num": "03", "adult": false, "kind": "general", "name": "하늘에서 눈이 FUR FUR", "rep": "묘룽", "twitter": null, "members": [{"name": "묘룽", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "F04", "block": "F", "num": "04", "adult": false, "kind": "general", "name": "지가 똑똑히 봤슈!!", "rep": "QOONZ", "twitter": null, "members": [{"name": "QOONZ", "twitter": null, "role": "leader"}], "cut": true, "nums": ["04"]}, {"id": "F05", "block": "F", "num": "05", "adult": false, "kind": "general", "name": "BASTTIE", "rep": "치빌트", "twitter": null, "members": [{"name": "치빌트", "twitter": null, "role": "leader"}, {"name": "냥꿍", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "F06", "block": "F", "num": "06", "adult": false, "kind": "general", "name": "치치.exe", "rep": "코치", "twitter": null, "members": [{"name": "코치", "twitter": null, "role": "leader"}, {"name": "하치", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "F07", "block": "F", "num": "07", "adult": false, "kind": "general", "name": "퍼슈트도서관", "rep": "퍼슈트도서관", "twitter": null, "members": [{"name": "퍼슈트도서관", "twitter": null, "role": "leader"}, {"name": "눈새", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "F08", "block": "F", "num": "08", "adult": false, "kind": "general", "name": "봉부상 옆집 라온상점 옆집 랄고만물상", "rep": "largo", "twitter": null, "members": [{"name": "largo", "twitter": null, "role": "leader"}, {"name": "봉산", "twitter": null, "role": "member"}, {"name": "릴리", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "F09", "block": "F", "num": "09", "adult": false, "kind": "general", "name": "고양이와 인형의 책방", "rep": "곽두", "twitter": null, "members": [{"name": "곽두", "twitter": null, "role": "leader"}, {"name": "나비", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "F10", "block": "F", "num": "10", "adult": false, "kind": "general", "name": "꿈꾸던퍼리가되었나요", "rep": "리보", "twitter": null, "members": [{"name": "리보", "twitter": null, "role": "leader"}, {"name": "지찜이", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "F11", "block": "F", "num": "11", "adult": false, "kind": "general", "name": "팅구! 갑자기 일냈구...", "rep": "팅구", "twitter": null, "members": [{"name": "팅구", "twitter": null, "role": "leader"}], "cut": true, "nums": ["11"]}, {"id": "F12", "block": "F", "num": "12", "adult": false, "kind": "general", "name": "MSFW: 매직 SF 월드", "rep": "가날이", "twitter": null, "members": [{"name": "가날이", "twitter": null, "role": "leader"}, {"name": "스키로스", "twitter": null, "role": "member"}, {"name": "능비", "twitter": null, "role": "member"}, {"name": "백반", "twitter": null, "role": "member"}], "cut": true, "nums": ["12"]}, {"id": "F13", "block": "F", "num": "13", "adult": false, "kind": "general", "name": "반반치폰 무마니", "rep": "치폰", "twitter": null, "members": [{"name": "치폰", "twitter": null, "role": "leader"}, {"name": "MU", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "F14", "block": "F", "num": "14", "adult": false, "kind": "general", "name": "블로섬 드라이브 스루", "rep": "블로섬", "twitter": null, "members": [{"name": "블로섬", "twitter": null, "role": "leader"}], "cut": true, "nums": ["14"]}, {"id": "G01", "block": "G", "num": "01", "adult": false, "kind": "general", "name": "BLACKMOON", "rep": "HEART", "twitter": null, "members": [{"name": "HEART", "twitter": null, "role": "leader"}, {"name": "RYU", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "G02", "block": "G", "num": "02", "adult": false, "kind": "general", "name": "TEDDY FUR", "rep": "Teddy", "twitter": null, "members": [{"name": "Teddy", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "G03", "block": "G", "num": "03", "adult": false, "kind": "general", "name": "드림서커스", "rep": "트립즈", "twitter": null, "members": [{"name": "트립즈", "twitter": null, "role": "leader"}, {"name": "서방", "twitter": null, "role": "member"}], "cut": true, "nums": ["03"]}, {"id": "G04", "block": "G", "num": "04", "adult": false, "kind": "general", "name": "LUCHET-suit", "rep": "뻐꾹", "twitter": null, "members": [{"name": "뻐꾹", "twitter": null, "role": "leader"}], "cut": true, "nums": ["04"]}, {"id": "G05", "block": "G", "num": "05", "adult": false, "kind": "general", "name": "퍼:레이드 2026 필드트립 팝업스토어", "rep": "그니", "twitter": null, "members": [{"name": "그니", "twitter": null, "role": "leader"}, {"name": "퍼:레이드", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "G06", "block": "G", "num": "06", "adult": false, "kind": "general", "name": "펀즈이누 / 퍼리조아", "rep": "펀즈파누", "twitter": null, "members": [{"name": "펀즈파누", "twitter": null, "role": "leader"}, {"name": "F치킨", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "G07", "block": "G", "num": "07", "adult": false, "kind": "general", "name": "Kemostar", "rep": "세레스", "twitter": null, "members": [{"name": "세레스", "twitter": null, "role": "leader"}, {"name": "하볼", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "G08", "block": "G", "num": "08", "adult": false, "kind": "general", "name": "여우놀이", "rep": "고나", "twitter": null, "members": [{"name": "고나", "twitter": null, "role": "leader"}, {"name": "파라엘", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "G09", "block": "G", "num": "09", "adult": false, "kind": "general", "name": "[Web 발신] 외노자 복귀 날짜 안내...", "rep": "야행성", "twitter": null, "members": [{"name": "야행성", "twitter": null, "role": "leader"}, {"name": "말랑곰", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "G10", "block": "G", "num": "10", "adult": false, "kind": "general", "name": "붕어빵 가게", "rep": "설피", "twitter": null, "members": [{"name": "설피", "twitter": null, "role": "leader"}, {"name": "이즈", "twitter": null, "role": "member"}, {"name": "홍설넴", "twitter": null, "role": "member"}, {"name": "Dindin(딘딘)", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "G11", "block": "G", "num": "11", "adult": false, "kind": "general", "name": "보들보들바보들", "rep": "나비", "twitter": null, "members": [{"name": "나비", "twitter": null, "role": "leader"}, {"name": "루이", "twitter": null, "role": "member"}], "cut": true, "nums": ["11"]}, {"id": "G12", "block": "G", "num": "12", "adult": false, "kind": "general", "name": "냥피아 패밀리", "rep": "오리", "twitter": null, "members": [{"name": "오리", "twitter": null, "role": "leader"}, {"name": "냥타냥", "twitter": null, "role": "member"}], "cut": true, "nums": ["12"]}, {"id": "G13", "block": "G", "num": "13", "adult": false, "kind": "general", "name": "주문하신 털뭉치 나왔습니다!", "rep": "민시", "twitter": null, "members": [{"name": "민시", "twitter": null, "role": "leader"}, {"name": "레쿠", "twitter": null, "role": "member"}, {"name": "우뮤", "twitter": null, "role": "member"}, {"name": "냐옹이", "twitter": null, "role": "member"}], "cut": true, "nums": ["13"]}, {"id": "H01", "block": "H", "num": "01", "adult": false, "kind": "large", "name": "BAD PAW CO.", "rep": "해견", "twitter": null, "members": [{"name": "해견", "twitter": null, "role": "leader"}], "cut": true, "nums": ["01"]}, {"id": "H02", "block": "H", "num": "02", "adult": false, "kind": "large", "name": "FURRIVERSE", "rep": "드펜", "twitter": null, "members": [{"name": "드펜", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "H03", "block": "H", "num": "03", "adult": false, "kind": "large", "name": "즈:세이지/T:SAGE", "rep": "즈세", "twitter": null, "members": [{"name": "즈세", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "H04", "block": "H", "num": "04", "adult": false, "kind": "large", "name": "Fluffy", "rep": "단양", "twitter": null, "members": [{"name": "단양", "twitter": null, "role": "leader"}, {"name": "앨리스", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "H05", "block": "H", "num": "05", "adult": false, "kind": "large", "name": "복슬책방", "rep": "아랑", "twitter": null, "members": [{"name": "아랑", "twitter": null, "role": "leader"}, {"name": "Ju_E", "twitter": null, "role": "member"}, {"name": "치에", "twitter": null, "role": "member"}, {"name": "시아상", "twitter": null, "role": "member"}, {"name": "37", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "H06", "block": "H", "num": "06", "adult": false, "kind": "large", "name": "퍼리문고&퍼트랙스", "rep": "쏘셰", "twitter": null, "members": [{"name": "쏘셰", "twitter": null, "role": "leader"}, {"name": "온", "twitter": null, "role": "member"}, {"name": "천산갑", "twitter": null, "role": "member"}, {"name": "몽복치", "twitter": null, "role": "member"}, {"name": "누떼", "twitter": null, "role": "member"}, {"name": "부숭", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "H07", "block": "H", "num": "07", "adult": false, "kind": "large", "name": "내가 쓰려고 만든 굿즈", "rep": "PHINY", "twitter": null, "members": [{"name": "PHINY", "twitter": null, "role": "leader"}, {"name": "BLAEDIC", "twitter": null, "role": "member"}, {"name": "호털", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "I01", "block": "I", "num": "01", "adult": true, "kind": "elder", "name": "김사과 인력사무소 -허락보단 용서가 빨랐어요-", "rep": "김사과", "twitter": null, "members": [{"name": "김사과", "twitter": null, "role": "leader"}, {"name": "바타오", "twitter": null, "role": "member"}, {"name": "꿀룡", "twitter": null, "role": "member"}, {"name": "민트", "twitter": null, "role": "member"}, {"name": "빵용", "twitter": null, "role": "member"}, {"name": "에인루프", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "I02", "block": "I", "num": "02", "adult": true, "kind": "elder", "name": "캄박스", "rep": "캄보", "twitter": null, "members": [{"name": "캄보", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "I03", "block": "I", "num": "03", "adult": true, "kind": "elder", "name": "YAMANGA", "rep": "Yain", "twitter": null, "members": [{"name": "Yain", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "I04", "block": "I", "num": "04", "adult": true, "kind": "elder", "name": "애옹과 털뭉치 with.にゃんこね", "rep": "HiGaTsu Ryu", "twitter": null, "members": [{"name": "HiGaTsu Ryu", "twitter": null, "role": "leader"}, {"name": "ro（にゃんこね)", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "I05", "block": "I", "num": "05", "adult": true, "kind": "elder", "name": "칠리퍼리", "rep": "도지", "twitter": null, "members": [{"name": "도지", "twitter": null, "role": "leader"}, {"name": "힛붐", "twitter": null, "role": "member"}, {"name": "서비나", "twitter": null, "role": "member"}, {"name": "메리웨더", "twitter": null, "role": "member"}, {"name": "롤리팝콘", "twitter": null, "role": "member"}, {"name": "RTR", "twitter": null, "role": "member"}, {"name": "소피아", "twitter": null, "role": "member"}, {"name": "헌트리스", "twitter": null, "role": "member"}, {"name": "룡태", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "I06", "block": "I", "num": "06", "adult": true, "kind": "elder", "name": "크림파이 베이커리", "rep": "크림", "twitter": null, "members": [{"name": "크림", "twitter": null, "role": "leader"}], "cut": true, "nums": ["06"]}, {"id": "I07", "block": "I", "num": "07", "adult": true, "kind": "elder", "name": "카티아 무한증식공장", "rep": "김꾸룩", "twitter": null, "members": [{"name": "김꾸룩", "twitter": null, "role": "leader"}], "cut": true, "nums": ["07"]}, {"id": "I08", "block": "I", "num": "08", "adult": true, "kind": "elder", "name": "우리 부스 정시퇴근 합니다", "rep": "호야", "twitter": null, "members": [{"name": "호야", "twitter": null, "role": "leader"}, {"name": "한라봉", "twitter": null, "role": "member"}, {"name": "룡태", "twitter": null, "role": "member"}, {"name": "감토", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "I09", "block": "I", "num": "09", "adult": true, "kind": "elder", "name": "심부름", "rep": "작은별", "twitter": null, "members": [{"name": "작은별", "twitter": null, "role": "leader"}], "cut": true, "nums": ["09"]}, {"id": "I10", "block": "I", "num": "10", "adult": true, "kind": "elder", "name": "구피 시네마", "rep": "구들", "twitter": null, "members": [{"name": "구들", "twitter": null, "role": "leader"}, {"name": "리코더방문판매원", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "J01", "block": "J", "num": "01", "adult": true, "kind": "elder", "name": "퍼리문고&퍼트랙스", "rep": "쏘셰", "twitter": null, "members": [{"name": "쏘셰", "twitter": null, "role": "leader"}, {"name": "하소", "twitter": null, "role": "member"}, {"name": "앨랠래", "twitter": null, "role": "member"}, {"name": "돈돈", "twitter": null, "role": "member"}, {"name": "부들", "twitter": null, "role": "member"}, {"name": "몽복치", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "J02", "block": "J", "num": "02", "adult": true, "kind": "elder", "name": "케모 스파랜드", "rep": "KOKOBALL", "twitter": null, "members": [{"name": "KOKOBALL", "twitter": null, "role": "leader"}, {"name": "MIN", "twitter": null, "role": "member"}], "cut": true, "nums": ["02"]}, {"id": "J03", "block": "J", "num": "03", "adult": true, "kind": "elder", "name": "Furscord : 무엇이든 보여주겠습니다", "rep": "페러", "twitter": null, "members": [{"name": "페러", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "J04", "block": "J", "num": "04", "adult": true, "kind": "elder", "name": "퍼렁개 쇼캐 제작소", "rep": "퍼렁개", "twitter": null, "members": [{"name": "퍼렁개", "twitter": null, "role": "leader"}, {"name": "소래", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "J05", "block": "J", "num": "05", "adult": true, "kind": "elder", "name": "다 합쳐서 37cm", "rep": "엔아찌", "twitter": null, "members": [{"name": "엔아찌", "twitter": null, "role": "leader"}, {"name": "암리스", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "J06", "block": "J", "num": "06", "adult": true, "kind": "elder", "name": "책에 싸서 드셔보세요", "rep": "과자밀크sy", "twitter": null, "members": [{"name": "과자밀크sy", "twitter": null, "role": "leader"}, {"name": "하랑", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "J07", "block": "J", "num": "07", "adult": true, "kind": "elder", "name": "떠돌이 용사와 소심한 음유시인", "rep": "유파", "twitter": null, "members": [{"name": "유파", "twitter": null, "role": "leader"}, {"name": "스바루", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "J08", "block": "J", "num": "08", "adult": true, "kind": "elder", "name": "파란딱지", "rep": "YUIO", "twitter": null, "members": [{"name": "YUIO", "twitter": null, "role": "leader"}, {"name": "파송", "twitter": null, "role": "member"}, {"name": "나츠", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "J09", "block": "J", "num": "09", "adult": true, "kind": "elder", "name": "노란딱지", "rep": "sum", "twitter": null, "members": [{"name": "sum", "twitter": null, "role": "leader"}, {"name": "하누보", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "K01", "block": "K", "num": "01", "adult": true, "kind": "elder", "name": "빌폭스맛간장계란밥", "rep": "UZA", "twitter": null, "members": [{"name": "UZA", "twitter": null, "role": "leader"}, {"name": "ホキ호끼", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "K02", "block": "K", "num": "02", "adult": true, "kind": "elder", "name": "스튜디오 엘레지", "rep": "큰뿔양", "twitter": null, "members": [{"name": "큰뿔양", "twitter": null, "role": "leader"}, {"name": "Takanuri", "twitter": null, "role": "member"}], "cut": true, "nums": ["02"]}, {"id": "K03", "block": "K", "num": "03", "adult": true, "kind": "elder", "name": "랏딜구함 님만오면 ㄱ", "rep": "RANN", "twitter": null, "members": [{"name": "RANN", "twitter": null, "role": "leader"}], "cut": true, "nums": ["03"]}, {"id": "K04", "block": "K", "num": "04", "adult": true, "kind": "elder", "name": "돈 워리 BE 햍비", "rep": "비화", "twitter": null, "members": [{"name": "비화", "twitter": null, "role": "leader"}, {"name": "해태", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "K05", "block": "K", "num": "05", "adult": true, "kind": "elder", "name": "슈퍼래빗 프로덕션", "rep": "HolySpirit", "twitter": null, "members": [{"name": "HolySpirit", "twitter": null, "role": "leader"}, {"name": "베오", "twitter": null, "role": "member"}], "cut": true, "nums": ["05"]}, {"id": "K06", "block": "K", "num": "06", "adult": true, "kind": "elder", "name": "갓겜탐험대5", "rep": "QP", "twitter": null, "members": [{"name": "QP", "twitter": null, "role": "leader"}], "cut": true, "nums": ["06"]}, {"id": "K07", "block": "K", "num": "07", "adult": true, "kind": "elder", "name": "이 퀘스트, 전연령 아니었나요?!", "rep": "다비", "twitter": null, "members": [{"name": "다비", "twitter": null, "role": "leader"}, {"name": "죵죵", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "K08", "block": "K", "num": "08", "adult": true, "kind": "elder", "name": "마요김개동", "rep": "마요벌레", "twitter": null, "members": [{"name": "마요벌레", "twitter": null, "role": "leader"}, {"name": "KIMDOG", "twitter": null, "role": "member"}], "cut": true, "nums": ["08"]}, {"id": "K09", "block": "K", "num": "09", "adult": true, "kind": "elder", "name": "염소야, 그만 야해!", "rep": "날랜돌이", "twitter": null, "members": [{"name": "날랜돌이", "twitter": null, "role": "leader"}, {"name": "도로롱", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "K10", "block": "K", "num": "10", "adult": true, "kind": "elder", "name": "불법강아지와 불법참치", "rep": "날랜돌이", "twitter": null, "members": [{"name": "날랜돌이", "twitter": null, "role": "leader"}, {"name": "작은개", "twitter": null, "role": "member"}], "cut": true, "nums": ["10"]}, {"id": "K11", "block": "K", "num": "11", "adult": true, "kind": "elder", "name": "치타굴", "rep": "PAPAYA", "twitter": null, "members": [{"name": "PAPAYA", "twitter": null, "role": "leader"}, {"name": "Aguila", "twitter": null, "role": "member"}], "cut": true, "nums": ["11"]}, {"id": "K12", "block": "K", "num": "12", "adult": true, "kind": "elder", "name": "수색소년", "rep": "SNACK", "twitter": null, "members": [{"name": "SNACK", "twitter": null, "role": "leader"}], "cut": true, "nums": ["12"]}, {"id": "M01", "block": "M", "num": "01", "adult": true, "kind": "elder", "name": "호떡파이", "rep": "JECK", "twitter": null, "members": [{"name": "JECK", "twitter": null, "role": "leader"}, {"name": "엔비", "twitter": null, "role": "member"}], "cut": true, "nums": ["01"]}, {"id": "M02", "block": "M", "num": "02", "adult": true, "kind": "elder", "name": "털감자! 순애!", "rep": "로글로", "twitter": null, "members": [{"name": "로글로", "twitter": null, "role": "leader"}], "cut": true, "nums": ["02"]}, {"id": "M03", "block": "M", "num": "03", "adult": true, "kind": "elder", "name": "TCHO IND.", "rep": "Tcho", "twitter": null, "members": [{"name": "Tcho", "twitter": null, "role": "leader"}, {"name": "누비", "twitter": null, "role": "member"}], "cut": true, "nums": ["03"]}, {"id": "M04", "block": "M", "num": "04", "adult": true, "kind": "elder", "name": "아쿠파라", "rep": "아차쿠라", "twitter": null, "members": [{"name": "아차쿠라", "twitter": null, "role": "leader"}, {"name": "카퍼", "twitter": null, "role": "member"}], "cut": true, "nums": ["04"]}, {"id": "M05", "block": "M", "num": "05", "adult": true, "kind": "elder", "name": "필트오버의 밤", "rep": "orangetaming", "twitter": null, "members": [{"name": "orangetaming", "twitter": null, "role": "leader"}], "cut": true, "nums": ["05"]}, {"id": "M06", "block": "M", "num": "06", "adult": true, "kind": "elder", "name": "MALCOM AND FUDDY", "rep": "퍼디", "twitter": null, "members": [{"name": "퍼디", "twitter": null, "role": "leader"}, {"name": "말콤", "twitter": null, "role": "member"}], "cut": true, "nums": ["06"]}, {"id": "M07", "block": "M", "num": "07", "adult": true, "kind": "elder", "name": "호로록", "rep": "Horung", "twitter": null, "members": [{"name": "Horung", "twitter": null, "role": "leader"}, {"name": "현록", "twitter": null, "role": "member"}, {"name": "청교", "twitter": null, "role": "member"}], "cut": true, "nums": ["07"]}, {"id": "M08", "block": "M", "num": "08", "adult": true, "kind": "elder", "name": "보즈야 연구회", "rep": "너울바다", "twitter": null, "members": [{"name": "너울바다", "twitter": null, "role": "leader"}], "cut": true, "nums": ["08"]}, {"id": "M09", "block": "M", "num": "09", "adult": true, "kind": "elder", "name": "bara봐라!!", "rep": "개잉여", "twitter": null, "members": [{"name": "개잉여", "twitter": null, "role": "leader"}, {"name": "레오", "twitter": null, "role": "member"}], "cut": true, "nums": ["09"]}, {"id": "M10", "block": "M", "num": "10", "adult": true, "kind": "elder", "name": "HONEYCOMB", "rep": "wasp", "twitter": null, "members": [{"name": "wasp", "twitter": null, "role": "leader"}], "cut": true, "nums": ["10"]}, {"id": "M11", "block": "M", "num": "11", "adult": true, "kind": "elder", "name": "퍼리의 연인", "rep": "로그", "twitter": null, "members": [{"name": "로그", "twitter": null, "role": "leader"}, {"name": "青", "twitter": null, "role": "member"}, {"name": "Rang", "twitter": null, "role": "member"}], "cut": true, "nums": ["11"]}];
 
 // 부스 번호가 바뀐 부스: 예전 번호 새 번호 (관리 화면 admin.html 도 이 줄을 그대로 읽음, 한 줄로 유지)
 // 예전 번호로 저장된 메모·방문 상태·예산·쓴 돈·우선순위·선입금과 반영된 상품 글을 새 번호로 옮겨 보여줌
@@ -2421,6 +2442,8 @@ const BOOTH_ID_RENAMES = {"A14": "C29", "A15": "C30"};
 const ALL_ROWS = [...new Set(BOOTHS.map(b => b.block))].sort();
 
 const BOOTH_IDS = new Set(BOOTHS.map(b => b.id));
+// 하울수프 27 공식 리스트에는 X 아이디가 없음: 아무 부스에도 아이디가 없으면 "X 계정 없음" 주황 점을 모든 카드에 찍지 않음 (2026-12-23)
+const ANY_BOOTH_TWITTER = BOOTHS.some(b => b.twitter);
 const byRow = {};
 ALL_ROWS.forEach(r => byRow[r] = []);
 BOOTHS.forEach(b => { if(byRow[b.block]) byRow[b.block].push(b); });
@@ -2566,9 +2589,9 @@ function boothMatchesQuery(b, query){
     );
 }
 
-// 부스가 있는 홀 이름(문구 키). C구역은 주성홀, A·B구역은 그랜드볼룸
+// 부스가 있는 구역 이름(문구 키). 하울수프 27: 엘더스페이스 / 일반 구역 (2026-12-23)
 function boothHallKey(booth){
-  return booth.block === "C" ? "mapHallJusung" : "mapHallGrand";
+  return booth.adult ? "mapZoneElder" : "mapZoneGen";
 }
 
 // "내 부스": 메모·방문 상태·우선순위·예산·쓴 돈·선입금 중 하나라도 적어 둔 부스
@@ -2869,12 +2892,20 @@ const I18N = {
     preorderPostTag: "선입금 글",
     boothInfoTag: "부스 인포",
     mapBtn: "배치도",
-    mapHint: "부스를 눌러서 메모/부스 정보를 확인하세요 (공식 일요일 부스 안내 기준)",
+    mapHint: "부스를 눌러서 메모/부스 정보를 확인하세요 (하울수프 공식 내부도 기준)",
     mapTitle: "하울수프 27 부스 배치도",
     mapHallJusung: "주성홀",
     mapHallGrand: "그랜드볼룸",
     mapStage: "무대",
     mapZoneAll: "전체",
+    mapZoneGen: "일반 구역",
+    mapZoneElder: "엘더스페이스",
+    mapRowName: "{row}열",
+    mapEntrance: "출입구",
+    mapHeadless: "헤드리스존",
+    mapRoomWomen: "여자 탈의실",
+    mapRoomMen: "남자 탈의실",
+    mapCloakroom: "짐보관소",
     mapZoneA: "A구역",
     mapZoneB: "B구역",
     mapZoneC: "C구역",
@@ -3133,7 +3164,7 @@ const I18N = {
     syncSuccess: "동기화되었습니다.",
     syncFail: "동기화에 실패했습니다. 인터넷 연결을 확인해주세요.",
     membersMore: "{name} 외 {n}명",
-    adultTag: "",
+    adultTag: "18+",
     boothCutAlt: "{id} 부스컷",
     boothCutPending: "부스컷 준비 중",
     boothCutNotSubmitted: "부스컷 미제출",
@@ -3231,12 +3262,20 @@ const I18N = {
     preorderPostTag: "Pre-order post",
     boothInfoTag: "Booth info",
     mapBtn: "Map",
-    mapHint: "Click a booth to see notes/booth info (based on the official Sunday booth guide)",
+    mapHint: "Click a booth to see notes/booth info (based on the official Howl Soup floor plan)",
     mapTitle: "Howl Soup 27 booth map",
     mapHallJusung: "Jusung Hall",
     mapHallGrand: "Grand Ballroom",
     mapStage: "Stage",
     mapZoneAll: "All",
+    mapZoneGen: "General area",
+    mapZoneElder: "Elder Space",
+    mapRowName: "Row {row}",
+    mapEntrance: "Entrance",
+    mapHeadless: "Headless zone",
+    mapRoomWomen: "Women's changing room",
+    mapRoomMen: "Men's changing room",
+    mapCloakroom: "Cloakroom",
     mapZoneA: "Area A",
     mapZoneB: "Area B",
     mapZoneC: "Area C",
@@ -3495,7 +3534,7 @@ const I18N = {
     syncSuccess: "Synced successfully.",
     syncFail: "Sync failed. Please check your internet connection.",
     membersMore: "{name} +{n}",
-    adultTag: "",
+    adultTag: "18+",
     boothCutAlt: "{id} booth cut",
     boothCutPending: "Booth cut coming soon",
     boothCutNotSubmitted: "Booth cut not submitted",
@@ -3593,12 +3632,20 @@ const I18N = {
     preorderPostTag: "事前通販の投稿",
     boothInfoTag: "お品書き",
     mapBtn: "配置図",
-    mapHint: "ブースを押してメモ・ブース情報を確認してください（公式の日曜日ブース案内に基づく）",
+    mapHint: "ブースを押してメモ・ブース情報を確認してください（ハウルスープ公式の内部図に基づく）",
     mapTitle: "ハウルスープ27 ブース配置図",
     mapHallJusung: "ジュソンホール",
     mapHallGrand: "グランドボールルーム",
     mapStage: "ステージ",
     mapZoneAll: "全体",
+    mapZoneGen: "一般エリア",
+    mapZoneElder: "エルダースペース",
+    mapRowName: "{row}列",
+    mapEntrance: "入口",
+    mapHeadless: "ヘッドレスゾーン",
+    mapRoomWomen: "女性更衣室",
+    mapRoomMen: "男性更衣室",
+    mapCloakroom: "荷物預かり",
     mapZoneA: "Aエリア",
     mapZoneB: "Bエリア",
     mapZoneC: "Cエリア",
@@ -3857,7 +3904,7 @@ const I18N = {
     syncSuccess: "同期しました。",
     syncFail: "同期に失敗しました。インターネット接続をご確認ください。",
     membersMore: "{name} 他{n}名",
-    adultTag: "",
+    adultTag: "18+",
     boothCutAlt: "{id} ブースカット",
     boothCutPending: "ブースカット準備中",
     boothCutNotSubmitted: "ブースカット未提出",
@@ -5542,14 +5589,16 @@ function buildCardAvatar(booth){
   return avatarWrap;
 }
 
+// 하울수프 27 부스컷은 Furst Class(booth-cuts/A01.webp …)와 번호가 겹치므로 하위 폴더에 따로 둠 (2026-12-23)
+const BOOTH_CUT_DIR = "booth-cuts/howlsoup27";
 function boothCutUrl(booth){
-  return `booth-cuts/${booth.id}.webp`;
+  return `${BOOTH_CUT_DIR}/${booth.id}.webp`;
 }
 
 // 목록 카드용 작은 부스컷(가로 320px, 평균 약 22KB). tools/make_booth_thumbs.py 로 만듦 (2026-10-08).
 // 원본(평균 약 80KB)은 상세 창·크게 보기에서만 받음
 function boothThumbUrl(booth){
-  return `booth-cuts/thumbs/${booth.id}.webp`;
+  return `${BOOTH_CUT_DIR}/thumbs/${booth.id}.webp`;
 }
 
 function closeCutLightbox(){
@@ -5753,7 +5802,7 @@ function renderNav(){
   mapBtn.textContent = t("mapBtn");
   if(currentRow === "MAP") mapBtn.classList.add("active");
   mapBtn.addEventListener("click", () => goToRow("MAP"));
-  // tabNav.appendChild(mapBtn);   // 하울수프 27: 배치도 자료가 나올 때까지 숨김
+  tabNav.appendChild(mapBtn);   // 하울수프 27: 공식 내부도 공개(2026-12-23)로 다시 보임
 
   // 행사 안내는 2026-12-07부터 최상위 탭(sectionNav)으로 옮김
 
@@ -6977,7 +7026,7 @@ function renderGrid(){
     const card = document.createElement("div");
     const visitCls = getVisitStatus(booth.id) === "visited" ? " visit-visited" : "";
     const priorityCls = getPriority(booth.id) ? ` priority-${getPriority(booth.id)}` : "";
-    card.className = "booth" + (booth.twitter ? "" : " no-tw") + (getNote(booth.id) ? " has-note" : "") + visitCls + priorityCls;
+    card.className = "booth" + (booth.twitter || !ANY_BOOTH_TWITTER ? "" : " no-tw") + (getNote(booth.id) ? " has-note" : "") + visitCls + priorityCls;
     card.dataset.boothId = booth.id;
 
     const memoFlag = document.createElement("div");
@@ -7298,43 +7347,16 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
 });
 
 /* ---------- 배치도 ----------
-   공식 "일요일 부스 안내" 이미지(2026-10-04 사용자 제공, 2026-11-15 C29·C30 반영본으로 갱신)를 보고 SVG로 다시 그린 배치도.
-   왼쪽 주성홀(탈의실 + C구역), 오른쪽 그랜드볼룸(무대 + A구역 + B구역), 출입구는 분홍 화살표.
-   칸 좌표는 MAP_SLOTS 에 부스 번호(예: "A1")별로 적어두고, BOOTHS 의 nums 와 맞춰 부스를 찾음.
-   두 칸 부스(A11-12 등)는 칸이 붙어 있으면 한 도형으로 합치고, 떨어져 있으면(A37·A38) 칸마다 그림.
-   색은 모두 CSS 토큰(--map-*)이라 라이트/다크 테마를 따라감.
+   하울수프 27 공식 "내부도"(홈페이지 내부도/부스컷 페이지, 2026-12-23 공개, 2173x2637 이미지)를 보고 SVG로 다시 그린 배치도.
+   수원메쎄 2홀: 왼쪽 일반 구역(A~H열), 오른쪽 빨간 테두리 엘더스페이스(I·J·K·M열, 성인 부스, 따로 IN/OUT),
+   위쪽 헤드리스존, 아래 여자·남자 탈의실, 맨 아래 출입구.
+   칸 좌표(x, y, 너비, 높이)는 원본 이미지에서 부스 테두리를 자동으로 찾아 1/2 크기로 옮긴 값(좌표계 = 원본의 절반 크기).
+   키는 부스 번호("A17")이고, BOOTHS 의 block + nums 로 부스를 찾음. 색은 CSS 토큰(--map-*)이라 라이트/다크 테마를 따라감.
 ------------------------------------------------------------- */
-const MAP_W = 40, MAP_H = 32, MAP_STEP = 34;
 const MAP_SLOTS = (() => {
+  const raw = {A17:[52,100,52,25.5],A16:[52,129,52,25.5],A15:[52,184.5,52,25.5],A14:[52,213.5,52,54.5],A13:[52,271.5,52,25.5],A12:[52,327,52,25.5],A11:[52,356,52,25.5],A10:[52,385,52,25.5],A9:[52,440.5,52,26],A8:[52,469.5,52,26],A7:[52,498.5,52,26],A6:[52,527.5,52,26],A5:[52,583,52,26],A4:[52,612,52,26],A3:[52,641,52,55],A2:[52,699,52,26],A1:[52,754.5,52,78],B15:[151.5,155.5,51.5,25.5],B14:[151.5,184.5,51.5,25.5],B13:[151.5,213.5,51.5,25.5],B12:[151.5,242.5,51.5,54.5],B11:[151.5,300,51.5,26],B10:[151.5,415,51.5,25.5],B9:[151.5,444,51.5,25.5],B8:[151.5,473,51.5,25.5],B7:[151.5,502,51.5,25.5],B6:[151.5,531,51.5,25.5],B5:[151.5,645.5,51.5,25.5],B4:[151.5,674.5,51.5,25.5],B3:[151.5,703.5,51.5,54.5],B2:[151.5,761.5,51.5,25.5],B1:[151.5,790.5,51.5,25.5],C15:[215.5,155.5,51.5,54.5],C14:[215.5,213,51.5,26],C13:[215.5,242,51.5,26],C12:[215.5,299.5,51.5,26],C11:[215.5,415,51.5,26],C10:[215.5,444,51.5,25.5],C9:[215.5,473,51.5,25.5],C8:[215.5,502,51.5,25.5],C7:[215.5,531,51.5,25.5],C6:[215.5,645.5,51.5,26],C5:[215.5,674.5,51.5,26],C4:[215.5,703.5,51.5,26],C3:[215.5,732.5,51.5,26],C2:[215.5,761.5,51.5,25.5],C1:[215.5,790.5,51.5,25.5],D14:[314.5,155.5,52,25.5],D13:[314.5,184.5,52,25.5],D12:[314.5,213.5,52,25.5],D11:[314.5,242.5,52,25.5],D10:[314.5,271.5,52,25.5],D9:[314.5,300.5,52,25.5],D8:[314.5,415,52,54.5],D7:[314.5,473,52,25.5],D6:[314.5,502,52,54.5],D5:[314.5,645.5,52,25.5],D4:[314.5,674.5,52,25.5],D3:[314.5,703.5,52,25.5],D2:[314.5,732.5,52,54.5],D1:[314.5,790.5,52,25.5],E15:[378.5,155.5,52,25.5],E14:[378.5,184.5,52,25.5],E13:[378.5,213.5,52,25.5],E12:[378.5,242.5,52,25.5],E11:[378.5,271.5,52,54.5],E10:[378.5,414.5,52,26],E9:[378.5,443.5,52,26],E8:[378.5,472.5,52,26],E7:[378.5,501.5,52,26],E6:[378.5,530.5,52,26],E5:[378.5,645.5,52,25.5],E4:[378.5,674.5,52,25.5],E3:[378.5,703.5,52,54.5],E2:[378.5,761.5,52,25.5],E1:[378.5,790.5,52,25.5],F14:[478,155.5,52,25.5],F13:[478,184.5,52,25.5],F12:[478,213.5,52,54.5],F11:[478,271,52,26],F10:[478,300,52,26],F9:[478,415,52,25.5],F8:[478,444,51.5,54.5],F7:[478,501.5,52,26],F6:[478,530.5,52,26],F5:[478,645.5,52,25.5],F4:[478,674.5,52,25.5],F3:[478,703.5,52,25.5],F2:[478,732.5,52,26],F1:[478,761.5,52,54.5],G13:[542,155.5,51.5,54.5],G12:[542,213,52,26],G11:[542,242,52,26],G10:[542,271,51.5,55],G9:[542,414.5,52,26],G8:[542,443.5,52,26],G7:[542,472.5,52,26],G6:[542,501.5,52,26],G5:[542,530.5,52,26],G4:[542,645.5,52,25.5],G3:[542,674.5,52,25.5],G2:[542,703.5,51.5,83],G1:[542,790.5,52,25.5],I1:[659,328,52.5,85],I2:[659,416,52.5,26],I3:[659,445,52.5,26],I4:[659.5,496,51.5,55],I5:[659.5,554,51.5,55],I6:[659,630,52.5,26],I7:[659,659,52.5,26],I8:[659,688,52.5,26],I9:[659,717,52.5,26],I10:[659,746,52.5,26],J1:[758.5,355,52,85],J2:[758.5,443,52,26],J3:[758.5,472,52,26],J4:[758.5,500.5,52,26],J5:[758.5,621.5,52,26],J6:[758.5,650.5,52,26],J7:[758.5,700,52,26],J8:[758.5,729,52,55],J9:[758.5,787,52,26],K1:[822.5,355.5,52,26.5],K2:[822.5,384.5,52,26.5],K3:[822.5,413.5,52,26.5],K4:[822.5,443,52,26],K5:[822.5,472,52,26],K6:[822.5,500.5,52,26],K7:[822.5,621.5,52,26],K8:[822.5,650.5,52,26],K9:[822.5,700,52,26],K10:[822.5,729,52,26],K11:[822.5,758,52,26],K12:[822.5,787,52,26],M1:[918.5,419.5,52.5,26],M2:[918.5,448.5,52.5,26],M3:[918.5,477.5,52.5,26],M4:[918.5,506.5,52.5,26],M5:[918.5,587,52.5,26],M6:[918.5,616,52.5,26],M7:[918.5,645,52.5,26],M8:[918.5,674,52.5,26],M9:[918.5,746.5,52.5,26],M10:[918.5,775.5,52.5,26],M11:[918.5,804.5,52,55],H7:[136.5,887.5,78,52],H1:[136.5,942.5,78,52],H2:[218,942.5,78,52],H6:[408.5,887.5,78,52],H3:[408.5,942.5,78,52],H5:[490,887.5,77.5,52],H4:[490,942.5,77.5,52]};
   const slots = {};
-  // 세로 줄: 위아래 순서로 번호 목록을 받음
-  const col = (block, nums, x, y0, step = MAP_STEP, h = MAP_H, w = MAP_W) =>
-    nums.forEach((n, i) => { slots[block + n] = { block, x, y: y0 + i * step, w, h }; });
-  // 가로 줄: 왼쪽오른쪽 순서
-  const row = (block, nums, x0, y, w, step) =>
-    nums.forEach((n, i) => { slots[block + n] = { block, x: x0 + i * step, y, w, h: MAP_H }; });
-  const range = (a, b) => { const r = []; for(let i = a; a <= b ? i <= b : i >= b; i += a <= b ? 1 : -1) r.push(i); return r; };
-
-  // C구역(주성홀)
-  row("C", range(17, 24), 193, 462, MAP_W, 42);
-  col("C", range(16, 9), 146, 506);
-  col("C", range(25, 30), 534, 506);   // C29·C30(옛 A14·A15)은 2026-11-15 새 배치도 기준
-  row("C", range(8, 1), 193, 790, MAP_W, 42);
-  // A구역(그랜드볼룸 왼쪽)
-  col("A", range(1, 9), 832, 440);
-  // A14·A15 자리는 비어 있음(C29·C30으로 옮김). 칸은 지우고 A13~A10 위치는 그대로 둠
-  col("A", [18, 17, 16], 900, 440);
-  col("A", range(13, 10), 900, 440 + 5 * MAP_STEP);
-  col("A", range(19, 23), 1040, 440, 40, 36);
-  col("A", range(28, 24), 1082, 440, 40, 36);
-  col("A", range(29, 37), 1312, 440);
-  row("A", range(41, 38), 1020, 790, 80, 84);
-  // B구역(그랜드볼룸 오른쪽)
-  col("B", range(1, 9), 1414, 440);
-  col("B", range(34, 30), 1540, 440, 40, 36);
-  col("B", range(25, 29), 1582, 440, 40, 36);
-  col("B", range(24, 15), 1734, 440);
-  row("B", range(10, 14), 1470, 790, 52, 56);
+  Object.entries(raw).forEach(([key, [x, y, w, h]]) => { slots[key] = { block: key[0], x, y, w, h }; });
   return slots;
 })();
 
@@ -7355,11 +7377,14 @@ function mapHallLabel(text, cx, cy, cls){
 // 구역 필터: "ALL"(전체) / "A" / "B" / "C". 고른 구역만 크게 보이도록 SVG viewBox 를 그 구역으로 잘라냄. 새로고침해도 유지
 const MAP_ZONE_KEY = `${STORAGE_PREFIX}-map-zone`;
 const MAP_ZONE_VIEWBOX = {
-  ALL: "100 330 1720 533",   // 탈의실을 빼서(2026-11-21) 위쪽 빈 곳을 잘라냄
-  A: "690 330 705 533",   // 무대 + A구역
-  B: "1375 330 445 533",  // B구역
-  C: "100 365 560 498",   // 주성홀(C구역)
+  ALL: "10 6 1066 1150",      // 홀 전체 + 출입구
+  GEN: "30 40 590 980",       // 일반 구역(A~H열)
+  ELDER: "598 276 414 636",   // 엘더스페이스(I·J·K·M열)
 };
+// 부스가 속한 배치도 구역: 엘더스페이스(성인 부스) / 일반 구역
+function mapZoneOf(booth){
+  return booth.adult ? "ELDER" : "GEN";
+}
 let mapZone = "ALL";
 try { const z = localStorage.getItem(MAP_ZONE_KEY); if(z && MAP_ZONE_VIEWBOX[z]) mapZone = z; } catch {}
 
@@ -7398,31 +7423,32 @@ function setMapZone(zone){
 function buildMapSvg(){
   const L = key => escapeHtml(t(key));
   const vb = (MAP_ZONE_VIEWBOX[mapZone] || MAP_ZONE_VIEWBOX.ALL).split(" ").map(Number);
-  let s = `<svg class="venue-map${mapZone === "ALL" ? "" : " zoomed"}" viewBox="${vb.join(" ")}" role="group" aria-label="${L("mapTitle")}" xmlns="http://www.w3.org/2000/svg">` +
+  let s = `<svg class="venue-map${mapZone === "ALL" ? "" : " zoomed zone-" + mapZone.toLowerCase()}" viewBox="${vb.join(" ")}" role="group" aria-label="${L("mapTitle")}" xmlns="http://www.w3.org/2000/svg">` +
     `<defs><marker id="mapArrowHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse">` +
     `<path d="M1,1 L7,5 L1,9" class="map-arrow-head"/></marker>` +
     // 구역만 볼 때 viewBox 바깥(옆 구역)이 화면 여백으로 비쳐 보이지 않게 잘라냄
     `<clipPath id="mapClip"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}"/></clipPath></defs>` +
     `<g clip-path="url(#mapClip)">`;
 
-  // 주성홀: C구역, 오른쪽 벽에 출입구. 탈의실 칸은 2026-11-21 사용자 요청으로 뺌(부스와 상관없는 자리라 지도만 길어졌음)
-  s += `<path class="map-wall" d="M600,670 V400 H120 V848 H600 V780 H628 M628,670 H600"/>` +
-    `<rect class="map-zone zone-c" x="132" y="450" width="456" height="386" rx="16"/>` +
-    `<text class="map-zone-text zone-c" x="360" y="650">${L("mapZoneC")}</text>` +
-    mapDoorArrows(645, 725, true) +
-    mapHallLabel(t("mapHallJusung"), 360, 400, "dark");
-
-  // 그랜드볼룸: 위쪽 벽에 출입구 두 곳, 무대, A·B구역(사이 칸막이)
-  s += `<path class="map-wall" d="M960,355 V380 H680 V848 H1800 V380 H1760 V355 M1640,355 V380 H1080 V355"/>` +
-    mapDoorArrows(1020, 372, false) + mapDoorArrows(1700, 372, false) +
-    `<rect class="map-stage" x="700" y="440" width="94" height="320" rx="14"/>` +
-    `<text class="map-stage-text" x="747" y="602">${L("mapStage")}</text>` +
-    `<rect class="map-zone zone-a" x="815" y="420" width="555" height="416" rx="16"/>` +
-    `<line class="map-wall" x1="1385" y1="420" x2="1385" y2="848"/>` +
-    `<rect class="map-zone zone-b" x="1400" y="420" width="388" height="416" rx="16"/>` +
-    `<text class="map-zone-text zone-a" x="1180" y="715">${L("mapZoneA")}</text>` +
-    `<text class="map-zone-text zone-b" x="1640" y="715">${L("mapZoneB")}</text>` +
-    mapHallLabel(t("mapHallGrand"), 1250, 380, "accent");
+  // 수원메쎄 2홀(공식 내부도 기준). 벽은 위쪽 오른편이 비스듬히 잘린 모양, 아래 벽 가운데에 출입구
+  s += `<path class="map-wall" d="M400,1142 H1058 V410 L675,28 H24 V1142 H320"/>` +
+    mapDoorArrows(360, 1142, false) +
+    `<text class="map-room-text" x="360" y="1100">${L("mapEntrance")}</text>` +
+    // 일반 구역 바닥(A~H열)
+    `<rect class="map-zone zone-gen" x="40" y="60" width="575" height="955" rx="16"/>` +
+    // 헤드리스존(초록 칸)
+    `<path class="map-room headless" d="M631,185 H777 L867,273 H631 Z"/>` +
+    `<text class="map-room-text headless" x="718" y="231">${L("mapHeadless")}</text>` +
+    // 엘더스페이스: 빨간 테두리, 왼쪽 벽 위 IN / 아래 OUT
+    `<path class="map-zone zone-elder" d="M631,282 H872 L998,407 V898 H631 Z"/>` +
+    `<text class="map-zone-text zone-elder" x="815" y="575">${L("mapZoneElder")}</text>` +
+    `<text class="map-io-text" x="612" y="309">IN</text><text class="map-io-text" x="652" y="871">OUT</text>` +
+    // 탈의실·짐 보관소
+    `<rect class="map-room" x="631" y="908" width="178" height="137"/>` +
+    `<text class="map-room-text" x="720" y="977">${L("mapRoomWomen")}</text>` +
+    `<rect class="map-room" x="818" y="908" width="179" height="187"/>` +
+    `<text class="map-room-text" x="907" y="1001">${L("mapRoomMen")}</text>` +
+    `<text class="map-room-text small vertical" x="1029" y="1030">${L("mapCloakroom")}</text>`;
 
   // 부스 칸: 부스 번호("A1")별 칸을 부스 단위로 묶음
   const used = new Set();
@@ -7437,7 +7463,7 @@ function buildMapSvg(){
     const level = getPriority(booth.id);
     const pre = getPreorder(booth.id);
     // 선입금 보기에서는 방문 예정/완료와 같은 노랑·초록을 선입금 수령 전/완료에 쓰고, 선입금이 없는 부스는 흐리게
-    const cls = "map-booth zone-" + booth.block.toLowerCase() + (mapMode === "preorder"
+    const cls = "map-booth zone-" + (booth.adult ? "elder" : "gen") + (mapMode === "preorder"
       ? (pre ? (isPreorderReceived(booth.id) ? " visit-visited" : " visit-planned") : " dim")
       : (getNote(booth.id) ? " has-note" : "") +
         (status === "planned" ? " visit-planned" : status === "visited" ? " visit-visited" : "") +
@@ -7510,7 +7536,7 @@ function renderMapView(){
 
   const zoneFilter = document.createElement("div");
   zoneFilter.className = "visit-filter map-zone-filter";
-  [["ALL", "mapZoneAll"], ["A", "mapZoneA"], ["B", "mapZoneB"], ["C", "mapZoneC"]].forEach(([zone, key]) => {
+  [["ALL", "mapZoneAll"], ["GEN", "mapZoneGen"], ["ELDER", "mapZoneElder"]].forEach(([zone, key]) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = t(key);
@@ -7556,7 +7582,7 @@ function renderMapView(){
     const note = document.createElement("div");
     note.className = "map-locate-note";
     note.innerHTML = `<span><strong>[${escapeHtml(locBooth.id)}] ${escapeHtml(locBooth.name)}</strong> · ` +
-      `${escapeHtml(t(boothHallKey(locBooth)))} ${escapeHtml(t("mapZone" + locBooth.block))}</span>`;
+      `${escapeHtml(t(boothHallKey(locBooth)))} ${escapeHtml(t("mapRowName", { row: locBooth.block }))}</span>`;
     const openBtn = document.createElement("button");
     openBtn.type = "button";
     openBtn.textContent = t("mapLocateOpen");
@@ -7572,7 +7598,7 @@ function renderMapView(){
   }
   // 검색 중인데 찾은 부스 일부가 지금 보는 구역 밖에 있으면 알려줌
   if(currentQuery && mapZone !== "ALL"){
-    const outside = BOOTHS.filter(b => b.block !== mapZone && boothMatchesQuery(b, currentQuery)).length;
+    const outside = BOOTHS.filter(b => mapZoneOf(b) !== mapZone && boothMatchesQuery(b, currentQuery)).length;
     if(outside){
       const note = document.createElement("div");
       note.className = "map-search-note";
@@ -7585,7 +7611,7 @@ function renderMapView(){
   if(activeMapPrio()){
     const levelName = t("priority" + mapPrio);
     const matched = BOOTHS.filter(b => getPriority(b.id) === mapPrio);
-    const outside = mapZone === "ALL" ? 0 : matched.filter(b => b.block !== mapZone).length;
+    const outside = mapZone === "ALL" ? 0 : matched.filter(b => mapZoneOf(b) !== mapZone).length;
     const note = document.createElement("div");
     note.className = "map-search-note";
     note.textContent = !matched.length ? t("mapPrioNone", { level: levelName })
@@ -7634,13 +7660,13 @@ function showBoothOnMap(boothId){
   if(!booth) return;
   closeModal();
   closeInlineDetail();
-  mapZone = MAP_ZONE_VIEWBOX[booth.block] ? booth.block : "ALL";
+  mapZone = mapZoneOf(booth);
   try { localStorage.setItem(MAP_ZONE_KEY, mapZone); } catch {}
   mapLocateId = boothId;
   goToRow("MAP");
   const cell = document.querySelector(`#mapGrid .map-booth[data-booth-id="${boothId}"]`);
   // 휴대폰처럼 배치도가 옆으로 밀리는 화면에서도 칸이 화면 가운데 오게
-  if(cell) setTimeout(() => cell.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }), 50);
+  if(cell) setTimeout(() => cell.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" }), 50);
 }
 
 function clearMapLocate(){
@@ -7943,7 +7969,7 @@ function buildMapLocateBtn(booth){
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "map-locate-btn";
-  btn.textContent = t("mapLocateBtn", { hall: t(boothHallKey(booth)), zone: t("mapZone" + booth.block) });
+  btn.textContent = t("mapLocateBtn", { hall: t(boothHallKey(booth)), zone: t("mapRowName", { row: booth.block }) });
   // 배치도에 아직 칸이 없는 부스(번호가 바뀌어 배치도 갱신 전인 C29·C30 등)는 버튼을 숨김 (2026-11-12)
   if(!(booth.nums || [booth.num]).some(n => MAP_SLOTS[booth.block + parseInt(n, 10)])) btn.style.display = "none";
   btn.addEventListener("click", (e) => {
