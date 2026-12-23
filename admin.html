@@ -224,6 +224,7 @@
 
   <div class="tabs" id="tabs">
     <button type="button" data-tab="pending" class="active">대기</button>
+    <button type="button" data-tab="auto">자동 반영</button>
     <button type="button" data-tab="approved">반영됨</button>
     <button type="button" data-tab="excluded">제외됨</button>
     <button type="button" data-tab="preorder">선입금 정보</button>
@@ -837,9 +838,27 @@ function pendingRows(){
   const { list, approvedKey, excludedKey } = modeInfo();
   return list.filter(c => !decisions[approvedKey][c.id] && !decisions[excludedKey][c.id]);
 }
+/* 자동 반영 탭 (2026-12-23 사용자 요청): 수집기가 바로 올린 글(approved.{id}.auto) 중 아직 확인하지 않은 글만 최신순으로 모아,
+   "확인"(approved.{id}.autoChecked = true, 사이트에는 그대로)이나 "내리기"(제외)로 한 번에 훑어보게 함 */
+function autoRows(){
+  const byId = new Map(candidates.map(c => [c.id, c]));
+  return Object.keys(decisions.approved)
+    .filter(id => (decisions.approved[id] || {}).auto && !decisions.approved[id].autoChecked)
+    .sort(newestFirst)
+    .map(id => byId.get(id) || { id, handle: decisions.approved[id].handle || "", booths: [decisions.approved[id].booth].filter(Boolean),
+                                  reasons: ["자동 반영"], created: "", sensitive: !!decisions.approved[id].sensitive });
+}
+function markAutoChecked(ids){
+  const patch = {};
+  ids.forEach(id => { patch[id] = { autoChecked: true }; });
+  return writeDecision({ approved: patch }).then(() => {
+    ids.forEach(id => { if(decisions.approved[id]) decisions.approved[id].autoChecked = true; });
+  });
+}
 function rowsForTab(){
   const { list, approvedKey, excludedKey } = modeInfo();
   if(currentTab === "pending") return pendingRows();
+  if(currentTab === "auto") return autoRows();
   const byId = new Map(list.map(c => [c.id, c]));
   const ids = Object.keys(currentTab === "approved" ? decisions[approvedKey] : decisions[excludedKey]).sort(newestFirst);
   return ids.map(id => {
@@ -855,6 +874,7 @@ function render(){
   const { approvedKey, excludedKey } = modeInfo();
   const labels = {
     pending: `대기 ${pendingRows().length}`,
+    auto: `자동 반영 확인 ${currentMode === "official" ? 0 : autoRows().length}`,
     approved: `반영됨 ${Object.keys(decisions[approvedKey]).length}`,
     excluded: `제외됨 ${Object.keys(decisions[excludedKey]).length}`,
     preorder: (() => {
@@ -863,11 +883,12 @@ function render(){
       return `선입금 정보 ${rows.filter(c => decisions.approved[c.id].preorder).length}` + (todo ? ` · 확인 필요 ${todo}` : "");
     })(),
   };
-  if(currentMode === "official" && currentTab === "preorder") currentTab = "pending";
+  if(currentMode === "official" && (currentTab === "preorder" || currentTab === "auto")) currentTab = "pending";
   document.querySelectorAll("#tabs button[data-tab]").forEach(btn => {
     btn.textContent = labels[btn.dataset.tab];
     btn.classList.toggle("active", btn.dataset.tab === currentTab);
     if(btn.dataset.tab === "preorder") btn.hidden = currentMode === "official";
+    if(btn.dataset.tab === "auto") btn.hidden = currentMode === "official" || !EV.auto;
   });
   document.querySelectorAll("#modes button[data-mode]").forEach(btn => {
     btn.classList.toggle("active", !healthView && btn.dataset.mode === currentMode);
@@ -913,8 +934,26 @@ function render(){
     return;
   }
   const rows = rowsForTab();
+  if(currentTab === "auto"){
+    const desc = document.createElement("div");
+    desc.className = "sub";
+    desc.textContent = "수집기가 사이트에 바로 올린 글 중 아직 확인하지 않은 글입니다(최신순). 괜찮으면 \"확인\"(사이트에 그대로 남고 이 탭에서만 빠짐), 부스 글이 아니면 \"내리기\"를 누르세요. 다 봤으면 맨 위 \"모두 확인\"으로 한 번에 넘길 수 있어요.";
+    list.appendChild(desc);
+    if(rows.length){
+      const all = document.createElement("button");
+      all.type = "button";
+      all.className = "ok";
+      all.style.margin = "4px 0 8px";
+      all.textContent = `이 탭 글 ${rows.length}개 모두 확인`;
+      all.addEventListener("click", () => {
+        all.disabled = true;
+        markAutoChecked(rows.map(c => c.id)).then(render).catch(err => { all.disabled = false; alert(err.message || String(err)); });
+      });
+      list.appendChild(all);
+    }
+  }
   if(!rows.length){
-    list.innerHTML = `<div class="empty">${currentTab === "pending" ? "확인할 후보가 없습니다." : "아직 없습니다."}</div>`;
+    list.insertAdjacentHTML("beforeend", `<div class="empty">${currentTab === "pending" ? "확인할 후보가 없습니다." : currentTab === "auto" ? "확인할 자동 반영 글이 없습니다." : "아직 없습니다."}</div>`);
     return;
   }
   rows.forEach(c => list.appendChild(buildPost(c)));
@@ -1170,7 +1209,15 @@ function buildPost(c){
     if(pinLabel) actions.appendChild(pinLabel);
   } else {
     // 자동 반영하는 행사(하울수프 27)는 부스 글이 아닌 글을 반영됨 탭에서 바로 내림(제외됨 탭으로 감). 2026-12-23
-    if(!official && currentTab === "approved" && EV.auto && decisions.approved[c.id]){
+    if(!official && currentTab === "auto" && decisions.approved[c.id]){
+      const check = document.createElement("button");
+      check.className = "ok";
+      check.textContent = "확인";
+      check.title = "사이트에 그대로 두고 이 탭에서만 뺍니다.";
+      check.addEventListener("click", () => run(() => markAutoChecked([c.id])));
+      actions.appendChild(check);
+    }
+    if(!official && (currentTab === "approved" || currentTab === "auto") && EV.auto && decisions.approved[c.id]){
       const down = document.createElement("button");
       down.className = "danger";
       down.textContent = "내리기";
