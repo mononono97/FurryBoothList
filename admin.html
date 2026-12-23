@@ -19,10 +19,10 @@
 <title>X 글 관리</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <script>
-  // 사이트와 같은 테마 설정(furstclass-theme)을 따름
+  // 사이트와 같은 테마 설정(howlsoup27-theme)을 따름
   (function(){
     var saved = null;
-    try { saved = localStorage.getItem("furstclass-theme"); } catch (e) {}
+    try { saved = localStorage.getItem("howlsoup27-theme"); } catch (e) {}
     var dark = saved === "dark" || (saved !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   })();
@@ -104,10 +104,10 @@
     background:var(--ok); color:#fff; font-size:11.5px; font-weight:700;
   }
   .booth-card .thumb{
-    width:100%; aspect-ratio:3/4; margin:0 auto 8px; border-radius:10px; overflow:hidden; background:var(--chip-bg);
+    width:100%; aspect-ratio:3/2; /* 하울수프 27 부스컷은 가로형 3:2 */ margin:0 auto 8px; border-radius:10px; overflow:hidden; background:var(--chip-bg);
     display:flex; align-items:center; justify-content:center;
   }
-  .booth-card .thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .booth-card .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
   .booth-card .thumb .fallback{ font-size:28px; font-weight:700; color:var(--muted); }
   .booth-card .name{ font-weight:700; font-size:13px; word-break:keep-all; overflow-wrap:anywhere; }
   .booth-card .rep{ color:var(--muted); font-size:11.5px; word-break:keep-all; overflow-wrap:anywhere; }
@@ -172,7 +172,6 @@
 <body>
 <main>
   <h1>X 글 관리 <span id="eventLabel" style="font-size:0.7em; color:var(--muted);"></span></h1>
-  <div class="tabs" id="eventTabs" style="margin:8px 0 6px;"></div>
   <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 FxTwitter 에서 받아 보여주며, 이 화면에서는 성인(민감한) 글도 본문·이미지를 그대로 보여 줍니다. 본문·이미지는 서버에 저장하지 않습니다.</div>
 
   <div class="panel">
@@ -187,7 +186,7 @@
       <div style="margin-top:6px;">
         Firebase 콘솔 → Firestore Database → 규칙에서, 기존 <code>match /databases/{database}/documents { ... }</code> 안에
         아래 블록을 추가하고 게시하세요. UID는 로그인하면 위에 표시됩니다.
-        사이트는 행사별 반영 목록(Furst Class <code>main</code>, 하울수프 27 <code>howlsoup27</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
+        사이트는 반영 목록(하울수프 27 <code>howlsoup27</code>, 지난 행사 Furst Class <code>main</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
         <pre id="rulesText"></pre>
         <button type="button" id="copyRulesBtn">규칙 복사</button>
       </div>
@@ -242,9 +241,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 /* ---------- 상품 글·행사 안내 글 관리 화면 ----------
-   후보: GitHub Actions(tools/collect_booth_posts.py)가 x-post-feed 브랜치에 쌓는 candidates.json
-     posts:    부스장·부스원 계정의 상품 글 후보 + RT 계정(@furstclassrt)이 리트윗한 글   official: 공식 계정(@FURSTCLASS_KR)의 글 후보
-   결정: Firestore boothPosts/main 문서
+   후보: GitHub Actions(tools/collect_booth_posts.py --event=howlsoup27)가 x-post-feed 브랜치에 쌓는 candidates-howlsoup27.json
+     posts:    부스장·부스원 계정의 상품 글 후보 + RT 계정(@HowlSoup_RT)이 리트윗한 글
+   결정: Firestore boothPosts/howlsoup27 문서
      approved: { 글id: { booth: "A02", handle: "아이디", at: ISO 시각, sensitive } }  ← 사이트가 부스 상세에 표시
      excluded: { 글id: true }                                                      ← 상품 글 대기 목록에서 숨김
      official: { 글id: { handle, at } }                                            ← 사이트가 행사 안내 탭에 표시
@@ -252,7 +251,6 @@
    X 약관에 맞추려고 글 본문·이미지는 후보 파일에도 Firestore 에도 저장하지 않고, 화면에는 X 공식 임베드로만 보여줌 (2026-10-05).
    쓰기 권한은 Firestore 규칙에서 운영자 UID 에게만 줌(이 화면 위쪽 "반영 권한 설정 방법").
 ------------------------------------------ */
-const CANDIDATES_URL = "https://raw.githubusercontent.com/mononono97/FurryBoothList/x-post-feed/candidates.json";
 const firebaseConfig = {
   apiKey: "AIzaSyAoTXtmEeze9iOAEJOPAKp97H-xn5hyH6w",
   authDomain: "boothlist-4589c.firebaseapp.com",
@@ -270,39 +268,25 @@ if(!window.firebase){
 }
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-/* 행사별로 반영 기록을 따로 씀 (2026-12-15 사용자 요청: 하울수프 데이터를 Furst Class 와 완전히 분리).
-   주소 뒤 ?event=howlsoup27 이면 하울수프 27, 없으면 Furst Class. 위쪽 행사 버튼으로 바꿈.
+/* 하울수프 27 전용 (2026-12-24 사용자 요청: 관리 화면에서 Furst Class 를 빼고 하울수프를 메인으로).
+   예전에는 ?event= 로 Furst Class(boothPosts/main)와 하울수프 27을 오갔지만 이제 하울수프 27만 다룸.
+   Firestore boothPosts/main(Furst Class 반영 기록)은 지우지 않았고, Furst Class 페이지(index.html)는 그대로 읽음.
      doc:        Firestore boothPosts/<doc> (사이트도 같은 문서를 읽음)
      page:       부스 목록(BOOTHS 줄)을 읽어 올 사이트 파일
-     candidates: 수집기 후보 파일(x-post-feed 브랜치). 하울수프 27 은 candidates-howlsoup27.json (2026-12-23 수집 시작)
-     auto:       수집기가 부스가 정해진 후보를 바로 반영하는 행사(하울수프 27). 운영자는 반영됨 탭에서 부스 글이 아닌 것만 "내리기"
+     candidates: 수집기 후보 파일(x-post-feed 브랜치, 2026-12-23 수집 시작)
+     cutDir:     부스컷 폴더(목록 카드는 thumbs/ 의 작은 그림)
+     auto:       수집기가 부스가 정해진 후보를 바로 반영함. 운영자는 반영됨 탭에서 부스 글이 아닌 것만 "내리기"
      official:   행사 안내 글을 고르는 공식 계정. 하울수프 27 페이지는 공식 글을 FxTwitter 로 직접 받아서 이 화면에서 고르지 않음 */
-const EVENTS = {
-  furstclass: { label: "Furst Class", doc: "main", page: "index.html", candidates: CANDIDATES_URL, official: "FURSTCLASS_KR" },
-  howlsoup27: { label: "하울수프 27", doc: "howlsoup27", page: "howlsoup27.html",
-    candidates: "https://raw.githubusercontent.com/mononono97/FurryBoothList/x-post-feed/candidates-howlsoup27.json", official: null, auto: true },
-};
-const EVENT_ID = (() => {
-  const v = new URLSearchParams(location.search).get("event");
-  return EVENTS[v] ? v : "furstclass";
-})();
-const EV = EVENTS[EVENT_ID];
+const EV = { label: "하울수프 27", doc: "howlsoup27", page: "howlsoup27.html",
+  candidates: "https://raw.githubusercontent.com/mononono97/FurryBoothList/x-post-feed/candidates-howlsoup27.json",
+  cutDir: "booth-cuts/howlsoup27", official: null, auto: true };
 const decisionsRef = db.collection("boothPosts").doc(EV.doc);
 const FieldValue = firebase.firestore.FieldValue;
 const OFFICIAL_HANDLE = EV.official || "";
-(function renderEventTabs(){
+(function renderEventLabel(){
   document.getElementById("eventLabel").textContent = `· ${EV.label}`;
   document.title = `X 글 관리 · ${EV.label}`;
-  const tabs = document.getElementById("eventTabs");
-  tabs.innerHTML = Object.keys(EVENTS).map(id =>
-    `<button type="button" data-event="${id}"${id === EVENT_ID ? ' class="active"' : ""}>${EVENTS[id].label}</button>`).join("");
-  // 행사를 바꾸면 주소만 바꿔 새로 엶(읽어 둔 후보·반영 기록이 섞이지 않게)
-  tabs.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-event]");
-    if(!btn || btn.dataset.event === EVENT_ID) return;
-    location.search = btn.dataset.event === "furstclass" ? "" : `?event=${btn.dataset.event}`;
-  });
-  // 공식 글을 이 화면에서 고르지 않는 행사는 "행사 안내 글" 버튼을 숨김
+  // 공식 글을 이 화면에서 고르지 않으므로 "행사 안내 글" 버튼을 숨김
   if(!EV.official) document.querySelector('#modes button[data-mode="official"]').hidden = true;
 })();
 
@@ -1001,7 +985,7 @@ function buildBoothCard(id, postIds){
     if(booth.avatar && !img.dataset.avatar){ img.dataset.avatar = "1"; img.src = `avatars/${booth.avatar}.jpg`; return; }
     fallback();
   };
-  if(booth.cut) img.src = `booth-cuts/${id}.webp`;
+  if(booth.cut) img.src = `${EV.cutDir}/thumbs/${id}.webp`;
   else if(booth.avatar){ img.dataset.avatar = "1"; img.src = `avatars/${booth.avatar}.jpg`; }
   if(img.src) thumb.appendChild(img); else fallback();
   card.addEventListener("click", () => { openBooth = id; render(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 8 }); });
