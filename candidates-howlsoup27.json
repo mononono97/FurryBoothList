@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T17:41:54+00:00",
+ "updatedAt": "2026-12-23T18:40:04+00:00",
  "posts": [
   {
    "id": "2135723629522694341",
@@ -566,6 +566,29 @@
    "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
+   "id": "2135667244466413880",
+   "handle": "ROTKS_",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2026-12-23T09:22:04+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T18:32:42+00:00"
+  },
+  {
    "id": "2135666970511262000",
    "handle": "YfflexArts",
    "booths": [
@@ -806,6 +829,24 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2135577609732022626",
+   "handle": "Ruvan_uwu",
+   "booths": [
+    "A01"
+   ],
+   "boothNames": [
+    "WEARBEAST°"
+   ],
+   "created": "2026-12-23T03:25:53+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T18:32:46+00:00"
+  },
+  {
    "id": "2135568643861942727",
    "handle": "nonos103",
    "booths": [
@@ -1021,6 +1062,29 @@
    },
    "foundAt": "2026-12-23T13:47:48+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135254472008024097",
+   "handle": "ribo_geumsu",
+   "booths": [
+    "F10"
+   ],
+   "boothNames": [
+    "꿈꾸던퍼리가되었나요"
+   ],
+   "created": "2026-12-22T06:01:51+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2134971462234833392",
+    "handle": "ribo_geumsu",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "품목"
+   ],
+   "foundAt": "2026-12-23T18:32:27+00:00"
   },
   {
    "id": "2135223753953190267",
@@ -1575,6 +1639,24 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2134288158636507160",
+   "handle": "Ruvan_uwu",
+   "booths": [
+    "A01"
+   ],
+   "boothNames": [
+    "WEARBEAST°"
+   ],
+   "created": "2026-12-19T14:02:04+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T18:32:46+00:00"
+  },
+  {
    "id": "2134263924006760520",
    "handle": "neukbeom",
    "booths": [
@@ -1936,6 +2018,25 @@
    ],
    "foundAt": "2026-12-23T14:18:42+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2133821957569409103",
+   "handle": "rogulo_5554",
+   "booths": [
+    "M02"
+   ],
+   "boothNames": [
+    "털감자! 순애!"
+   ],
+   "created": "2026-12-18T07:09:33+00:00",
+   "score": 3,
+   "sensitive": true,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T18:32:39+00:00"
   },
   {
    "id": "2133573991566823876",
