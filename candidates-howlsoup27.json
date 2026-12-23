@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T19:45:56+00:00",
+ "updatedAt": "2026-12-23T20:17:22+00:00",
  "posts": [
   {
    "id": "2135810515108778477",
@@ -18,6 +18,72 @@
     "이미지"
    ],
    "foundAt": "2026-12-23T19:17:25+00:00"
+  },
+  {
+   "id": "2135762421851844942",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "A14"
+   ],
+   "boothNames": [
+    "베이네 문방구"
+   ],
+   "created": "2026-12-23T15:40:16+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135699447590134208",
+    "handle": "BEY_293821",
+    "sensitive": true
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:48+00:00"
+  },
+  {
+   "id": "2135757675053113511",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-23T15:21:24+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:16:38+00:00"
+  },
+  {
+   "id": "2135753175852613910",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-23T15:03:32+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109311",
+    "links": [
+     "https://witchform.com/deposit_form/1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:16:36+00:00"
   },
   {
    "id": "2135723629522694341",
@@ -116,6 +182,24 @@
     "end": ""
    },
    "foundAt": "2026-12-23T16:40:45+00:00"
+  },
+  {
+   "id": "2135712382349676970",
+   "handle": "drawingfffiesta",
+   "booths": [
+    "H03"
+   ],
+   "boothNames": [
+    "즈:세이지/T:SAGE"
+   ],
+   "created": "2026-12-23T12:21:26+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:09+00:00"
   },
   {
    "id": "2135710161797103999",
@@ -560,6 +644,36 @@
    "autoApproved": "2026-12-23T14:28:33.885Z"
   },
   {
+   "id": "2135677964952207733",
+   "handle": "Br_eaduck",
+   "booths": [
+    "G12"
+   ],
+   "boothNames": [
+    "냥피아 패밀리"
+   ],
+   "created": "2026-12-23T10:04:40+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:00:32+00:00"
+  },
+  {
    "id": "2135675499779432934",
    "handle": "kannip_3",
    "booths": [
@@ -981,6 +1095,40 @@
    "foundAt": "2026-12-23T16:17:36+00:00"
   },
   {
+   "id": "2135355718496850388",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-22T12:44:10+00:00",
+   "score": 6,
+   "sensitive": true,
+   "quoted": {
+    "id": "2133194253539188885",
+    "handle": "vamvi_",
+    "sensitive": true
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109311",
+    "links": [
+     "https://witchform.com/deposit_form/1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:16:36+00:00",
+   "autoApproved": "2026-12-23T20:17:22.428Z"
+  },
+  {
    "id": "2135349067106619669",
    "handle": "hamonia_ppn",
    "booths": [
@@ -1156,6 +1304,24 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2135289741851734037",
+   "handle": "drawingfffiesta",
+   "booths": [
+    "H03"
+   ],
+   "boothNames": [
+    "즈:세이지/T:SAGE"
+   ],
+   "created": "2026-12-22T08:22:00+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:09+00:00"
+  },
+  {
    "id": "2135254472008024097",
    "handle": "ribo_geumsu",
    "booths": [
@@ -1197,6 +1363,31 @@
    ],
    "foundAt": "2026-12-23T14:19:34+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2135223740485247091",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-22T03:59:44+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109311",
+    "links": [
+     "https://witchform.com/deposit_form/1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:16:36+00:00"
   },
   {
    "id": "2135223473895272862",
@@ -1351,6 +1542,32 @@
    },
    "foundAt": "2026-12-23T13:48:36+00:00",
    "autoApproved": "2026-12-23T14:01:29.579Z"
+  },
+  {
+   "id": "2135008283085992415",
+   "handle": "Chiech1_E",
+   "booths": [
+    "H05"
+   ],
+   "boothNames": [
+    "복슬책방"
+   ],
+   "created": "2026-12-21T13:43:35+00:00",
+   "score": 5,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:00:43+00:00"
   },
   {
    "id": "2134973550301986893",
@@ -1645,6 +1862,25 @@
    "foundAt": "2026-12-23T16:31:27+00:00"
   },
   {
+   "id": "2134633307317178440",
+   "handle": "SFS_maker",
+   "booths": [
+    "F02"
+   ],
+   "boothNames": [
+    "Shadowy Fursuit의 첫 부스에용"
+   ],
+   "created": "2026-12-20T12:53:34+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:49+00:00"
+  },
+  {
    "id": "2134621675048317003",
    "handle": "39SAMGU",
    "booths": [
@@ -1777,6 +2013,43 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2134298155055555022",
+   "handle": "SFS_maker",
+   "booths": [
+    "F02"
+   ],
+   "boothNames": [
+    "Shadowy Fursuit의 첫 부스에용"
+   ],
+   "created": "2026-12-19T14:41:48+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:49+00:00"
+  },
+  {
+   "id": "2134292872128274679",
+   "handle": "Flobe_doll",
+   "booths": [
+    "E15"
+   ],
+   "boothNames": [
+    "FLOBÉ DOLL"
+   ],
+   "created": "2026-12-19T14:20:48+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:30+00:00"
+  },
+  {
    "id": "2134288158636507160",
    "handle": "Ruvan_uwu",
    "booths": [
@@ -1793,6 +2066,42 @@
     "이미지"
    ],
    "foundAt": "2026-12-23T18:32:46+00:00"
+  },
+  {
+   "id": "2134288129184203036",
+   "handle": "Flobe_doll",
+   "booths": [
+    "E15"
+   ],
+   "boothNames": [
+    "FLOBÉ DOLL"
+   ],
+   "created": "2026-12-19T14:01:57+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:30+00:00"
+  },
+  {
+   "id": "2134281153221922848",
+   "handle": "SFS_maker",
+   "booths": [
+    "F02"
+   ],
+   "boothNames": [
+    "Shadowy Fursuit의 첫 부스에용"
+   ],
+   "created": "2026-12-19T13:34:14+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:49+00:00"
   },
   {
    "id": "2134263924006760520",
@@ -2291,6 +2600,24 @@
    "autoApproved": "2026-12-23T15:27:50.085Z"
   },
   {
+   "id": "2133517025935044721",
+   "handle": "Spirit_Kimm",
+   "booths": [
+    "K05"
+   ],
+   "boothNames": [
+    "슈퍼래빗 프로덕션"
+   ],
+   "created": "2026-12-17T10:57:52+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:16:04+00:00"
+  },
+  {
    "id": "2133516640860209339",
    "handle": "reku_the_cat",
    "booths": [
@@ -2451,6 +2778,24 @@
    ],
    "foundAt": "2026-12-23T14:19:32+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2133457175263465788",
+   "handle": "Smoldog_k",
+   "booths": [
+    "K10"
+   ],
+   "boothNames": [
+    "불법강아지와 불법참치"
+   ],
+   "created": "2026-12-17T07:00:02+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-23T20:15:58+00:00"
   },
   {
    "id": "2133457174504341575",
@@ -2716,6 +3061,24 @@
    "foundAt": "2026-12-23T16:32:24+00:00"
   },
   {
+   "id": "2133089174618251715",
+   "handle": "Spirit_Kimm",
+   "booths": [
+    "K05"
+   ],
+   "boothNames": [
+    "슈퍼래빗 프로덕션"
+   ],
+   "created": "2026-12-16T06:37:44+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:16:04+00:00"
+  },
+  {
    "id": "2132836024225325327",
    "handle": "Fursuit_Library",
    "booths": [
@@ -2764,6 +3127,106 @@
    ],
    "foundAt": "2026-12-23T14:18:27+00:00",
    "autoApproved": "2026-12-23T14:28:33.885Z"
+  },
+  {
+   "id": "2132769761021018321",
+   "handle": "Spirit_Kimm",
+   "booths": [
+    "K05"
+   ],
+   "boothNames": [
+    "슈퍼래빗 프로덕션"
+   ],
+   "created": "2026-12-15T09:28:30+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "가격",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:16:04+00:00"
+  },
+  {
+   "id": "2132749639518671176",
+   "handle": "dndndam",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-15T08:08:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:01:00+00:00"
+  },
+  {
+   "id": "2132749502910218436",
+   "handle": "dndndam",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-15T08:08:00+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2131382848464867373",
+    "handle": "seolpi2",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:01:00+00:00"
+  },
+  {
+   "id": "2132749415232553175",
+   "handle": "dndndam",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-15T08:07:39+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2132728308983071116",
+    "handle": "IX_HONGCHAN_XII",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-23T20:01:00+00:00"
   },
   {
    "id": "2132728308983071116",
@@ -3132,6 +3595,43 @@
    "autoApproved": "2026-12-23T14:01:29.579Z"
   },
   {
+   "id": "2132303100061110695",
+   "handle": "drawingfffiesta",
+   "booths": [
+    "H03"
+   ],
+   "boothNames": [
+    "즈:세이지/T:SAGE"
+   ],
+   "created": "2026-12-14T02:34:09+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:01:09+00:00"
+  },
+  {
+   "id": "2132101129798553611",
+   "handle": "SIYAWA2293",
+   "booths": [
+    "E07"
+   ],
+   "boothNames": [
+    "달콤바삭 마지리시아 카페"
+   ],
+   "created": "2026-12-13T13:11:36+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:55+00:00"
+  },
+  {
    "id": "2132080686324756787",
    "handle": "syukapong",
    "booths": [
@@ -3188,6 +3688,25 @@
    },
    "foundAt": "2026-12-23T13:47:50+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2131948852026745292",
+   "handle": "SIYAWA2293",
+   "booths": [
+    "E07"
+   ],
+   "boothNames": [
+    "달콤바삭 마지리시아 카페"
+   ],
+   "created": "2026-12-13T03:06:30+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:55+00:00"
   },
   {
    "id": "2131915526905713115",
@@ -3364,6 +3883,24 @@
    ],
    "foundAt": "2026-12-23T13:47:50+00:00",
    "preorderHint": null
+  },
+  {
+   "id": "2131563541065023978",
+   "handle": "SIYAWA2293",
+   "booths": [
+    "E07"
+   ],
+   "boothNames": [
+    "달콤바삭 마지리시아 카페"
+   ],
+   "created": "2026-12-12T01:35:25+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-23T20:15:55+00:00"
   },
   {
    "id": "2131410816549450008",
