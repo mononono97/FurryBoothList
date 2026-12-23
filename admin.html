@@ -876,7 +876,7 @@ function render(){
   document.getElementById("modeDesc").textContent = official
     ? `공식 계정(@${OFFICIAL_HANDLE})의 새 글입니다. "반영"한 글만 사이트의 행사 안내 탭에 최신순으로 나옵니다. 하나도 반영하지 않으면 미리 정해 둔 최근 글 6개가 나옵니다.`
     : EV.auto
-      ? "부스 X 계정과 RT 계정에서 찾은 글 중 부스가 정해진 글은 수집기가 사이트에 바로 반영합니다(\"자동 반영\" 표시). 부스 글이 아니면 반영됨 탭에서 \"내리기\"를 누르세요. 대기 탭에는 어느 부스 글인지 못 정한 글만 남습니다."
+      ? "RT 계정(@HowlSoup_RT)이 리트윗한 글과 점수가 아주 높은(6점 이상) 작가 글은 수집기가 사이트에 바로 반영합니다(\"자동 반영\" 표시). 부스 글이 아니면 반영됨 탭에서 \"내리기\"를 누르세요. 나머지 작가 글과 어느 부스 글인지 못 정한 글은 대기 탭에서 검수합니다."
       : "부스 X 계정에서 자동으로 찾은 상품 글 후보입니다. \"반영\"을 누르면 사이트의 부스 상세 창에 바로 나타납니다.";
   document.getElementById("manualBooth").hidden = official;
   document.getElementById("manualBoothSearch").hidden = official;
