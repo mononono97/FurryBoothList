@@ -39,6 +39,7 @@ html[data-hs="a"]{
   --hs-blk-a:var(--hs-pink);
   --hs-blk-b:var(--hs-sky);
   --hs-blk-c:var(--hs-green);
+  --hs-blk-d:var(--hs-indigo);
   --hs-blk-ink:#ffffff;
   --hs-focus:var(--hs-orange-ink);
 
@@ -114,6 +115,7 @@ html[data-hs="a"][data-theme="dark"]{
   --hs-blk-a:#f07f99;
   --hs-blk-b:#79bbe2;
   --hs-blk-c:#6cc879;
+  --hs-blk-d:#9a9ef0;
   --hs-blk-ink:#15163a;
   --hs-focus:var(--hs-orange);
   --hs-pink-ink:#f07f99;
@@ -265,10 +267,22 @@ html[data-hs] .booth{
   text-align:left;
   padding:8px 8px 12px;
 }
+/* 열 색: 하울수프 27은 A~M 12개 열(2026-12-23) → 분홍·하늘·초록·남색을 차례로 돌려 씀 */
 html[data-hs] .booth[data-booth-id^="A"]{ --blk:var(--hs-blk-a); }
 html[data-hs] .booth[data-booth-id^="B"]{ --blk:var(--hs-blk-b); }
 html[data-hs] .booth[data-booth-id^="C"]{ --blk:var(--hs-blk-c); }
+html[data-hs] .booth[data-booth-id^="D"]{ --blk:var(--hs-blk-d); }
+html[data-hs] .booth[data-booth-id^="E"]{ --blk:var(--hs-blk-a); }
+html[data-hs] .booth[data-booth-id^="F"]{ --blk:var(--hs-blk-b); }
+html[data-hs] .booth[data-booth-id^="G"]{ --blk:var(--hs-blk-c); }
+html[data-hs] .booth[data-booth-id^="H"]{ --blk:var(--hs-blk-d); }
+html[data-hs] .booth[data-booth-id^="I"]{ --blk:var(--hs-blk-a); }
+html[data-hs] .booth[data-booth-id^="J"]{ --blk:var(--hs-blk-b); }
+html[data-hs] .booth[data-booth-id^="K"]{ --blk:var(--hs-blk-c); }
+html[data-hs] .booth[data-booth-id^="M"]{ --blk:var(--hs-blk-d); }
 html[data-hs] .booth .cut-thumb{ order:-1; width:100%; margin:0 0 10px; border-radius:10px; }
+/* 하울수프 27 공식 부스컷은 가로형(3:2, 2026-12-23) */
+html[data-hs] .booth .cut-thumb{ aspect-ratio:3/2; }
 html[data-hs] .booth .cut-thumb img{ object-fit:contain; }
 html[data-hs] .booth .avatar-wrap{ order:-1; margin:14px auto 12px; }
 html[data-hs] .booth .id{
@@ -397,6 +411,15 @@ html[data-hs="a"] nav.rows button.active{ box-shadow:2px 2px 0 var(--hs-outline)
 html[data-hs="a"] nav.rows button:nth-child(2).active{ background:var(--hs-blk-a); color:var(--hs-blk-ink); }
 html[data-hs="a"] nav.rows button:nth-child(3).active{ background:var(--hs-blk-b); color:var(--hs-blk-ink); }
 html[data-hs="a"] nav.rows button:nth-child(4).active{ background:var(--hs-blk-c); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(5).active{ background:var(--hs-blk-d); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(6).active{ background:var(--hs-blk-a); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(7).active{ background:var(--hs-blk-b); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(8).active{ background:var(--hs-blk-c); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(9).active{ background:var(--hs-blk-d); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(10).active{ background:var(--hs-blk-a); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(11).active{ background:var(--hs-blk-b); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(12).active{ background:var(--hs-blk-c); color:var(--hs-blk-ink); }
+html[data-hs="a"] nav.rows button:nth-child(13).active{ background:var(--hs-blk-d); color:var(--hs-blk-ink); }
 html[data-hs="a"] .tab-group button{ border:2px solid transparent; border-radius:999px; background:transparent; color:var(--text-2); }
 html[data-hs="a"] .tab-group button:hover{ background:var(--hover-tint); color:var(--ink); }
 html[data-hs="a"] .tab-group button.active{ background:var(--hs-orange); border-color:var(--hs-outline); color:#24275c; box-shadow:2px 2px 0 var(--hs-outline); }
