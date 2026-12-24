@@ -1,6 +1,30 @@
 {
- "updatedAt": "2026-12-24T04:32:38+00:00",
+ "updatedAt": "2026-12-24T06:31:11+00:00",
  "posts": [
+  {
+   "id": "2135981428626108540",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-24T06:10:31+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133840646062715248",
+    "handle": "iz_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T06:17:09+00:00"
+  },
   {
    "id": "2135954580664148132",
    "handle": "vamvi_",
