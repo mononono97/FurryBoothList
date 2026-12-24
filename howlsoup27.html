@@ -6181,15 +6181,20 @@ function fetchFxPost(id){
   return req;
 }
 
+// X 는 글 본문의 < > & 를 &lt; &gt; &amp; 로 바꿔서 줌(FxTwitter raw_text 도 그대로). 그대로 다시 이스케이프하면
+// "&lt;K-8 마요김개동&gt;"처럼 깨져 보여서, 화면에 넣기 전에 이 세 개만 원래 글자로 돌림 (2026-12-24 사용자 제보)
+function decodeXEntities(text){
+  return String(text || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
 // 본문을 안전하게 HTML 로: 특수문자 이스케이프 후 주소만 링크로, 줄바꿈은 CSS(pre-wrap)로 살림
 function fxTextHtml(text){
-  return escapeHtml(text || "").replace(/https?:\/\/[^\s<]+/g, url =>
+  return escapeHtml(decodeXEntities(text)).replace(/https?:\/\/[^\s<]+/g, url =>
     `<a href="${url}" target="_blank" rel="noopener">${url.length > 48 ? url.slice(0, 46) + "…" : url}</a>`);
 }
 
 // 성인 글 미리보기: 주소를 빼고 공백을 한 칸으로 줄인 뒤 앞부분만
 function fxSummary(text){
-  const plain = String(text || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
+  const plain = decodeXEntities(text).replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim();
   if(!plain) return t("fxNoText");
   return plain.length > FX_SUMMARY_LEN ? plain.slice(0, FX_SUMMARY_LEN) + "…" : plain;
 }
@@ -6375,7 +6380,7 @@ function buildBoothPostCard(id, entry, note){
   card.innerHTML = `
     <div class="booth-post-handle">@${escapeHtml(entry.handle || "")}${date ? `<span class="booth-post-date"> · ${escapeHtml(date)}</span>` : ""}</div>
     ${note ? `<div class="booth-post-note">${escapeHtml(note)}</div>`
-      : pv ? `<div class="fx-post-summary">${escapeHtml(String(pv.text || "") || t("fxNoText"))}</div>`
+      : pv ? `<div class="fx-post-summary">${escapeHtml(decodeXEntities(pv.text) || t("fxNoText"))}</div>`
         + (attach.length ? `<div class="fx-post-attach">${escapeHtml(t("fxAdultAttach", { list: attach.join(" · ") }))}</div>` : "")
       : entry.sensitive ? `<div class="booth-post-note">${escapeHtml(t("boothPostSensitive"))}</div>` : ""}
     <a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(t(pv ? "fxAdultNote" : "boothPostOpenX"))}</a>

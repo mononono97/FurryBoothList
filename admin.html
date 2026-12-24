@@ -702,8 +702,12 @@ function fetchFxPost(id){
   fxPending.set(id, req);
   return req;
 }
+// X 본문의 &lt; &gt; &amp; 를 원래 글자로 돌린 뒤 이스케이프 (두 번 이스케이프돼 깨져 보이던 문제, 2026-12-24)
+function decodeXEntities(text){
+  return String(text || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
 function fxTextHtml(text){
-  return escapeHtml(text || "").replace(/https?:\/\/[^\s<]+/g, url =>
+  return escapeHtml(decodeXEntities(text)).replace(/https?:\/\/[^\s<]+/g, url =>
     `<a href="${url}" target="_blank" rel="noopener">${url.length > 48 ? url.slice(0, 46) + "…" : url}</a>`);
 }
 function fxPhotoUrl(url, size){
