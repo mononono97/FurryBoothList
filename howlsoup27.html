@@ -636,6 +636,7 @@
     transition:background .15s;
   }
   .settings-item:hover{background:var(--panel-hover);}
+  a.settings-item{display:block; text-decoration:none;}
   .settings-item:disabled{opacity:.5; cursor:default;}
   .settings-item:disabled:hover{background:transparent;}
   .settings-item.danger{
@@ -2358,6 +2359,8 @@
         <button type="button" class="settings-item" id="syncNowBtn" disabled></button>
         <button type="button" class="settings-item" id="helpBtn"></button>
         <button type="button" class="settings-item" id="bugReportBtn"></button>
+        <!-- 개인정보 처리방침(2026-12-13): 별도 페이지 privacy.html(/privacy), 한국어로만 안내 -->
+        <a class="settings-item" id="privacyLink" href="privacy"></a>
         <button type="button" class="settings-item danger" id="resetBtn"></button>
       </div>
     </div>
@@ -2841,6 +2844,7 @@ const I18N = {
     footerSource: "데이터 출처",
     helpBtn: "도움말",
     bugReportBtn: "버그 제보",
+    privacyLink: "개인정보 처리방침",
     bugTitle: "버그 제보",
     bugIntro: "아래 버튼을 누르면 개발자 주소({email})로 보낼 메일이 열려요. 메일에 적힌 안내대로 발생 시간과 상황을 적어 보내 주세요. 화면·오류 기록은 메일 본문 아래에 자동으로 들어가요.",
     bugIncludeData: "내 메모·선입금 등 저장한 데이터 원본도 기록에 넣기 (데이터가 이상할 때만)",
@@ -3212,7 +3216,7 @@ const I18N = {
     logoutBtn: "로그아웃",
     loggedInAs: "{email} 로 로그인됨 · 편집하면 자동 동기화",
     loginFail: "로그인에 실패했습니다. 다시 시도해주세요. ({code})",
-    loginPrivacyNotice: "개인정보 제공 안내\n\nGoogle로 로그인하면 아래 정보가 이 사이트의 서버에 저장됩니다.\n\n· Google 계정 정보: 이름, 이메일, 프로필 사진\n· 이 사이트에 적은 기록: 메모, 방문 표시, 우선순위, 구매 예정, 선입금 정보(입금자명 포함), 내 순서\n\n기기 사이 동기화에만 쓰며, 행사가 끝난 뒤 2027년 1월 30일에 일괄 삭제할 예정입니다.\n로그인하지 않으면 기록은 이 기기에만 저장됩니다.",
+    loginPrivacyNotice: "개인정보 제공 안내\n\nGoogle로 로그인하면 아래 정보가 이 사이트의 서버에 저장됩니다.\n\n· Google 계정 정보: 이름, 이메일, 프로필 사진\n· 이 사이트에 적은 기록: 메모, 방문 표시, 우선순위, 구매 예정, 선입금 정보(입금자명 포함), 내 순서\n\n기기 사이 동기화에만 쓰며, 행사가 끝난 뒤 2027년 1월 30일에 일괄 삭제할 예정입니다.\n로그인하지 않으면 기록은 이 기기에만 저장됩니다.\n자세한 내용은 설정(톱니바퀴) → 개인정보 처리방침에서 볼 수 있습니다.",
     loginPrivacyOk: "동의하고 로그인",
     syncNowBtn: "지금 동기화",
     syncNowCooldown: "{s}초 후 가능",
@@ -3231,6 +3235,7 @@ const I18N = {
     footerSource: "Data source",
     helpBtn: "Help",
     bugReportBtn: "Report a bug",
+    privacyLink: "Privacy policy (Korean)",
     bugTitle: "Report a bug",
     bugIntro: "The button below opens an email to the developer ({email}). Please fill in when it happened and what happened, as the email asks. Screen info and error logs are added below the message automatically.",
     bugIncludeData: "Also put my saved data (notes, pre-orders, etc.) in the log (only if your data looks wrong)",
@@ -3602,7 +3607,7 @@ const I18N = {
     logoutBtn: "Sign out",
     loggedInAs: "Signed in as {email} · changes sync automatically",
     loginFail: "Sign-in failed. Please try again. ({code})",
-    loginPrivacyNotice: "Personal information notice\n\nWhen you sign in with Google, the following is stored on this site's server:\n\n· Google account info: name, email, profile photo\n· What you record here: notes, visited marks, priorities, planned purchases, pre-order details (including depositor name), your custom order\n\nIt is used only to sync between your devices and will be deleted in bulk after the event, on January 30, 2027.\nIf you don't sign in, your records stay on this device only.",
+    loginPrivacyNotice: "Personal information notice\n\nWhen you sign in with Google, the following is stored on this site's server:\n\n· Google account info: name, email, profile photo\n· What you record here: notes, visited marks, priorities, planned purchases, pre-order details (including depositor name), your custom order\n\nIt is used only to sync between your devices and will be deleted in bulk after the event, on January 30, 2027.\nIf you don't sign in, your records stay on this device only.\nDetails: Settings (gear) → Privacy policy (Korean).",
     loginPrivacyOk: "Agree and sign in",
     syncNowBtn: "Sync Now",
     syncNowCooldown: "Available in {s}s",
@@ -3621,6 +3626,7 @@ const I18N = {
     footerSource: "データ出典",
     helpBtn: "ヘルプ",
     bugReportBtn: "不具合を報告",
+    privacyLink: "プライバシーポリシー（韓国語）",
     bugTitle: "不具合を報告",
     bugIntro: "下のボタンを押すと開発者({email})宛てのメールが開きます。メールの案内に沿って発生時間と状況を書いて送ってください。画面・エラーの記録は本文の下に自動で入ります。",
     bugIncludeData: "メモ・先払いなど保存したデータの中身も記録に入れる (データがおかしい時のみ)",
@@ -3992,7 +3998,7 @@ const I18N = {
     logoutBtn: "ログアウト",
     loggedInAs: "{email} でログイン中 · 編集すると自動で同期",
     loginFail: "ログインに失敗しました。もう一度お試しください。({code})",
-    loginPrivacyNotice: "個人情報の提供について\n\nGoogleでログインすると、次の情報がこのサイトのサーバーに保存されます。\n\n・Googleアカウント情報：名前、メールアドレス、プロフィール写真\n・このサイトで記録した内容：メモ、訪問マーク、優先順位、購入予定、事前通販の情報（振込名義を含む）、自分の並び順\n\n端末間の同期にのみ使い、イベント終了後の2027年1月30日に一括削除する予定です。\nログインしない場合、記録はこの端末にのみ保存されます。",
+    loginPrivacyNotice: "個人情報の提供について\n\nGoogleでログインすると、次の情報がこのサイトのサーバーに保存されます。\n\n・Googleアカウント情報：名前、メールアドレス、プロフィール写真\n・このサイトで記録した内容：メモ、訪問マーク、優先順位、購入予定、事前通販の情報（振込名義を含む）、自分の並び順\n\n端末間の同期にのみ使い、イベント終了後の2027年1月30日に一括削除する予定です。\nログインしない場合、記録はこの端末にのみ保存されます。\n詳しくは設定（歯車）→ プライバシーポリシー（韓国語）をご覧ください。",
     loginPrivacyOk: "同意してログイン",
     syncNowBtn: "今すぐ同期",
     syncNowCooldown: "{s}秒後に可能",
@@ -4041,6 +4047,7 @@ function applyStaticTexts(){
   document.getElementById("searchInput").placeholder = t(isNarrowHeader() ? "searchPlaceholderShort" : "searchPlaceholder");
   document.getElementById("helpBtn").textContent = t("helpBtn");
   document.getElementById("bugReportBtn").textContent = t("bugReportBtn");
+  document.getElementById("privacyLink").textContent = t("privacyLink");
   document.getElementById("resetBtn").textContent = t("resetBtn");
   document.querySelector('#visitFilter button[data-filter="everything"]').textContent = t("filterEverything");
   // "관심 부스 n" 버튼 글자는 renderNav()에서 개수와 함께 채움
