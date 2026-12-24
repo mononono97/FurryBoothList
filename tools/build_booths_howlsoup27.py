@@ -247,7 +247,7 @@ HANDLES_XSEARCH = {
     "F10": {"리보": "ribo_geumsu"},
     "F12": {"가날이": "Ganari_FUR"},
     "F14": {"블로섬": "RoeDeer_Blossom"},
-    "G01": {"RYU": "RYUVX017"},
+    # G01 RYU: @RYUVX017 은 2025-10 BLACKMOON 글에 걸린 아이디였지만 지금 X에 없는 계정이라 뺌(2026-12-24)
     "G02": {"Teddy": "TEDDY_FUR"},
     "G03": {"트립즈": "the_tripz730"},
     "G07": {"세레스": "Seres_Frosty"},
