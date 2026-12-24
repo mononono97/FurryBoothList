@@ -1,6 +1,29 @@
 {
- "updatedAt": "2026-12-24T09:00:54+00:00",
+ "updatedAt": "2026-12-24T09:46:17+00:00",
  "posts": [
+  {
+   "id": "2136027088704634902",
+   "handle": "kannip_3",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2026-12-24T09:11:58+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133155426342457575",
+    "handle": "kannip_3",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T09:31:22+00:00"
+  },
   {
    "id": "2136010364886364637",
    "handle": "Mr_YoungDo",
@@ -430,6 +453,27 @@
    "foundAt": "2026-12-23T20:01:48+00:00"
   },
   {
+   "id": "2135759463877648719",
+   "handle": "yainsida",
+   "booths": [
+    "I03"
+   ],
+   "boothNames": [
+    "YAMANGA"
+   ],
+   "created": "2026-12-23T15:28:31+00:00",
+   "score": 7,
+   "sensitive": false,
+   "reasons": [
+    "신간",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T09:45:37+00:00",
+   "autoApproved": "2026-12-24T09:46:17.264Z"
+  },
+  {
    "id": "2135759299754459401",
    "handle": "Gwang_Ju_Paws",
    "booths": [
@@ -505,6 +549,24 @@
     "end": ""
    },
    "foundAt": "2026-12-23T20:16:36+00:00"
+  },
+  {
+   "id": "2135742863292150126",
+   "handle": "Lamp_sOul",
+   "booths": [
+    "F12"
+   ],
+   "boothNames": [
+    "MSFW: 매직 SF 월드"
+   ],
+   "created": "2026-12-23T14:22:33+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T09:31:45+00:00"
   },
   {
    "id": "2135723629522694341",
@@ -605,6 +667,37 @@
    "foundAt": "2026-12-23T16:40:45+00:00"
   },
   {
+   "id": "2135713385069289686",
+   "handle": "kimdogART",
+   "booths": [
+    "K08"
+   ],
+   "boothNames": [
+    "마요김개동"
+   ],
+   "created": "2026-12-23T12:25:25+00:00",
+   "score": 6,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135708218521498004",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "신간",
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T09:31:28+00:00",
+   "autoApproved": "2026-12-24T09:46:17.264Z"
+  },
+  {
    "id": "2135712382349676970",
    "handle": "drawingfffiesta",
    "booths": [
@@ -635,7 +728,8 @@
     "행사·부스",
     "이미지"
    ],
-   "foundAt": "2026-12-23T13:47:48+00:00"
+   "foundAt": "2026-12-23T13:47:48+00:00",
+   "preorderHint": null
   },
   {
    "id": "2135709670643998878",
@@ -1723,6 +1817,35 @@
    },
    "foundAt": "2026-12-23T13:47:48+00:00",
    "autoApproved": "2026-12-23T13:47:54.450Z"
+  },
+  {
+   "id": "2135298230288257391",
+   "handle": "yainsida",
+   "booths": [
+    "I03"
+   ],
+   "boothNames": [
+    "YAMANGA"
+   ],
+   "created": "2026-12-22T08:55:44+00:00",
+   "score": 8,
+   "sensitive": false,
+   "reasons": [
+    "신간",
+    "통판·선입금·예약",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/PXVHPNPRCQ",
+    "links": [
+     "https://witchform.com/payform/PXVHPNPRCQ"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T09:45:37+00:00",
+   "autoApproved": "2026-12-24T09:46:17.264Z"
   },
   {
    "id": "2135289741851734037",
@@ -2932,6 +3055,25 @@
    "foundAt": "2026-12-23T18:32:39+00:00"
   },
   {
+   "id": "2133699864160883127",
+   "handle": "NotApp1e",
+   "booths": [
+    "I01"
+   ],
+   "boothNames": [
+    "김사과 인력사무소 -허락보단 용서가 빨랐어요-"
+   ],
+   "created": "2026-12-17T23:04:24+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T09:32:47+00:00"
+  },
+  {
    "id": "2133573991566823876",
    "handle": "iz_furry",
    "booths": [
@@ -3091,6 +3233,34 @@
     "end": ""
    },
    "foundAt": "2026-12-23T17:32:37+00:00"
+  },
+  {
+   "id": "2133515552341770292",
+   "handle": "Minc_yy",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-17T10:52:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133511111064596757",
+    "handle": "__hairballs",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T09:32:15+00:00"
   },
   {
    "id": "2133511111064596757",
@@ -4076,6 +4246,24 @@
     "이미지"
    ],
    "foundAt": "2026-12-23T20:15:55+00:00"
+  },
+  {
+   "id": "2132084711065637315",
+   "handle": "yainsida",
+   "booths": [
+    "I03"
+   ],
+   "boothNames": [
+    "YAMANGA"
+   ],
+   "created": "2026-12-13T12:06:21+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T09:45:37+00:00"
   },
   {
    "id": "2132080686324756787",
