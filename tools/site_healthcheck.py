@@ -98,7 +98,8 @@ def check_url(name, url, must_contain=None):
             if r.status_code != 200:
                 last = f"HTTP {r.status_code}"
                 continue
-            if must_contain and must_contain not in r.text:
+            # r.text 는 charset 이 없으면 latin-1 로 읽어 한글이 깨짐 → 바이트로 비교
+            if must_contain and must_contain.encode("utf-8") not in r.content:
                 last = f"응답은 왔지만 내용이 이상함('{must_contain}' 없음)"
                 continue
             note = f"HTTP 200, {sec:.1f}초"
