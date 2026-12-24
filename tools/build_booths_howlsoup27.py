@@ -314,9 +314,79 @@ HANDLES_USER = {
 }
 # 공식 리스트에 팀장 칸이 비어 있는 부스(카페): 사용자가 준 계정을 보여 주려고 이름을 채움
 LEADER_FILL = {"A16": "레비벅스", "A17": "하모니아"}
-for _bid, _names in list(HANDLES_USER.items()) + list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()):
+# 주최 측 부스 신청자 목록(2026-12-24, 사용자 제공)에서 X 아이디가 비어 있던 부스원만 채움.
+# 신청자 목록의 이메일 등은 저장소에 넣지 않음. 잠금 계정은 PROTECTED_HS27 에서 링크·사진을 뺌.
+HANDLES_CSV = {
+    "A14": {"다루쥐": "DRG_vtuber", "포로": "poroporo_08"},
+    "B08": {"굗": "_letddo"},
+    # B10 이서형 @seo_hyeong_lee: 신청자 목록에 있지만 X에 없는 계정(2026-12-24 확인)이라 뺌
+    # C10 차도크 @coldcitysteakx: 신청자 목록에 있지만 X에 없는 계정(2026-12-24 확인)이라 뺌
+    "D01": {"타쟈도르": "pj_02012"},
+    "D02": {"허니밀크": "honeymilk413", "낙타표": "camelmark3121"},
+    "D06": {"Naru": "naru_goya", "P. Gecko72 서코태쉬": "Pepper_Gecko72", "한벌옷": "hanbarot"},
+    "D08": {"자귤": "zagyul87"},
+    "D09": {"늑범": "neukbeom"},
+    "D13": {"커피새": "_CoffeeBird_"},
+    "E08": {"꼼쥐": "kom_jis"},
+    "E12": {"까악": "Cabinet_animals"},
+    "E13": {"KREN": "kren_berry", "라즈베리": "1Raspberry0"},
+    "F01": {"비로르": "beeror_SOWA"},
+    "F07": {"눈새": "1Il1lI1lIl1lIlI"},
+    "F09": {"나비": "naabe_1106"},
+    "F12": {"스키로스": "furryskiros", "능비": "noonbi_fur", "백반": "Lamp_sOul"},
+    "F13": {"MU": "MUDOSA_3_1"},
+    "G01": {"RYU": "RYUDEJVKEIRU"},
+    "G08": {"고나": "gona_cat"},
+    "G12": {"냥타냥": "nyangtanyang"},
+    "G13": {"민시": "Minc_yy", "냐옹이": "nyaongee828", "우뮤": "umu_youmu"},
+    "H04": {"앨리스": "bunnythevicious"},
+    "H05": {"시아상": "siasang_", "37": "sonoaru_"},
+    "H06": {"온": "Onho_ryuuiiso", "천산갑": "sangap_art", "몽복치": "monbak_mola", "누떼": "NuDdee_", "부숭": "Voo_soong"},
+    "H07": {"호털": "hoteory_"},
+    "I01": {"김사과": "Notapp1e", "바타오": "Bataonity", "꿀룡": "honeydora_", "민트": "softwhitemint", "에인루프": "aynrruf"},
+    "I03": {"Yain": "yainsida"},
+    "I04": {"ro（にゃんこね)": "kemonono"},
+    "I05": {"도지": "gae_chu", "힛붐": "heatboom1", "서비나": "cervina7", "메리웨더": "meriueza", "롤리팝콘": "LollipopconArt", "RTR": "kissXmaker", "소피아": "SophiatheDragon", "헌트리스": "see_is_see2"},
+    "J01": {"하소": "HA_jabduck_SO", "앨랠래": "aellaellae5", "몽복치": "monbak_mola"},
+    "J02": {"MIN": "Min_furry"},
+    "J04": {"소래": "SORAE_tanuki"},
+    "J07": {"유파": "Lucky_Pupa"},
+    "J08": {"파송": "Pasong__", "나츠": "O3oNatsu"},
+    "J09": {"하누보": "hanuvo_SFW"},
+    "K01": {"ホキ호끼": "HOKIpong"},
+    "K02": {"Takanuri": "takanuri"},
+    "K05": {"베오": "beo7657"},
+    "K07": {"다비": "DABI_OvO_"},
+    "K08": {"KIMDOG": "kimdogART"},
+    "M01": {"엔비": "NB_myong"},
+    "M03": {"누비": "Nuhbi_"},
+    "M04": {"카퍼": "manyu_fursuit"},
+    "M11": {"青": "chung0u0", "Rang": "rang294"},
+}
+# 전에 부스 공용 계정을 붙였던 부스원은 신청자 목록의 개인 계정으로 바꿈
+HANDLES_CSV_OVERRIDE = {
+    "G01": {"HEART": "bora88809"},
+    "G03": {"서방": "go_onRensha"},
+    "G06": {"F치킨": "Fchicken0621"},
+    "G07": {"하볼": "habol_"},
+    "H04": {"단양": "danang1751"},
+    "K12": {"SNACK": "furry_sb"},
+}
+# 공식 부스 리스트에는 없고 신청자 목록에만 있는 부스원 (이름, X 아이디)
+MEMBERS_CSV = {
+    "E10": [("티미스", None)],
+    "F07": [("호이번", "Hoyvern")],
+    "F13": [("섯", "St41nn_")],
+    "G13": [("목새", "moksae__")],
+    "K03": [("Takanuri", "takanuri"), ("BUrnBUCKie", "BUrnBUCKie")],
+}
+# X 잠금(비공개) 계정: 링크와 프로필 사진을 보이지 않게 함 (사용자 요청 2026-12-24)
+PROTECTED_HS27 = {"_letddo", "ha_jabduck_so", "sonoaru_", "st41nn_"}  # FxTwitter user.protected 로 확인(2026-12-24)
+for _bid, _names in list(HANDLES_USER.items()) + list(HANDLES_EXTRA.items()) + list(HANDLES_XSEARCH.items()) + list(HANDLES_CSV.items()):
     for _n, _h in _names.items():
         HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
+for _bid, _names in HANDLES_CSV_OVERRIDE.items():
+    HANDLES.setdefault(_bid, {}).update(_names)
 
 
 # X 아이디는 대소문자를 가리지 않지만 사이트의 사진 경로(avatars/<아이디>.jpg)는 가림.
@@ -327,6 +397,8 @@ AVATAR_CASE = {p.stem.lower(): p.stem for p in (ROOT / "avatars").glob("*.jpg")}
 def person(bid, name, role):
     name = NAME_FIX.get(name, name).strip()
     handle = HANDLES.get(bid, {}).get(name)
+    if handle and handle.lower() in PROTECTED_HS27:
+        handle = None
     if handle:
         handle = AVATAR_CASE.get(handle.lower(), handle)
     return {"name": name, "twitter": handle, "role": role}
@@ -354,6 +426,10 @@ def main():
         for mem in members.split("|"):
             if mem.strip():
                 people.append(person(bid, mem, "member"))
+        for _n, _h in MEMBERS_CSV.get(bid, []):
+            if _h:
+                HANDLES.setdefault(bid, {}).setdefault(_n, _h)
+            people.append(person(bid, _n, "member"))
         first_handle = next((p["twitter"] for p in people if p["twitter"]), None)
         booths.append({
             "id": bid, "block": block, "num": num,
@@ -367,7 +443,7 @@ def main():
             "cut": (CUT_DIR / f"{bid}.webp").exists(),
             "nums": [num],
         })
-    used = {(b["id"], m["name"]) for b in booths for m in b["members"] if m["twitter"]}
+    used = {(b["id"], m["name"]) for b in booths for m in b["members"] if m["twitter"] or (HANDLES.get(b["id"], {}).get(m["name"]) or "").lower() in PROTECTED_HS27}
     for bid, names in HANDLES.items():
         for nm in names:
             if (bid, nm) not in used:
