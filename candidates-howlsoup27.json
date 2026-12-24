@@ -1,6 +1,86 @@
 {
- "updatedAt": "2026-12-24T03:43:04+00:00",
+ "updatedAt": "2026-12-24T04:32:38+00:00",
  "posts": [
+  {
+   "id": "2135954580664148132",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-24T04:23:50+00:00",
+   "score": 5,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1109311",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1109311",
+     "https://witchform.com/deposit_form.php?idx=1109311)"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T04:31:51+00:00"
+  },
+  {
+   "id": "2135953983324012904",
+   "handle": "YUIO58ok",
+   "booths": [
+    "J08"
+   ],
+   "boothNames": [
+    "파란딱지"
+   ],
+   "created": "2026-12-24T04:21:28+00:00",
+   "score": 6,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T04:32:08+00:00",
+   "autoApproved": "2026-12-24T04:32:38.401Z"
+  },
+  {
+   "id": "2135932040432455821",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-24T02:54:16+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/w/myform/dashboard?idx=1109311",
+    "links": [
+     "https://witchform.com/w/myform/dashboard?idx=1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T04:31:51+00:00"
+  },
   {
    "id": "2135931713541046272",
    "handle": "mayobug_",
