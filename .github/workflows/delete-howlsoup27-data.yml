@@ -1,0 +1,57 @@
+# 하울수프 27(2027-01-16)이 끝나 사용자 데이터를 2027-01-30(한국 시간)에 한꺼번에 지우는 예약 작업 (2026-12-24 추가).
+# 개인정보 처리방침(/privacy)과 첫 로그인 안내에 적은 날짜와 같음. 사이트 공지는 2027-01-17부터 howlsoup27.html 에 뜸.
+# 지우는 것: 운영자·헬스체크를 뺀 Firebase 로그인 계정 전체, Firestore users/* 와 events/*/users/* 문서 전체.
+# 같은 스크립트 tools/delete_user_data.py 를 --round howlsoup27 로 실행. 완료 기록은 boothPosts/dataDeletion-howlsoup27.
+# 예약: 1월 30일 21:17 KST 부터 1월 31일 08:17 KST 까지 매시간 시도(처음 성공한 실행만 지움).
+# 수동: Actions → "하울수프 27 데이터 예약 삭제" → Run workflow. 기본 dry-run. 실제 삭제는 mode=delete + "삭제 2027-01-30".
+# 설명: docs/wiki/기능-사용자-데이터-예약-삭제.md
+name: 하울수프 27 데이터 예약 삭제
+on:
+  schedule:
+    - cron: "17 12-23 30 1 *"    # UTC 1/30 12:17~23:17 = KST 1/30 21:17 ~ 1/31 08:17
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run = 건수만 세기, delete = 실제 삭제(되돌릴 수 없음)"
+        type: choice
+        options: [dry-run, delete]
+        default: dry-run
+      confirm:
+        description: "실제 삭제할 때만: 삭제 2027-01-30 을 정확히 입력"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delete-user-data
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet google-auth requests
+      - name: 사용자 데이터 삭제 (또는 건수 확인)
+        env:
+          FIREBASE_SA_KEY: ${{ secrets.FIREBASE_SA_KEY }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
+          CONFIRM: ${{ inputs.confirm }}
+          REF: ${{ github.ref_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            python tools/delete_user_data.py --round howlsoup27 --delete --scheduled
+          elif [ "$EVENT" = "workflow_dispatch" ] && [ "$MODE" = "delete" ] && [ "$REF" = "main" ]; then
+            python tools/delete_user_data.py --round howlsoup27 --delete --confirm "$CONFIRM"
+          else
+            python tools/delete_user_data.py --round howlsoup27
+          fi
