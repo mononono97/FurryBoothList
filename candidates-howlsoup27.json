@@ -1,6 +1,28 @@
 {
- "updatedAt": "2026-12-24T03:15:46+00:00",
+ "updatedAt": "2026-12-24T03:43:04+00:00",
  "posts": [
+  {
+   "id": "2135931713541046272",
+   "handle": "mayobug_",
+   "booths": [
+    "K08"
+   ],
+   "boothNames": [
+    "마요김개동"
+   ],
+   "created": "2026-12-24T02:52:58+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2102362676722872768",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-24T03:31:49+00:00"
+  },
   {
    "id": "2135930350769758343",
    "handle": "Br_eaduck",
@@ -4076,7 +4098,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-24T00:33:31+00:00",
+  "checkedAt": "2026-12-24T03:43:52+00:00",
   "posts": {}
  }
 }
