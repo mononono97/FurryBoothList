@@ -38,6 +38,7 @@ X 약관상 X 밖에 글 사본을 두지 않는 편이 안전해서 (2026-10-05
 
 AI 판단을 붙일 때는 judge() 안에서 키워드 점수가 애매한 글만 Claude API 로 다시 물어보도록 바꾸면 됨.
 """
+import html
 import json
 import os
 import re
@@ -418,7 +419,9 @@ def reply_target(p):
 
 
 def post_text(p):
-    return (p.get("raw_text") or {}).get("text") or p.get("text") or ""
+    # X 는 본문의 < > & 를 &lt; &gt; &amp; 로 줌. 그대로 저장하면 사이트 성인 글 미리보기가 "&lt;K-8 …&gt;"처럼 깨져 보여서
+    # 원래 글자로 돌려 둠 (2026-12-24 사용자 제보). 사이트도 예전에 저장된 값을 화면에서 돌려 보여 줌(decodeXEntities)
+    return html.unescape((p.get("raw_text") or {}).get("text") or p.get("text") or "")
 
 
 def post_links(p):

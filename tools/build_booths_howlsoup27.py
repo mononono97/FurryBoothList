@@ -247,7 +247,7 @@ HANDLES_XSEARCH = {
     "F10": {"리보": "ribo_geumsu"},
     "F12": {"가날이": "Ganari_FUR"},
     "F14": {"블로섬": "RoeDeer_Blossom"},
-    "G01": {"RYU": "RYUVX017"},
+    # G01 RYU: @RYUVX017 은 2025-10 BLACKMOON 글에 걸린 아이디였지만 지금 X에 없는 계정이라 뺌(2026-12-24)
     "G02": {"Teddy": "TEDDY_FUR"},
     "G03": {"트립즈": "the_tripz730"},
     "G07": {"세레스": "Seres_Frosty"},
@@ -319,9 +319,17 @@ for _bid, _names in list(HANDLES_USER.items()) + list(HANDLES_EXTRA.items()) + l
         HANDLES.setdefault(_bid, {}).setdefault(_n, _h)
 
 
+# X 아이디는 대소문자를 가리지 않지만 사이트의 사진 경로(avatars/<아이디>.jpg)는 가림.
+# 이미 받아 둔 사진이 대소문자만 다르면(예: Furst Class 때 받은 breadragon.jpg) 그 표기로 맞춤 (2026-12-24)
+AVATAR_CASE = {p.stem.lower(): p.stem for p in (ROOT / "avatars").glob("*.jpg")}
+
+
 def person(bid, name, role):
     name = NAME_FIX.get(name, name).strip()
-    return {"name": name, "twitter": HANDLES.get(bid, {}).get(name), "role": role}
+    handle = HANDLES.get(bid, {}).get(name)
+    if handle:
+        handle = AVATAR_CASE.get(handle.lower(), handle)
+    return {"name": name, "twitter": handle, "role": role}
 
 
 def main():
