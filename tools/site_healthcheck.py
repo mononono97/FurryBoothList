@@ -5,12 +5,12 @@ GitHub Actions(.github/workflows/site-healthcheck.yml)가 1시간마다 돌리�
 (알림 없음), 이상 내용이 바뀌면 댓글로 알리고, 모두 정상으로 돌아오면 댓글을 달고 이슈를 닫음.
 
 점검 항목
-  1. 접속: 첫 화면(index.html)·sw.js·admin.html·부스컷 이미지·Firebase SDK(gstatic) 응답
+  1. 접속: 하울수프 27 화면(/howlsoup27)·Furst Class 첫 화면·개인정보 처리방침·sw.js·admin.html·부스컷 이미지·Firebase SDK(gstatic) 응답
      - 실패하면 30초 뒤 한 번 더 확인하고, 두 번 다 실패할 때만 이상으로 봄(순간 끊김으로 알림이 가지 않게)
-  2. 배포: 사이트의 index.html 이 main 의 index.html 과 같은 코드인지(코드 지문 비교).
-     main 에서 index.html 이 바뀐 지 30분이 지났는데도 다르면 Cloudflare 빌드 실패로 봄
+  2. 배포: 사이트의 /howlsoup27 이 main 의 howlsoup27.html 과 같은 코드인지(코드 지문 비교).
+     main 에서 howlsoup27.html 이 바뀐 지 30분이 지났는데도 다르면 Cloudflare 빌드 실패로 봄
   3. Google 로그인: Firebase 승인 도메인에 사이트 주소가 있는지, Google 로그인 제공자가 켜져 있는지
-  4. 동기화: 전용 점검 계정(uid "healthcheck-bot")으로 로그인해 users/healthcheck-bot 문서에
+  4. 동기화: 전용 점검 계정(uid "healthcheck-bot")으로 로그인해 events/howlsoup27/users/healthcheck-bot 문서에
      사이트와 같은 모양으로 쓰고 다시 읽어 비교. 로그인 안 한 상태로는 그 문서를 못 읽는지(보안 규칙)도 확인.
      실제 사용자 문서는 건드리지 않음. 한 번에 쓰기 1, 읽기 약 3 (하루 쓰기 24 / 읽기 72, 무료 한도의 0.2% 미만)
   5. 할당량: Firestore 오늘(태평양 시간 자정 = 한국 17:00 부터) 읽기·쓰기·삭제 수, Cloudflare Workers 오늘 요청 수
@@ -53,7 +53,12 @@ API_KEY = "AIzaSyAoTXtmEeze9iOAEJOPAKp97H-xn5hyH6w"
 FIREBASE_SDK = "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"
 FIRESTORE_DOCS = f"https://firestore.googleapis.com/v1/projects/{PROJECT_ID}/databases/(default)/documents"
 TEST_UID = "healthcheck-bot"
-STORAGE_PREFIX = "furstclass"   # index.html 의 STORAGE_PREFIX (users/{uid} 문서 안 행사별 필드)
+# 2026-12-24: 점검 대상을 하울수프 27 페이지로 바꿈(사용자 요청). Furst Class 첫 화면은 접속만 확인.
+EVENT_PAGE = "howlsoup27"                 # 사이트 주소 /howlsoup27, 저장소 파일 howlsoup27.html
+EVENT_FILE = "howlsoup27.html"
+STORAGE_PREFIX = "howlsoup27"             # howlsoup27.html 의 STORAGE_PREFIX
+SYNC_DOC = f"events/{STORAGE_PREFIX}/users/{TEST_UID}"   # howlsoup27.html cloudUserDoc() 와 같은 문서
+BOOTH_POSTS_DOC = "boothPosts/howlsoup27"  # 방문자가 모두 읽는 부스 글 문서
 
 # 무료 플랜 하루 한도
 FIRESTORE_LIMITS = {"read": 50000, "write": 20000, "delete": 20000}   # Spark, 태평양 시간 자정 리셋
@@ -93,7 +98,8 @@ def check_url(name, url, must_contain=None):
             if r.status_code != 200:
                 last = f"HTTP {r.status_code}"
                 continue
-            if must_contain and must_contain not in r.text:
+            # r.text 는 charset 이 없으면 latin-1 로 읽어 한글이 깨짐 → 바이트로 비교
+            if must_contain and must_contain.encode("utf-8") not in r.content:
                 last = f"응답은 왔지만 내용이 이상함('{must_contain}' 없음)"
                 continue
             note = f"HTTP 200, {sec:.1f}초"
@@ -109,13 +115,15 @@ def check_url(name, url, must_contain=None):
 
 
 def check_site():
-    home = check_url("첫 화면", SITE, must_contain="const STORAGE_PREFIX =")
+    page = check_url("하울수프 27 화면", SITE + EVENT_PAGE, must_contain=f'const STORAGE_PREFIX = "{STORAGE_PREFIX}"')
+    check_url("첫 화면(Furst Class)", SITE, must_contain="const STORAGE_PREFIX =")
+    check_url("개인정보 처리방침", SITE + "privacy", must_contain="개인정보")
     check_url("오프라인용 sw.js", SITE + "sw.js")
     check_url("관리 화면 admin.html", SITE + "admin.html")
-    check_url("부스컷 이미지", SITE + "booth-cuts/thumbs/A01.webp")
+    check_url("부스컷 이미지", SITE + "booth-cuts/howlsoup27/thumbs/A01.webp")
     check_url("Firebase SDK (gstatic)", FIREBASE_SDK)
-    if home is not None:
-        check_deploy(home.content.decode("utf-8", "replace"))
+    if page is not None:
+        check_deploy(page.content.decode("utf-8", "replace"))
 
 
 # ---------------------------------------------------------------- 2. 배포
@@ -126,8 +134,8 @@ def git(*args):
 def check_deploy(live_html):
     ref = os.environ.get("HC_MAIN_REF", "origin/main")
     try:
-        main_html = git("show", f"{ref}:index.html")
-        changed_at = int(git("log", "-1", "--format=%ct", ref, "--", "index.html").strip())
+        main_html = git("show", f"{ref}:{EVENT_FILE}")
+        changed_at = int(git("log", "-1", "--format=%ct", ref, "--", EVENT_FILE).strip())
     except (subprocess.CalledProcessError, ValueError, FileNotFoundError) as e:
         add("배포", "사이트가 main 과 같은지", "skip", f"main 기록을 못 읽음 ({e})")
         return
@@ -140,7 +148,7 @@ def check_deploy(live_html):
             f"main 이 {age_min:.0f}분 전에 바뀌어 아직 배포 중일 수 있음 (사이트 {live}, main {want})")
     else:
         add("배포", "사이트가 main 과 같은지", "fail",
-            f"main 의 index.html 이 {age_min:.0f}분 전에 바뀌었는데 사이트는 예전 코드임 "
+            f"main 의 {EVENT_FILE} 이 {age_min:.0f}분 전에 바뀌었는데 사이트는 예전 코드임 "
             f"(사이트 {live}, main {want}). Cloudflare 빌드 실패 가능성 → Workers & Pages → furryboothlist → 배포 확인")
 
 
@@ -208,10 +216,10 @@ def check_sync(sa):
         return
 
     auth = {"Authorization": f"Bearer {id_token}"}
-    doc_url = f"{FIRESTORE_DOCS}/users/{TEST_UID}"
+    doc_url = f"{FIRESTORE_DOCS}/{SYNC_DOC}"
     nonce = uuid.uuid4().hex
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    # 사이트 pushToCloud() 와 같은 모양: users/{uid} = { furstclass: { notes: {...}, ..., updatedAt } }
+    # 사이트 pushToCloud() 와 같은 모양: events/howlsoup27/users/{uid} = { howlsoup27: { notes: {...}, ..., updatedAt } }
     body = {"fields": {STORAGE_PREFIX: {"mapValue": {"fields": {
         "notes": {"mapValue": {"fields": {"HEALTHCHECK": {"stringValue": nonce}}}},
         "updatedAt": {"stringValue": now},
@@ -247,7 +255,7 @@ def check_public_firestore():
     g = "동기화"
     # 보안 규칙: 로그인 안 한 사람은 남의 users 문서를 못 읽어야 함
     try:
-        anon = requests.get(f"{FIRESTORE_DOCS}/users/{TEST_UID}?key={API_KEY}", timeout=20)
+        anon = requests.get(f"{FIRESTORE_DOCS}/{SYNC_DOC}?key={API_KEY}", timeout=20)
         if anon.status_code == 403:
             add(g, "보안 규칙(남의 문서 막힘)", "ok", "로그인 안 한 요청은 거부됨")
         else:
@@ -258,7 +266,7 @@ def check_public_firestore():
 
     # 모두가 읽는 상품 정보 글 문서 (내용 대신 updateTime 만 받음)
     try:
-        bp = requests.get(f"{FIRESTORE_DOCS}/boothPosts/main?key={API_KEY}&mask.fieldPaths=hcNoField", timeout=20)
+        bp = requests.get(f"{FIRESTORE_DOCS}/{BOOTH_POSTS_DOC}?key={API_KEY}&mask.fieldPaths=hcNoField", timeout=20)
         if bp.ok:
             add(g, "상품 정보 글 문서 읽기", "ok", f"마지막 갱신 {bp.json().get('updateTime', '?')}")
         else:
@@ -556,7 +564,7 @@ def report_markdown(problems):
 # 알림(이슈·휴대폰)은 사이트를 실제로 못 쓰게 되는 "치명적" 이상에만 보냄 (사용자 요청, 2026-11-04).
 # 그 밖의 이상(느림, sw.js·관리 화면·부스컷 이미지, 상품 정보 글 문서, 점검용 토큰·통계 API 문제)은
 # 실행 기록 요약과(이슈가 열려 있으면) 이슈 본문의 "참고"에만 남기고 알림은 보내지 않음.
-CRITICAL_SITE_KEYS = {"첫 화면", "Firebase SDK (gstatic)"}
+CRITICAL_SITE_KEYS = {"하울수프 27 화면", "Firebase SDK (gstatic)"}
 NONCRITICAL_SYNC_KEYS = {"상품 정보 글 문서 읽기"}
 
 
