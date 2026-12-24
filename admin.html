@@ -171,8 +171,10 @@
 </head>
 <body>
 <main>
+  <div id="adminHead" hidden>
   <h1>X 글 관리 <span id="eventLabel" style="font-size:0.7em; color:var(--muted);"></span></h1>
   <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 FxTwitter 에서 받아 보여주며, 이 화면에서는 성인(민감한) 글도 본문·이미지를 그대로 보여 줍니다. 본문·이미지는 서버에 저장하지 않습니다.</div>
+  </div>
 
   <div class="panel">
     <div class="row">
@@ -181,7 +183,7 @@
       <span id="authStatus" class="msg"></span>
     </div>
     <div class="msg err" id="gateMsg" style="margin-top:6px;"></div>
-    <details id="setupBox" style="margin-top:8px;">
+    <details id="setupBox" style="margin-top:8px;" hidden>
       <summary>처음 한 번: 반영 권한 설정 방법</summary>
       <div style="margin-top:6px;">
         Firebase 콘솔 → Firestore Database → 규칙에서, 기존 <code>match /databases/{database}/documents { ... }</code> 안에
@@ -1309,7 +1311,7 @@ function refresh(){
   msg.className = "msg";
   msg.textContent = "불러오는 중…";
   // 부스 번호 바뀐 목록(boothIdRenames)을 먼저 읽어야 후보·반영 글 번호를 새 번호로 고칠 수 있음
-  return boothsReady.then(() => Promise.all([loadCandidates(), loadDecisions()])).then(migrateEdits)
+  return loadBoothsOnce().then(() => Promise.all([loadCandidates(), loadDecisions()])).then(migrateEdits)
     .then(moved => applyEmbedStatus().then(fixed => { embedFixed = fixed; return moved; })).then(moved => {
     const fixedNote = embedFixed.length ? ` 사이트에서 "찾을 수 없음"으로 나오던 글 ${embedFixed.length}개를 링크 카드로 바꿨습니다 (${[...new Set(embedFixed)].join(", ")}).` : "";
     msg.textContent = (!decisionsReadable
@@ -1417,9 +1419,10 @@ function isBoothPostsAdmin() {
 function updateAuthUI(){
   document.getElementById("loginBtn").style.display = currentUser ? "none" : "";
   document.getElementById("logoutBtn").style.display = currentUser ? "" : "none";
+  // UID 는 운영자 확인이 끝난 뒤에만 보여 줌 (checkAdmin → showAdminChrome)
   document.getElementById("authStatus").innerHTML = currentUser
-    ? `${escapeHtml(currentUser.email || "")} · UID <code>${escapeHtml(currentUser.uid)}</code>`
-    : "반영·제외하려면 로그인하세요.";
+    ? `${escapeHtml(currentUser.email || "")}`
+    : "";
   document.getElementById("rulesText").textContent = rulesText(currentUser && currentUser.uid);
 }
 document.getElementById("loginBtn").addEventListener("click", () => {
@@ -1438,12 +1441,23 @@ document.getElementById("copyRulesBtn").addEventListener("click", () => {
    읽어 봄(문서가 없어도 됨). 읽히면 운영자, 권한 오류면 운영자가 아님 → 목록을 보여주지 않음.
    후보 파일은 GitHub 공개 저장소에 있어서 완전히 숨기는 것은 아니고, 이 화면에서만 가림. */
 let adminLoaded = false;
+// 2026-12-24 (사용자 요청): 운영자가 아니면 화면에 아무 내용도 보이지 않게 함.
+// 로그인 전에는 로그인 버튼만, 운영자가 아닌 계정은 짧은 안내와 로그아웃 버튼만 보이고,
+// 제목·설명·규칙 설정 안내·UID·목록은 운영자 확인이 끝난 뒤에만 보여 줌. 부스 목록도 그때 받음.
+function showAdminChrome(on){
+  document.getElementById("adminArea").hidden = !on;
+  document.getElementById("adminHead").hidden = !on;
+  document.getElementById("setupBox").hidden = !on;
+  if(on && currentUser){
+    document.getElementById("authStatus").innerHTML =
+      `${escapeHtml(currentUser.email || "")} · UID <code>${escapeHtml(currentUser.uid)}</code>`;
+  }
+}
 function checkAdmin(user){
-  const area = document.getElementById("adminArea");
   const gate = document.getElementById("gateMsg");
-  area.hidden = true;
+  showAdminChrome(false);
   if(!user){
-    gate.textContent = "운영자 계정으로 로그인하세요.";
+    gate.textContent = "";
     // 이 화면은 성인 글 이미지도 그대로 보여 주므로, 로그아웃하면 그려 둔 목록과 글 저장본을 지움 (2026-12-02)
     if(adminLoaded){ document.getElementById("list").innerHTML = ""; adminLoaded = false; }
     clearFxCache();
@@ -1453,12 +1467,12 @@ function checkAdmin(user){
   db.collection("boothPosts").doc("admin").get().then(() => {
     if(currentUser !== user) return;
     gate.textContent = "";
-    area.hidden = false;
-    if(!adminLoaded){ adminLoaded = true; boothsReady.then(refresh); loadHealth(); }
+    showAdminChrome(true);
+    if(!adminLoaded){ adminLoaded = true; loadBoothsOnce().then(refresh); loadHealth(); }
   }).catch(err => {
     if(currentUser !== user) return;
     gate.textContent = err && err.code === "permission-denied"
-      ? "이 계정은 관리 권한이 없습니다. 운영자라면 아래 \"반영 권한 설정 방법\"대로 Firebase 규칙을 넣어 주세요."
+      ? "이 계정으로는 볼 수 없는 페이지입니다."
       : `권한 확인 실패: ${(err && (err.code || err.message)) || err}`;
   });
 }
@@ -1572,7 +1586,11 @@ document.getElementById("healthModeBtn").addEventListener("click", () => {
 
 
 updateAuthUI();
-const boothsReady = loadBooths().catch(() => {}).then(() => fillManualBooths(""));
+// 부스 목록은 운영자 확인 뒤 처음 필요할 때 한 번만 받음
+let boothsReady = null;
+function loadBoothsOnce(){
+  return boothsReady || (boothsReady = loadBooths().catch(() => {}).then(() => fillManualBooths("")));
+}
 </script>
 </body>
 </html>
