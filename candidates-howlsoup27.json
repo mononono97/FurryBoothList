@@ -1,6 +1,38 @@
 {
- "updatedAt": "2026-12-24T10:46:55+00:00",
+ "updatedAt": "2026-12-24T11:15:42+00:00",
  "posts": [
+  {
+   "id": "2136053789484351854",
+   "handle": "ccyuumi",
+   "booths": [
+    "D07"
+   ],
+   "boothNames": [
+    "너랑,유미랑!"
+   ],
+   "created": "2026-12-24T10:58:04+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=PULLNRAWWL",
+    "links": [
+     "https://witchform.com/payform/?uuid=PULLNRAWWL",
+     "https://forms.gle/XutxxwN4cPhYwFQ38"
+    ],
+    "start": "",
+    "end": "2027-01-14"
+   },
+   "foundAt": "2026-12-24T11:15:37+00:00",
+   "autoApproved": "2026-12-24T11:15:41.990Z"
+  },
   {
    "id": "2136027088704634902",
    "handle": "kannip_3",
@@ -325,6 +357,35 @@
    "foundAt": "2026-12-24T03:31:49+00:00"
   },
   {
+   "id": "2135931007413162420",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-24T02:50:10+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T11:15:37+00:00",
+   "autoApproved": "2026-12-24T11:15:41.990Z"
+  },
+  {
    "id": "2135930350769758343",
    "handle": "Br_eaduck",
    "booths": [
@@ -625,9 +686,12 @@
    },
    "reasons": [
     "행사·부스",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
-   "foundAt": "2026-12-23T16:17:36+00:00"
+   "foundAt": "2026-12-23T16:17:36+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "skip"
   },
   {
    "id": "2135718336000614863",
