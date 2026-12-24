@@ -33,6 +33,7 @@
   python tools/delete_user_data.py                       # dry-run (건수만)
   python tools/delete_user_data.py --delete --scheduled  # 예약 실행 (날짜·완료 기록 확인 후 삭제)
   python tools/delete_user_data.py --delete --confirm "삭제 2026-12-31"   # 수동 실행
+  python tools/delete_user_data.py --round howlsoup27 ...                # 하울수프 27 차례(2027-01-30, 확인 문구 "삭제 2027-01-30")
 """
 import argparse
 import datetime as dt
@@ -52,6 +53,24 @@ FIRESTORE = f"https://firestore.googleapis.com/v1/projects/{PROJECT_ID}/database
 AUTH = f"https://identitytoolkit.googleapis.com/v1/projects/{PROJECT_ID}"
 RULES = f"https://firebaserules.googleapis.com/v1/projects/{PROJECT_ID}"
 MARKER = f"{FIRESTORE}/boothPosts/dataDeletion"
+
+# 삭제 차례(--round). 2026-12-24 추가: 하울수프 27 기록은 개인정보 처리방침·로그인 안내대로 2027-01-30 에 지움.
+#   furstclass(기본): 위 상수 그대로 (2026-12-31, 하울수프 27 기록·계정은 남김)
+#   howlsoup27: 2027-01-30, 남기는 행사 없음 = 운영자·헬스체크를 뺀 모든 계정과 users/*, events/*/users/* 문서를 지움.
+#               완료 기록은 boothPosts/dataDeletion-howlsoup27 (12/31 기록과 따로)
+ROUNDS = {
+    "furstclass": {"date": DELETE_DATE, "keep_events": set(KEEP_EVENTS), "marker": "dataDeletion"},
+    "howlsoup27": {"date": "2027-01-30", "keep_events": set(), "marker": "dataDeletion-howlsoup27"},
+}
+
+
+def configure(name):
+    global DELETE_DATE, CONFIRM_TEXT, KEEP_EVENTS, MARKER
+    r = ROUNDS[name]
+    DELETE_DATE = r["date"]
+    CONFIRM_TEXT = f"삭제 {DELETE_DATE}"
+    KEEP_EVENTS = r["keep_events"]
+    MARKER = f"{FIRESTORE}/boothPosts/{r['marker']}"
 KST = ZoneInfo("Asia/Seoul")
 
 
@@ -199,8 +218,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--delete", action="store_true", help="실제로 삭제 (없으면 dry-run)")
     ap.add_argument("--scheduled", action="store_true", help="예약 실행: 완료 기록이 있으면 건너뜀")
-    ap.add_argument("--confirm", default="", help=f"수동 삭제 확인 문구: {CONFIRM_TEXT}")
+    ap.add_argument("--confirm", default="", help="수동 삭제 확인 문구: 삭제 <삭제일>")
+    ap.add_argument("--round", choices=sorted(ROUNDS), default="furstclass", help="삭제 차례 (기본 furstclass = 2026-12-31)")
     args = ap.parse_args()
+    configure(args.round)
 
     raw = os.environ.get("FIREBASE_SA_KEY", "").strip()
     if not raw:
@@ -211,7 +232,7 @@ def main():
     today = dt.datetime.now(KST).date()
     start = dt.date.fromisoformat(DELETE_DATE)
     in_window = start <= today < start + dt.timedelta(days=WINDOW_DAYS)
-    log(f"오늘(한국 시간): {today} / 예약 삭제일: {DELETE_DATE} / 모드: {'삭제' if args.delete else 'dry-run(건수만)'}")
+    log(f"삭제 차례: {args.round} / 오늘(한국 시간): {today} / 예약 삭제일: {DELETE_DATE} / 모드: {'삭제' if args.delete else 'dry-run(건수만)'}")
 
     marker = read_marker(s)
     if marker:
