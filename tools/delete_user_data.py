@@ -4,6 +4,7 @@
   1. Firestore `users/*` 문서 전체 (메모·방문 상태·예산·쓴 돈·우선순위·선입금·입금자명 등 동기화된 앱 데이터)
   2. Firebase Authentication 사용자 계정 전체 (Google 로그인으로 남은 이름·이메일·사진)
   3. 다른 행사 페이지의 기록 `events/{행사}/users/{uid}` 중 위 2에서 계정이 지워지는 사람의 문서
+     (단, KEEP_EVENTS 에 적힌 진행 중인 행사는 제외. 아래 "지우지 않는 것" 참고)
      (하울수프 27 등. 2026-12-15부터 Furst Class 와 다른 문서에 저장함. 계정이 지워지면 UID가 바뀌어
       다시 쓸 수 없는 기록이 되므로 함께 지움. 남기는 계정(운영자·헬스체크)의 문서는 남김)
 
@@ -12,6 +13,10 @@
   - 운영자 로그인 계정: Firestore 규칙의 `request.auth.uid == "..."`에 적힌 UID를 자동으로 찾아 계정만 남김
     (Google 계정을 지웠다가 다시 로그인하면 UID가 새로 생겨 관리 화면 권한이 끊기기 때문).
     운영자의 users/ 문서(앱 데이터)는 다른 사람과 똑같이 지움. 환경 변수 KEEP_UIDS(쉼표 구분)로 더 남길 수 있음.
+  - 진행 중인 행사(KEEP_EVENTS, 지금은 하울수프 27)의 기록 `events/{행사}/users/*` 전체와,
+    그 기록이 있는 사람의 로그인 계정 (2026-12-24 추가). 하울수프 27 페이지는 로그인할 때
+    "2027-01-30 일괄 삭제"라고 안내하고 동의를 받으므로, 12/31에 지우면 행사(2027-01-16) 전에 기록이 사라짐.
+    이 계정들의 Furst Class 기록(users/{uid} 문서)은 다른 사람과 똑같이 지움.
   - boothPosts/* (상품 글 반영·선입금 정보 같은 운영 데이터), 기기에 남은 localStorage
 
 안전장치
@@ -42,6 +47,7 @@ DELETE_DATE = "2026-12-31"                 # index.html 의 DATA_DELETE_DATE 와
 CONFIRM_TEXT = f"삭제 {DELETE_DATE}"
 WINDOW_DAYS = 7                            # 예약이 밀려도 이 기간 안에서만 삭제
 TEST_UID = "healthcheck-bot"
+KEEP_EVENTS = {"howlsoup27"}               # 아직 진행 중인 행사: 이 행사 기록과 그 계정은 지우지 않음(따로 일괄 삭제)
 FIRESTORE = f"https://firestore.googleapis.com/v1/projects/{PROJECT_ID}/databases/(default)/documents"
 AUTH = f"https://identitytoolkit.googleapis.com/v1/projects/{PROJECT_ID}"
 RULES = f"https://firebaserules.googleapis.com/v1/projects/{PROJECT_ID}"
@@ -110,6 +116,12 @@ def list_event_user_docs(s):
         ev_id = ev.rsplit("/", 1)[-1]
         names += list_names(f"events/{ev_id}/users", f"Firestore events/{ev_id}/users 목록")
     return names
+
+
+def event_of(name):
+    """.../documents/events/{행사}/users/{uid} 에서 행사 id."""
+    parts = name.split("/")
+    return parts[-3] if len(parts) >= 3 else ""
 
 
 def list_auth_users(s):
@@ -216,13 +228,17 @@ def main():
     auth_del = [u["localId"] for u in users if u["localId"] not in keep]
     kept = [u["localId"] for u in users if u["localId"] in keep]
     ev_docs = list_event_user_docs(s)
-    ev_del = [n for n in ev_docs if n.rsplit("/", 1)[-1] not in keep]
+    ev_kept_uids = {n.rsplit("/", 1)[-1] for n in ev_docs if event_of(n) in KEEP_EVENTS}
+    auth_del = [u for u in auth_del if u not in ev_kept_uids]
+    kept_ev = [u["localId"] for u in users if u["localId"] in ev_kept_uids and u["localId"] not in keep]
+    ev_del = [n for n in ev_docs if event_of(n) not in KEEP_EVENTS and n.rsplit("/", 1)[-1] not in keep]
 
     log("")
     log("== 삭제 전 건수 ==")
     log(f"Firestore users/ 문서: 전체 {len(docs)}개 → 삭제 대상 {len(docs_del)}개 (헬스체크 문서 {len(docs) - len(docs_del)}개 남김)")
     log(f"다른 행사 events/*/users/ 문서: 전체 {len(ev_docs)}개 → 삭제 대상 {len(ev_del)}개 (남기는 계정의 문서 {len(ev_docs) - len(ev_del)}개 남김)")
-    log(f"로그인 계정: 전체 {len(users)}개 → 삭제 대상 {len(auth_del)}개, 남김 {len(kept)}개")
+    log(f"로그인 계정: 전체 {len(users)}개 → 삭제 대상 {len(auth_del)}개, 남김 {len(kept) + len(kept_ev)}개"
+        f" (운영·헬스체크 {len(kept)}개, 진행 중인 행사 {', '.join(sorted(KEEP_EVENTS))} 기록이 있는 계정 {len(kept_ev)}개)")
     if ok:
         log(f"  운영자 UID(규칙에서 찾음): {len(admins)}개 " + ", ".join(mask(u) for u in sorted(admins)))
     for u in kept:
@@ -244,13 +260,13 @@ def main():
     log("\n== 삭제 시작 ==")
     n_docs = delete_docs(s, docs_del + ev_del)
     n_auth, errors = delete_auth(s, auth_del)
-    write_marker(s, n_docs, n_auth, len(kept))
+    write_marker(s, n_docs, n_auth, len(kept) + len(kept_ev))
 
     left_docs = [n for n in list_user_docs(s) if n.rsplit("/", 1)[-1] != TEST_UID]
-    left_docs += [n for n in list_event_user_docs(s) if n.rsplit("/", 1)[-1] not in keep]
-    left_auth = [u for u in list_auth_users(s) if u["localId"] not in keep]
+    left_docs += [n for n in list_event_user_docs(s) if event_of(n) not in KEEP_EVENTS and n.rsplit("/", 1)[-1] not in keep]
+    left_auth = [u for u in list_auth_users(s) if u["localId"] not in keep and u["localId"] not in ev_kept_uids]
     log("\n== 결과 ==")
-    log(f"지운 Firestore 문서 {n_docs}개, 지운 로그인 계정 {n_auth}개, 남긴 계정 {len(kept)}개")
+    log(f"지운 Firestore 문서 {n_docs}개, 지운 로그인 계정 {n_auth}개, 남긴 계정 {len(kept) + len(kept_ev)}개")
     log(f"삭제 후 남은 대상: 문서 {len(left_docs)}개, 계정 {len(left_auth)}개 (그 사이 새로 로그인한 사람이 있으면 0이 아닐 수 있음)")
     if errors:
         sys.exit(1)
