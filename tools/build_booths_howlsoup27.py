@@ -288,6 +288,7 @@ HANDLES_USER = {
     "H04": {"단양": "FLUFFY_Brand"},
     "H05": {"치에": "Chiech1_E", "Ju_E": "jyuri_8"},
     "A16": {"레비벅스": "Levy_comet"},
+    "A13": {"Adoketa": "ADKT0448"},
     "A17": {"하모니아": "hamonia_ppn"},
     "D06": {"Art_gato": "Rlat_Katze"},
     "D10": {"manatails": "manatails"},

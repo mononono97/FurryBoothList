@@ -14,6 +14,7 @@
     python3 tools/fetch_avatars.py --force        # 이미 있는 사진도 다시 받기
     python3 tools/fetch_avatars.py ringo2ALS ...  # 특정 아이디만 받기
     python3 tools/fetch_avatars.py --delay 3      # 요청 간격(초) 조절, 기본 2초
+    python3 tools/fetch_avatars.py --howlsoup27   # 하울수프 27 부스원(howlsoup27.html 의 BOOTHS) 사진 받기
 
 Playwright 를 함께 쓰려면(선택):
     pip install playwright && python -m playwright install chromium
@@ -155,6 +156,14 @@ def find_via_playwright(handle):
         page.close()
 
 
+def howlsoup27_handles():
+    """하울수프 27 페이지(howlsoup27.html)의 BOOTHS 줄에서 부스원 X 아이디를 모음 (2026-12-24 추가)"""
+    html = (ROOT / "howlsoup27.html").read_text(encoding="utf-8")
+    m = re.search(r"^const BOOTHS = (.*);$", html, re.M)
+    booths = json.loads(m.group(1)) if m else []
+    return sorted({p["twitter"] for b in booths for p in b.get("members", []) if p.get("twitter")}, key=str.lower)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--force" in sys.argv
@@ -163,9 +172,14 @@ def main():
         delay = float(sys.argv[sys.argv.index("--delay") + 1])
         args = [a for a in args if a != sys.argv[sys.argv.index("--delay") + 1]]
 
-    handles = args or sorted(
-        {m["avatar"] for b in build_booths.build() for m in b["members"] if m["avatar"]}, key=str.lower
-    )
+    if args:
+        handles = args
+    elif "--howlsoup27" in sys.argv:
+        handles = howlsoup27_handles()
+    else:
+        handles = sorted(
+            {m["avatar"] for b in build_booths.build() for m in b["members"] if m["avatar"]}, key=str.lower
+        )
     AVATAR_DIR.mkdir(exist_ok=True)
     ok, skipped, failed = 0, 0, []
     for i, handle in enumerate(handles, 1):
