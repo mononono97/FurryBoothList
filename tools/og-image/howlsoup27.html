@@ -1,0 +1,52 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- 하울수프 27 링크 공유 미리보기 이미지(og/howlsoup27.png, 1200x630) 원본. 다시 만드는 법은 tools/og-image/render.js 맨 위 설명 참고.
+     글꼴 파일(noto-sans-kr-*.woff2)은 저장소에 넣지 않음: render.js 설명대로 이 폴더에 받아 둔 뒤 그림. -->
+<style>
+@font-face{font-family:N;font-weight:500;src:url(noto-sans-kr-latin-500-normal.woff2)}
+@font-face{font-family:N;font-weight:500;src:url(noto-sans-kr-korean-500-normal.woff2)}
+@font-face{font-family:N;font-weight:700;src:url(noto-sans-kr-latin-700-normal.woff2)}
+@font-face{font-family:N;font-weight:700;src:url(noto-sans-kr-korean-700-normal.woff2)}
+@font-face{font-family:N;font-weight:900;src:url(noto-sans-kr-latin-900-normal.woff2)}
+@font-face{font-family:N;font-weight:900;src:url(noto-sans-kr-korean-900-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;background:#fff;font-family:N,sans-serif;color:#444894;position:relative}
+#conf{position:absolute;inset:0}
+.card{position:absolute;left:70px;top:92px;right:70px;bottom:70px;background:#fff;border:6px solid #444894;border-radius:36px;box-shadow:12px 12px 0 #444894;padding:52px 60px 0}
+.logo{display:flex;align-items:center;gap:14px;font-weight:900}
+.word{display:flex;flex-direction:column;font-size:40px;line-height:1;letter-spacing:.01em}
+.word>span{display:flex;align-items:center}.word>span:last-child{margin-left:8px}
+.paw{width:.82em;height:.82em;margin:0 .04em;fill:currentColor}
+.num{font-size:96px;line-height:.9;font-style:italic;letter-spacing:-.04em}
+h1{font-size:76px;font-weight:900;letter-spacing:-.02em;margin-top:30px;line-height:1.1}
+.sub{font-size:34px;font-weight:700;color:#5a5d8f;margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#dc607c;margin:0 18px;vertical-align:middle;position:relative;top:-3px}
+.en{font-size:24px;font-weight:500;color:#6a6d98;margin-top:6px}
+.chips{display:flex;gap:16px;margin-top:34px}
+.chip{font-size:27px;font-weight:900;color:#fff;padding:9px 24px 11px;border:4px solid #444894;border-radius:999px;box-shadow:5px 5px 0 #444894}
+.c1{background:#dc607c}.c2{background:#5ca0c8}.c3{background:#4cac58}.c4{background:#e8a850;color:#2f3270}
+.stripe{position:absolute;left:60px;right:60px;bottom:-6px;height:14px;display:flex;border-radius:7px 7px 0 0;overflow:hidden}
+.stripe i{flex:1}
+</style></head><body>
+<svg id="conf" viewBox="0 0 1200 630"></svg>
+<div class="card">
+ <div class="logo"><span class="word"><span>H<svg class="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>WL</span><span>S<svg class="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><ellipse cx="5.6" cy="9.6" rx="2.1" ry="2.6"/><ellipse cx="9.6" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="14.4" cy="5.6" rx="2.1" ry="2.7"/><ellipse cx="18.4" cy="9.6" rx="2.1" ry="2.6"/></svg>UP</span></span><span class="num">27</span></div>
+ <h1>하울수프 27 부스 목록</h1>
+ <div class="sub">2027. 1. 16 (토)<span class="dot"></span>수원메쎄 2홀</div>
+ <div class="chips"><span class="chip c1">부스 152곳</span><span class="chip c2">배치도</span><span class="chip c3">관심 부스와 메모</span><span class="chip c4">선입금 정리</span></div>
+ <div class="stripe"><i style="background:#dc607c"></i><i style="background:#5ca0c8"></i><i style="background:#4cac58"></i><i style="background:#e8a850"></i><i style="background:#444894"></i></div>
+</div>
+<script>
+const C=["#dc607c","#5ca0c8","#4cac58","#e8a850","#444894"];let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const svg=document.getElementById('conf');let out="";const pts=[];
+function free(x,y){ // keep confetti around the card edges, not over text
+  if(x>110&&x<1090&&y>130&&y<520) return false;
+  for(const p of pts) if(Math.hypot(p[0]-x,p[1]-y)<62) return false; return true;}
+let n=0,tries=0;while(n<46&&tries<5000){tries++;const x=r()*1200,y=r()*630;if(!free(x,y))continue;pts.push([x,y]);n++;
+ const c=C[Math.floor(r()*5)],t=Math.floor(r()*5),a=Math.floor(r()*180);
+ if(t==0) out+=`<circle cx="${x}" cy="${y}" r="${7+r()*6}" fill="${c}"/>`;
+ else if(t==1) out+=`<circle cx="${x}" cy="${y}" r="${10+r()*6}" fill="none" stroke="${c}" stroke-width="5"/>`;
+ else if(t==2) out+=`<polygon points="0,-13 12,9 -12,9" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+ else if(t==3) out+=`<rect x="-17" y="-4" width="34" height="8" rx="4" fill="${c}" transform="translate(${x} ${y}) rotate(${a})"/>`;
+ else out+=`<path d="M-20 0 q5 -7 10 0 t10 0 t10 0 t10 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${a%40-20})"/>`;}
+svg.innerHTML=out;
+</script></body></html>
