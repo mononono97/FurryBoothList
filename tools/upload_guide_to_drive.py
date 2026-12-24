@@ -2,7 +2,9 @@
 
 - 새 파일을 만들지 않고 같은 파일 ID의 내용만 바꾸므로 드라이브 공유 링크(사이트 도움말 버튼)가 그대로임.
 - 드라이브 "버전 관리"에 이전 판이 남고, keepRevisionForever=true 로 올려 30일·100개 자동 삭제 대상에서도 빠짐.
-- 올릴 파일 ID는 index.html 의 HELP_GUIDE_URL(ko/en/jp)에서 읽음. 사이트 링크와 업로드 대상이 어긋날 일이 없음.
+- 올릴 파일 ID는 howlsoup27.html 의 HELP_GUIDE_URL(ko/en/jp)에서 읽음. 사이트 링크와 업로드 대상이 어긋날 일이 없음.
+  (2026-12-24 하울수프 27 판부터. index.html(Furst Class)도 같은 세 파일을 가리킴)
+- 올릴 때 드라이브 파일 이름도 저장소 파일 이름으로 바꿈(예전 판 이름 "Furst-Class-…"이 남지 않게).
 - 드라이브 쪽 내용(md5)이 이미 같으면 건너뜀(같은 내용으로 버전이 쌓이지 않게).
 
 인증: 서비스 계정 JSON 키를 환경 변수 GDRIVE_SA_KEY 로 받음(GitHub Actions 비밀값).
@@ -23,13 +25,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUIDE_DIR = os.path.join(ROOT, "docs", "guide")
-INDEX_HTML = os.path.join(ROOT, "index.html")
+INDEX_HTML = os.path.join(ROOT, "howlsoup27.html")
 
 # 언어 → 저장소 안 PDF 파일 이름 (프로젝트 공유 폴더 guide/ 의 이름과 같게 둠)
 LOCAL_FILES = {
-    "ko": "Furst-Class-부스목록-사용법.pdf",
-    "en": "Furst-Class-Booth-List-Guide-EN.pdf",
-    "jp": "Furst-Class-Booth-List-Guide-JP.pdf",
+    "ko": "하울수프27-부스목록-사용법.pdf",
+    "en": "Howl-Soup-27-Booth-List-Guide-EN.pdf",
+    "jp": "Howl-Soup-27-Booth-List-Guide-JP.pdf",
 }
 
 API = "https://www.googleapis.com/drive/v3/files/"
@@ -38,12 +40,12 @@ FIELDS = "id,name,mimeType,md5Checksum,size,modifiedTime,headRevisionId,capabili
 
 
 def drive_ids_from_index():
-    """index.html 의 HELP_GUIDE_URL 에서 언어별 드라이브 파일 ID를 꺼냄."""
+    """howlsoup27.html 의 HELP_GUIDE_URL 에서 언어별 드라이브 파일 ID를 꺼냄."""
     with open(INDEX_HTML, encoding="utf-8") as f:
         html = f.read()
     m = re.search(r"const HELP_GUIDE_URL\s*=\s*\{(.*?)\};", html, re.S)
     if not m:
-        sys.exit("index.html 에서 HELP_GUIDE_URL 을 찾지 못함")
+        sys.exit("howlsoup27.html 에서 HELP_GUIDE_URL 을 찾지 못함")
     ids = dict(re.findall(r'(\w+)\s*:\s*"https://drive\.google\.com/file/d/([\w-]+)', m.group(1)))
     missing = [k for k in LOCAL_FILES if k not in ids]
     if missing:
@@ -81,11 +83,11 @@ def get_meta(s, file_id):
 
 
 def upload_new_version(s, file_id, path):
-    """재개 가능 업로드(5MB 넘는 PDF도 됨)로 기존 파일 내용만 교체 = 새 버전."""
+    """재개 가능 업로드(5MB 넘는 PDF도 됨)로 기존 파일 내용을 교체 = 새 버전. 파일 이름도 저장소 파일 이름으로."""
     params = {"uploadType": "resumable", "keepRevisionForever": "true",
               "supportsAllDrives": "true", "fields": FIELDS}
     size = os.path.getsize(path)
-    r = s.patch(UPLOAD_API + file_id, params=params, json={},
+    r = s.patch(UPLOAD_API + file_id, params=params, json={"name": os.path.basename(path)},
                 headers={"X-Upload-Content-Type": "application/pdf",
                          "X-Upload-Content-Length": str(size)})
     r.raise_for_status()

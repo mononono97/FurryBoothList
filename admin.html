@@ -19,10 +19,10 @@
 <title>X 글 관리</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <script>
-  // 사이트와 같은 테마 설정(furstclass-theme)을 따름
+  // 사이트와 같은 테마 설정(howlsoup27-theme)을 따름
   (function(){
     var saved = null;
-    try { saved = localStorage.getItem("furstclass-theme"); } catch (e) {}
+    try { saved = localStorage.getItem("howlsoup27-theme"); } catch (e) {}
     var dark = saved === "dark" || (saved !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   })();
@@ -104,10 +104,10 @@
     background:var(--ok); color:#fff; font-size:11.5px; font-weight:700;
   }
   .booth-card .thumb{
-    width:100%; aspect-ratio:3/4; margin:0 auto 8px; border-radius:10px; overflow:hidden; background:var(--chip-bg);
+    width:100%; aspect-ratio:3/2; /* 하울수프 27 부스컷은 가로형 3:2 */ margin:0 auto 8px; border-radius:10px; overflow:hidden; background:var(--chip-bg);
     display:flex; align-items:center; justify-content:center;
   }
-  .booth-card .thumb img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .booth-card .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
   .booth-card .thumb .fallback{ font-size:28px; font-weight:700; color:var(--muted); }
   .booth-card .name{ font-weight:700; font-size:13px; word-break:keep-all; overflow-wrap:anywhere; }
   .booth-card .rep{ color:var(--muted); font-size:11.5px; word-break:keep-all; overflow-wrap:anywhere; }
@@ -138,6 +138,9 @@
   /* 부스 인포(상단 고정, 2026-12-02): 사이트 부스 상세에서 맨 위에 "부스 인포" 라벨로 보일 글 */
   .reasons span.pin-tag{ background:#e8a850; color:#2f3270; font-weight:700; }
   .reasons span.pin-hint{ border:1px dashed #e8a850; background:transparent; }
+  /* 자동 반영(2026-12-23 하울수프 27): 수집기가 바로 올린 글. 부스 글이 아니면 "내리기" */
+  .reasons span.auto-tag{ background:#5ca0c8; color:#fff; font-weight:700; }
+  button.danger{ border-color:#d64545; color:#d64545; }
   .pin-check{ display:inline-flex; gap:4px; align-items:center; font-size:12.5px; }
   .booth-card .pinned{ color:#9a6416; font-size:11px; font-weight:700; margin-top:2px; }
   html[data-theme="dark"] .booth-card .pinned{ color:#e8a850; }
@@ -168,8 +171,10 @@
 </head>
 <body>
 <main>
-  <h1>X 글 관리</h1>
+  <div id="adminHead" hidden>
+  <h1>X 글 관리 <span id="eventLabel" style="font-size:0.7em; color:var(--muted);"></span></h1>
   <div class="sub">사이트에 보여줄 X 글을 고릅니다. 글은 FxTwitter 에서 받아 보여주며, 이 화면에서는 성인(민감한) 글도 본문·이미지를 그대로 보여 줍니다. 본문·이미지는 서버에 저장하지 않습니다.</div>
+  </div>
 
   <div class="panel">
     <div class="row">
@@ -178,12 +183,12 @@
       <span id="authStatus" class="msg"></span>
     </div>
     <div class="msg err" id="gateMsg" style="margin-top:6px;"></div>
-    <details id="setupBox" style="margin-top:8px;">
+    <details id="setupBox" style="margin-top:8px;" hidden>
       <summary>처음 한 번: 반영 권한 설정 방법</summary>
       <div style="margin-top:6px;">
         Firebase 콘솔 → Firestore Database → 규칙에서, 기존 <code>match /databases/{database}/documents { ... }</code> 안에
         아래 블록을 추가하고 게시하세요. UID는 로그인하면 위에 표시됩니다.
-        사이트는 반영 목록(<code>main</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
+        사이트는 반영 목록(하울수프 27 <code>howlsoup27</code>, 지난 행사 Furst Class <code>main</code>)만 읽을 수 있고, 관리 화면과 반영·제외는 이 UID 계정만 쓸 수 있습니다.
         <pre id="rulesText"></pre>
         <button type="button" id="copyRulesBtn">규칙 복사</button>
       </div>
@@ -221,6 +226,7 @@
 
   <div class="tabs" id="tabs">
     <button type="button" data-tab="pending" class="active">대기</button>
+    <button type="button" data-tab="auto">자동 반영</button>
     <button type="button" data-tab="approved">반영됨</button>
     <button type="button" data-tab="excluded">제외됨</button>
     <button type="button" data-tab="preorder">선입금 정보</button>
@@ -238,9 +244,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 /* ---------- 상품 글·행사 안내 글 관리 화면 ----------
-   후보: GitHub Actions(tools/collect_booth_posts.py)가 x-post-feed 브랜치에 쌓는 candidates.json
-     posts:    부스장·부스원 계정의 상품 글 후보 + RT 계정(@furstclassrt)이 리트윗한 글   official: 공식 계정(@FURSTCLASS_KR)의 글 후보
-   결정: Firestore boothPosts/main 문서
+   후보: GitHub Actions(tools/collect_booth_posts.py --event=howlsoup27)가 x-post-feed 브랜치에 쌓는 candidates-howlsoup27.json
+     posts:    부스장·부스원 계정의 상품 글 후보 + RT 계정(@HowlSoup_RT)이 리트윗한 글
+   결정: Firestore boothPosts/howlsoup27 문서
      approved: { 글id: { booth: "A02", handle: "아이디", at: ISO 시각, sensitive } }  ← 사이트가 부스 상세에 표시
      excluded: { 글id: true }                                                      ← 상품 글 대기 목록에서 숨김
      official: { 글id: { handle, at } }                                            ← 사이트가 행사 안내 탭에 표시
@@ -248,7 +254,6 @@
    X 약관에 맞추려고 글 본문·이미지는 후보 파일에도 Firestore 에도 저장하지 않고, 화면에는 X 공식 임베드로만 보여줌 (2026-10-05).
    쓰기 권한은 Firestore 규칙에서 운영자 UID 에게만 줌(이 화면 위쪽 "반영 권한 설정 방법").
 ------------------------------------------ */
-const CANDIDATES_URL = "https://raw.githubusercontent.com/mononono97/FurryBoothList/x-post-feed/candidates.json";
 const firebaseConfig = {
   apiKey: "AIzaSyAoTXtmEeze9iOAEJOPAKp97H-xn5hyH6w",
   authDomain: "boothlist-4589c.firebaseapp.com",
@@ -266,9 +271,27 @@ if(!window.firebase){
 }
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-const decisionsRef = db.collection("boothPosts").doc("main");
+/* 하울수프 27 전용 (2026-12-24 사용자 요청: 관리 화면에서 Furst Class 를 빼고 하울수프를 메인으로).
+   예전에는 ?event= 로 Furst Class(boothPosts/main)와 하울수프 27을 오갔지만 이제 하울수프 27만 다룸.
+   Firestore boothPosts/main(Furst Class 반영 기록)은 지우지 않았고, Furst Class 페이지(index.html)는 그대로 읽음.
+     doc:        Firestore boothPosts/<doc> (사이트도 같은 문서를 읽음)
+     page:       부스 목록(BOOTHS 줄)을 읽어 올 사이트 파일
+     candidates: 수집기 후보 파일(x-post-feed 브랜치, 2026-12-23 수집 시작)
+     cutDir:     부스컷 폴더(목록 카드는 thumbs/ 의 작은 그림)
+     auto:       수집기가 부스가 정해진 후보를 바로 반영함. 운영자는 반영됨 탭에서 부스 글이 아닌 것만 "내리기"
+     official:   행사 안내 글을 고르는 공식 계정. 하울수프 27 페이지는 공식 글을 FxTwitter 로 직접 받아서 이 화면에서 고르지 않음 */
+const EV = { label: "하울수프 27", doc: "howlsoup27", page: "howlsoup27.html",
+  candidates: "https://raw.githubusercontent.com/mononono97/FurryBoothList/x-post-feed/candidates-howlsoup27.json",
+  cutDir: "booth-cuts/howlsoup27", official: null, auto: true };
+const decisionsRef = db.collection("boothPosts").doc(EV.doc);
 const FieldValue = firebase.firestore.FieldValue;
-const OFFICIAL_HANDLE = "FURSTCLASS_KR";
+const OFFICIAL_HANDLE = EV.official || "";
+(function renderEventLabel(){
+  document.getElementById("eventLabel").textContent = `· ${EV.label}`;
+  document.title = `X 글 관리 · ${EV.label}`;
+  // 공식 글을 이 화면에서 고르지 않으므로 "행사 안내 글" 버튼을 숨김
+  if(!EV.official) document.querySelector('#modes button[data-mode="official"]').hidden = true;
+})();
 
 let booths = [];
 let boothIdRenames = {};   // index.html 의 BOOTH_ID_RENAMES (예전 부스 번호 → 새 번호)
@@ -305,9 +328,9 @@ function fmtDate(iso){
 // 글 id 는 시간이 지날수록 커지는 숫자(문자열)라 길이 → 사전순으로 비교하면 최신순 정렬이 됨
 function newestFirst(a, b){ return b.length - a.length || (b > a ? 1 : b < a ? -1 : 0); }
 
-/* 부스 목록: index.html 의 BOOTHS 줄을 그대로 읽음 (tools/build_booths.py 가 한 줄로 만들어 둠) */
+/* 부스 목록: 고른 행사 페이지(index.html / howlsoup27.html)의 BOOTHS 줄을 그대로 읽음 (tools/build_booths.py 가 한 줄로 만들어 둠) */
 function loadBooths(){
-  return fetch("index.html", { cache: "no-cache" }).then(r => r.text()).then(html => {
+  return fetch(EV.page, { cache: "no-cache" }).then(r => r.text()).then(html => {
     const m = html.match(/^const BOOTHS = (.*);$/m);
     booths = m ? JSON.parse(m[1]) : [];
     // 번호가 바뀐 부스: 예전 번호 → 새 번호 (index.html 의 BOOTH_ID_RENAMES 줄, 2026-11-12~)
@@ -317,7 +340,11 @@ function loadBooths(){
 }
 const renamedBoothId = id => boothIdRenames[id] || id;
 function loadCandidates(){
-  return fetch(`${CANDIDATES_URL}?t=${Date.now()}`, { cache: "no-store" })
+  if(!EV.candidates){
+    candidates = []; officialCandidates = []; postEdits = {}; embedStatus = {};
+    return Promise.resolve();
+  }
+  return fetch(`${EV.candidates}?t=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : { posts: [] })
     .then(data => {
       candidates = data.posts || [];
@@ -675,8 +702,12 @@ function fetchFxPost(id){
   fxPending.set(id, req);
   return req;
 }
+// X 본문의 &lt; &gt; &amp; 를 원래 글자로 돌린 뒤 이스케이프 (두 번 이스케이프돼 깨져 보이던 문제, 2026-12-24)
+function decodeXEntities(text){
+  return String(text || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
 function fxTextHtml(text){
-  return escapeHtml(text || "").replace(/https?:\/\/[^\s<]+/g, url =>
+  return escapeHtml(decodeXEntities(text)).replace(/https?:\/\/[^\s<]+/g, url =>
     `<a href="${url}" target="_blank" rel="noopener">${url.length > 48 ? url.slice(0, 46) + "…" : url}</a>`);
 }
 function fxPhotoUrl(url, size){
@@ -813,9 +844,27 @@ function pendingRows(){
   const { list, approvedKey, excludedKey } = modeInfo();
   return list.filter(c => !decisions[approvedKey][c.id] && !decisions[excludedKey][c.id]);
 }
+/* 자동 반영 탭 (2026-12-23 사용자 요청): 수집기가 바로 올린 글(approved.{id}.auto) 중 아직 확인하지 않은 글만 최신순으로 모아,
+   "확인"(approved.{id}.autoChecked = true, 사이트에는 그대로)이나 "내리기"(제외)로 한 번에 훑어보게 함 */
+function autoRows(){
+  const byId = new Map(candidates.map(c => [c.id, c]));
+  return Object.keys(decisions.approved)
+    .filter(id => (decisions.approved[id] || {}).auto && !decisions.approved[id].autoChecked)
+    .sort(newestFirst)
+    .map(id => byId.get(id) || { id, handle: decisions.approved[id].handle || "", booths: [decisions.approved[id].booth].filter(Boolean),
+                                  reasons: ["자동 반영"], created: "", sensitive: !!decisions.approved[id].sensitive });
+}
+function markAutoChecked(ids){
+  const patch = {};
+  ids.forEach(id => { patch[id] = { autoChecked: true }; });
+  return writeDecision({ approved: patch }).then(() => {
+    ids.forEach(id => { if(decisions.approved[id]) decisions.approved[id].autoChecked = true; });
+  });
+}
 function rowsForTab(){
   const { list, approvedKey, excludedKey } = modeInfo();
   if(currentTab === "pending") return pendingRows();
+  if(currentTab === "auto") return autoRows();
   const byId = new Map(list.map(c => [c.id, c]));
   const ids = Object.keys(currentTab === "approved" ? decisions[approvedKey] : decisions[excludedKey]).sort(newestFirst);
   return ids.map(id => {
@@ -827,10 +876,11 @@ function rowsForTab(){
   });
 }
 
-function render(){
+function tabLabels(){
   const { approvedKey, excludedKey } = modeInfo();
-  const labels = {
+  return {
     pending: `대기 ${pendingRows().length}`,
+    auto: `자동 반영 확인 ${currentMode === "official" ? 0 : autoRows().length}`,
     approved: `반영됨 ${Object.keys(decisions[approvedKey]).length}`,
     excluded: `제외됨 ${Object.keys(decisions[excludedKey]).length}`,
     preorder: (() => {
@@ -839,11 +889,28 @@ function render(){
       return `선입금 정보 ${rows.filter(c => decisions.approved[c.id].preorder).length}` + (todo ? ` · 확인 필요 ${todo}` : "");
     })(),
   };
-  if(currentMode === "official" && currentTab === "preorder") currentTab = "pending";
+}
+// 글 하나만 목록에서 빼고 탭 숫자만 고침. 위쪽 글이 빠져도 보던 자리가 밀리지 않게, 빠진 높이만큼 스크롤을 되돌림
+function removePostInPlace(el){
+  const top = el.getBoundingClientRect().top;
+  const h = el.offsetHeight + (parseFloat(getComputedStyle(el).marginBottom) || 0);
+  el.remove();
+  if(top < 0) window.scrollBy(0, -h);
+  const labels = tabLabels();
+  document.querySelectorAll("#tabs button[data-tab]").forEach(btn => { if(labels[btn.dataset.tab]) btn.textContent = labels[btn.dataset.tab]; });
+  const left = document.querySelectorAll("#list .post").length;
+  const all = document.querySelector("#list > button.ok");
+  if(all) all.textContent = `이 탭 글 ${left}개 모두 확인`;
+  if(!left){ if(all) all.remove(); document.getElementById("list").insertAdjacentHTML("beforeend", `<div class="empty">확인할 자동 반영 글이 없습니다.</div>`); }
+}
+function render(){
+  const labels = tabLabels();
+  if(currentMode === "official" && (currentTab === "preorder" || currentTab === "auto")) currentTab = "pending";
   document.querySelectorAll("#tabs button[data-tab]").forEach(btn => {
     btn.textContent = labels[btn.dataset.tab];
     btn.classList.toggle("active", btn.dataset.tab === currentTab);
     if(btn.dataset.tab === "preorder") btn.hidden = currentMode === "official";
+    if(btn.dataset.tab === "auto") btn.hidden = currentMode === "official" || !EV.auto;
   });
   document.querySelectorAll("#modes button[data-mode]").forEach(btn => {
     btn.classList.toggle("active", !healthView && btn.dataset.mode === currentMode);
@@ -851,7 +918,9 @@ function render(){
   const official = currentMode === "official";
   document.getElementById("modeDesc").textContent = official
     ? `공식 계정(@${OFFICIAL_HANDLE})의 새 글입니다. "반영"한 글만 사이트의 행사 안내 탭에 최신순으로 나옵니다. 하나도 반영하지 않으면 미리 정해 둔 최근 글 6개가 나옵니다.`
-    : "부스 X 계정에서 자동으로 찾은 상품 글 후보입니다. \"반영\"을 누르면 사이트의 부스 상세 창에 바로 나타납니다.";
+    : EV.auto
+      ? "RT 계정(@HowlSoup_RT)이 리트윗한 글과 점수가 아주 높은(6점 이상) 작가 글은 수집기가 사이트에 바로 반영합니다(\"자동 반영\" 표시). 부스 글이 아니면 반영됨 탭에서 \"내리기\"를 누르세요. 나머지 작가 글과 어느 부스 글인지 못 정한 글은 대기 탭에서 검수합니다."
+      : "부스 X 계정에서 자동으로 찾은 상품 글 후보입니다. \"반영\"을 누르면 사이트의 부스 상세 창에 바로 나타납니다.";
   document.getElementById("manualBooth").hidden = official;
   document.getElementById("manualBoothSearch").hidden = official;
   document.getElementById("manualBoothNote").hidden = official || !document.getElementById("manualBoothNote").textContent;
@@ -887,8 +956,27 @@ function render(){
     return;
   }
   const rows = rowsForTab();
+  if(currentTab === "auto"){
+    const desc = document.createElement("div");
+    desc.className = "sub";
+    desc.textContent = "수집기가 사이트에 바로 올린 글 중 아직 확인하지 않은 글입니다(최신순). 괜찮으면 \"확인\"(사이트에 그대로 남고 이 탭에서만 빠짐), 부스 글이 아니면 \"내리기\"를 누르세요. 다 봤으면 맨 위 \"모두 확인\"으로 한 번에 넘길 수 있어요.";
+    list.appendChild(desc);
+    if(rows.length){
+      const all = document.createElement("button");
+      all.type = "button";
+      all.className = "ok";
+      all.style.margin = "4px 0 8px";
+      all.textContent = `이 탭 글 ${rows.length}개 모두 확인`;
+      all.addEventListener("click", () => {
+        all.disabled = true;
+        const ids = [...document.querySelectorAll("#list .post .embed")].map(b => b.dataset.id).filter(Boolean);
+        markAutoChecked(ids).then(render).catch(err => { all.disabled = false; alert(err.message || String(err)); });
+      });
+      list.appendChild(all);
+    }
+  }
   if(!rows.length){
-    list.innerHTML = `<div class="empty">${currentTab === "pending" ? "확인할 후보가 없습니다." : "아직 없습니다."}</div>`;
+    list.insertAdjacentHTML("beforeend", `<div class="empty">${currentTab === "pending" ? "확인할 후보가 없습니다." : currentTab === "auto" ? "확인할 자동 반영 글이 없습니다." : "아직 없습니다."}</div>`);
     return;
   }
   rows.forEach(c => list.appendChild(buildPost(c)));
@@ -959,7 +1047,7 @@ function buildBoothCard(id, postIds){
     if(booth.avatar && !img.dataset.avatar){ img.dataset.avatar = "1"; img.src = `avatars/${booth.avatar}.jpg`; return; }
     fallback();
   };
-  if(booth.cut) img.src = `booth-cuts/${id}.webp`;
+  if(booth.cut) img.src = `${EV.cutDir}/thumbs/${id}.webp`;
   else if(booth.avatar){ img.dataset.avatar = "1"; img.src = `avatars/${booth.avatar}.jpg`; }
   if(img.src) thumb.appendChild(img); else fallback();
   card.addEventListener("click", () => { openBooth = id; render(); window.scrollTo({ top: document.getElementById("tabs").offsetTop - 8 }); });
@@ -1075,7 +1163,7 @@ function buildPost(c){
       <span class="booth-tag">${official ? "행사 안내" : escapeHtml((approvedBooth ? [approvedBooth] : boothIds).map(id => `${id} ${boothName(id)}`).join(" · ") || "부스 미지정")}</span>
       ${c.handle ? `<span class="meta">@${escapeHtml(c.handle)}</span>` : ""}
       ${c.created ? `<span class="meta">${escapeHtml(fmtDate(c.created))}</span>` : ""}
-      <span class="reasons">${(c.reasons || []).map(r => `<span>${escapeHtml(r)}</span>`).join("")}${((decisions.approved[c.id] || {}).sensitive ?? c.sensitive) ? `<span class="sensitive-tag">${(decisions.approved[c.id] || {}).gone ? "지워진 글 · 링크 카드" : "민감한 글 · 링크 카드"}</span>` : ""}${(decisions.approved[c.id] || {}).preorder ? `<span class="preorder-tag">💳 선입금 글</span>` : ""}${official ? "" : (decisions.approved[c.id] || {}).pinned ? `<span class="pin-tag">부스 인포 · 상단 고정</span>` : looksLikeBoothInfo(c) ? `<span class="pin-hint" title="수집기가 인포·가격·품목 단어를 찾은 글입니다. 메뉴판·가격표가 맞으면 고정하세요.">부스 인포 추천</span>` : ""}</span>
+      <span class="reasons">${(c.reasons || []).map(r => `<span>${escapeHtml(r)}</span>`).join("")}${((decisions.approved[c.id] || {}).sensitive ?? c.sensitive) ? `<span class="sensitive-tag">${(decisions.approved[c.id] || {}).gone ? "지워진 글 · 링크 카드" : "민감한 글 · 링크 카드"}</span>` : ""}${(decisions.approved[c.id] || {}).preorder ? `<span class="preorder-tag">💳 선입금 글</span>` : ""}${(decisions.approved[c.id] || {}).auto ? `<span class="auto-tag" title="수집기가 자동으로 반영한 글입니다. 부스 글이 아니면 내리기를 누르세요.">자동 반영</span>` : ""}${official ? "" : (decisions.approved[c.id] || {}).pinned ? `<span class="pin-tag">부스 인포 · 상단 고정</span>` : looksLikeBoothInfo(c) ? `<span class="pin-hint" title="수집기가 인포·가격·품목 단어를 찾은 글입니다. 메뉴판·가격표가 맞으면 고정하세요.">부스 인포 추천</span>` : ""}</span>
     </div>
     <div class="embed"></div>
     <div class="actions"></div>
@@ -1086,7 +1174,9 @@ function buildPost(c){
   const run = (fn) => {
     actions.querySelectorAll("button, select").forEach(b => b.disabled = true);
     errBox.hidden = true;
-    fn().then(render).catch(err => {
+    // 자동 반영 확인 탭에서는 목록을 다시 그리지 않고 처리한 글만 빼서 스크롤 위치가 그대로 있게 함 (2026-12-23 사용자 요청)
+    const after = currentTab === "auto" ? () => removePostInPlace(el) : render;
+    fn().then(after).catch(err => {
       errBox.textContent = err.message || String(err);
       errBox.hidden = false;
       actions.querySelectorAll("button, select").forEach(b => b.disabled = false);
@@ -1143,6 +1233,23 @@ function buildPost(c){
     actions.append(ok, no);
     if(pinLabel) actions.appendChild(pinLabel);
   } else {
+    // 자동 반영하는 행사(하울수프 27)는 부스 글이 아닌 글을 반영됨 탭에서 바로 내림(제외됨 탭으로 감). 2026-12-23
+    if(!official && currentTab === "auto" && decisions.approved[c.id]){
+      const check = document.createElement("button");
+      check.className = "ok";
+      check.textContent = "확인";
+      check.title = "사이트에 그대로 두고 이 탭에서만 뺍니다.";
+      check.addEventListener("click", () => run(() => markAutoChecked([c.id])));
+      actions.appendChild(check);
+    }
+    if(!official && (currentTab === "approved" || currentTab === "auto") && EV.auto && decisions.approved[c.id]){
+      const down = document.createElement("button");
+      down.className = "danger";
+      down.textContent = "내리기";
+      down.title = "사이트에서 내리고 제외됨 탭으로 옮깁니다. 수집기가 다시 올리지 않습니다.";
+      down.addEventListener("click", () => run(() => exclude(c.id)));
+      actions.appendChild(down);
+    }
     const back = document.createElement("button");
     back.textContent = "대기로 되돌리기";
     back.addEventListener("click", () => run(() => undo(c.id)));
@@ -1208,12 +1315,13 @@ function refresh(){
   msg.className = "msg";
   msg.textContent = "불러오는 중…";
   // 부스 번호 바뀐 목록(boothIdRenames)을 먼저 읽어야 후보·반영 글 번호를 새 번호로 고칠 수 있음
-  return boothsReady.then(() => Promise.all([loadCandidates(), loadDecisions()])).then(migrateEdits)
+  return loadBoothsOnce().then(() => Promise.all([loadCandidates(), loadDecisions()])).then(migrateEdits)
     .then(moved => applyEmbedStatus().then(fixed => { embedFixed = fixed; return moved; })).then(moved => {
     const fixedNote = embedFixed.length ? ` 사이트에서 "찾을 수 없음"으로 나오던 글 ${embedFixed.length}개를 링크 카드로 바꿨습니다 (${[...new Set(embedFixed)].join(", ")}).` : "";
     msg.textContent = (!decisionsReadable
       ? "Firebase 규칙이 아직 없어 반영 기록을 읽지 못했습니다. 위쪽 \"반영 권한 설정 방법\"을 먼저 해 주세요."
       : moved.length ? `X에서 수정된 글 ${moved.length}개를 최신 판으로 바꿨습니다 (${moved.map(m => m.booth).join(", ")}).`
+      : !EV.candidates ? `${EV.label}은(는) 자동 후보 수집이 아직 없습니다. 아래 "글 주소로 직접 추가"로 넣어 주세요.`
       : candidates.length || officialCandidates.length ? "" : "아직 모인 후보가 없습니다. 후보는 1시간마다 자동으로 모입니다.")
       + (decisionsReadable ? fixedNote : "");
     if(!decisionsReadable) msg.className = "msg err";
@@ -1305,7 +1413,7 @@ document.getElementById("approveAllBtn").addEventListener("click", (e) => {
 /* ---------- 로그인 ---------- */
 function rulesText(uid){
   return `match /boothPosts/{doc} {
-  allow read: if doc == "main" || isBoothPostsAdmin();
+  allow read: if doc in ["main", "howlsoup27"] || isBoothPostsAdmin();
   allow write: if isBoothPostsAdmin();
 }
 function isBoothPostsAdmin() {
@@ -1315,9 +1423,10 @@ function isBoothPostsAdmin() {
 function updateAuthUI(){
   document.getElementById("loginBtn").style.display = currentUser ? "none" : "";
   document.getElementById("logoutBtn").style.display = currentUser ? "" : "none";
+  // UID 는 운영자 확인이 끝난 뒤에만 보여 줌 (checkAdmin → showAdminChrome)
   document.getElementById("authStatus").innerHTML = currentUser
-    ? `${escapeHtml(currentUser.email || "")} · UID <code>${escapeHtml(currentUser.uid)}</code>`
-    : "반영·제외하려면 로그인하세요.";
+    ? `${escapeHtml(currentUser.email || "")}`
+    : "";
   document.getElementById("rulesText").textContent = rulesText(currentUser && currentUser.uid);
 }
 document.getElementById("loginBtn").addEventListener("click", () => {
@@ -1336,12 +1445,23 @@ document.getElementById("copyRulesBtn").addEventListener("click", () => {
    읽어 봄(문서가 없어도 됨). 읽히면 운영자, 권한 오류면 운영자가 아님 → 목록을 보여주지 않음.
    후보 파일은 GitHub 공개 저장소에 있어서 완전히 숨기는 것은 아니고, 이 화면에서만 가림. */
 let adminLoaded = false;
+// 2026-12-24 (사용자 요청): 운영자가 아니면 화면에 아무 내용도 보이지 않게 함.
+// 로그인 전에는 로그인 버튼만, 운영자가 아닌 계정은 짧은 안내와 로그아웃 버튼만 보이고,
+// 제목·설명·규칙 설정 안내·UID·목록은 운영자 확인이 끝난 뒤에만 보여 줌. 부스 목록도 그때 받음.
+function showAdminChrome(on){
+  document.getElementById("adminArea").hidden = !on;
+  document.getElementById("adminHead").hidden = !on;
+  document.getElementById("setupBox").hidden = !on;
+  if(on && currentUser){
+    document.getElementById("authStatus").innerHTML =
+      `${escapeHtml(currentUser.email || "")} · UID <code>${escapeHtml(currentUser.uid)}</code>`;
+  }
+}
 function checkAdmin(user){
-  const area = document.getElementById("adminArea");
   const gate = document.getElementById("gateMsg");
-  area.hidden = true;
+  showAdminChrome(false);
   if(!user){
-    gate.textContent = "운영자 계정으로 로그인하세요.";
+    gate.textContent = "";
     // 이 화면은 성인 글 이미지도 그대로 보여 주므로, 로그아웃하면 그려 둔 목록과 글 저장본을 지움 (2026-12-02)
     if(adminLoaded){ document.getElementById("list").innerHTML = ""; adminLoaded = false; }
     clearFxCache();
@@ -1351,12 +1471,12 @@ function checkAdmin(user){
   db.collection("boothPosts").doc("admin").get().then(() => {
     if(currentUser !== user) return;
     gate.textContent = "";
-    area.hidden = false;
-    if(!adminLoaded){ adminLoaded = true; boothsReady.then(refresh); loadHealth(); }
+    showAdminChrome(true);
+    if(!adminLoaded){ adminLoaded = true; loadBoothsOnce().then(refresh); loadHealth(); }
   }).catch(err => {
     if(currentUser !== user) return;
     gate.textContent = err && err.code === "permission-denied"
-      ? "이 계정은 관리 권한이 없습니다. 운영자라면 아래 \"반영 권한 설정 방법\"대로 Firebase 규칙을 넣어 주세요."
+      ? "이 계정으로는 볼 수 없는 페이지입니다."
       : `권한 확인 실패: ${(err && (err.code || err.message)) || err}`;
   });
 }
@@ -1470,7 +1590,11 @@ document.getElementById("healthModeBtn").addEventListener("click", () => {
 
 
 updateAuthUI();
-const boothsReady = loadBooths().catch(() => {}).then(() => fillManualBooths(""));
+// 부스 목록은 운영자 확인 뒤 처음 필요할 때 한 번만 받음
+let boothsReady = null;
+function loadBoothsOnce(){
+  return boothsReady || (boothsReady = loadBooths().catch(() => {}).then(() => fillManualBooths("")));
+}
 </script>
 </body>
 </html>

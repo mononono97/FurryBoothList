@@ -15,6 +15,15 @@ X 약관상 X 밖에 글 사본을 두지 않는 편이 안전해서 (2026-10-05
     python3 tools/collect_booth_posts.py <후보 폴더> --check=<글 주소나 id,...>  # 그 글이 왜 후보에 없는지만 확인
     python3 tools/collect_booth_posts.py <후보 폴더> --audit=<부스 번호,...>     # 그 부스 계정의 지난 글을 끝까지 훑어 빠진 글 찾기 (--write 면 후보에 추가)
     python3 tools/collect_booth_posts.py <후보 폴더> --embeds                    # 반영된 글이 X 임베드로 보이는지 확인 (--write 면 결과를 후보 파일에 기록)
+    위 명령마다 --event=howlsoup27 을 붙이면 하울수프 27 부스(howlsoup27.html)를 봄. 없으면 Furst Class(index.html).
+
+행사별 차이 (EVENTS, 2026-12-23 하울수프 27 추가):
+- 후보 파일: Furst Class 는 candidates.json, 하울수프 27 은 candidates-howlsoup27.json (같은 x-post-feed 브랜치)
+- 하울수프 27 은 공식 계정 글을 모으지 않음(사이트가 @HowlSoup 글을 직접 받음). RT 계정은 @HowlSoup_RT
+- 하울수프 27 은 자동 반영(auto_approve): 부스가 하나로 정해진 후보를 Firestore boothPosts/howlsoup27 의 approved 에 바로 넣음.
+  운영자는 관리 화면에서 부스 글이 아닌 것만 내림(제외). 비밀값 FIREBASE_SA_KEY(헬스체크와 같은 서비스 계정)가 있어야 씀.
+  RT 계정이 리트윗한 글의 글쓴이가 부스 명단에 없으면 본문의 부스 번호(예: C-13)·부스 이름으로 부스를 찾고(infer_booths),
+  못 찾거나 여러 부스가 걸리면 반영하지 않고 관리 화면 대기 탭에 남겨 운영자가 부스를 고름.
 
 동작:
 1. index.html 의 BOOTHS 줄에서 부스장·부스원 X 아이디를 읽음
@@ -29,7 +38,9 @@ X 약관상 X 밖에 글 사본을 두지 않는 편이 안전해서 (2026-10-05
 
 AI 판단을 붙일 때는 judge() 안에서 키워드 점수가 애매한 글만 Claude API 로 다시 물어보도록 바꾸면 됨.
 """
+import html
 import json
+import os
 import re
 import sys
 import time
@@ -77,6 +88,12 @@ EDIT_CHECK_HOURS_FULL = 36
 EDIT_CHECK_HOURS_QUICK = 3
 EDIT_CHECK_GAP_SECONDS = 0.3
 USER_AGENT = "FurryBoothList booth post collector (+https://github.com/mononono97/FurryBoothList)"
+CANDIDATES_FILE = "candidates.json"
+BOOTH_POSTS_DOC_ID = "main"   # Firestore boothPosts/<이 값>. 사이트가 읽는 반영 목록
+AUTO_APPROVE = False
+EVENT_ID = "furstclass"
+# 선입금 기간 추정에 쓰는 범위: 이 날짜 이상, 행사 첫날 미만인 날짜만 선입금 기간으로 봄
+PREORDER_FROM = datetime(2026, 9, 1)
 
 # (정규식, 점수, 설명). 한국어·일본어·영어 작가가 섞여 있어서 세 언어를 다 봄.
 KEYWORDS = [
@@ -92,10 +109,52 @@ KEYWORDS = [
     (r"퍼스트\s?클래스|퍼클|furst\s?class|ファーストクラス|부스|ブース|booth|(?<![A-Za-z0-9])[A-C]-?\d{1,2}(?!\d)", 1, "행사·부스"),
 ]
 KEYWORD_RES = [(re.compile(p, re.I), s, label) for p, s, label in KEYWORDS]
+
+# 행사별 설정. configure() 가 위 전역 값을 이 값으로 바꿈
+KST = timezone(timedelta(hours=9))
+EVENTS = {
+    "furstclass": {},   # 위에 적힌 기본값 그대로
+    # 하울수프 27 (2027-01-16, 2026-12-23 사용자 요청으로 수집 시작). 2026-12-12 00:00 KST 이후 글만 봄(사용자 지정)
+    "howlsoup27": {
+        "HTML_PATH": ROOT / "howlsoup27.html",
+        "CANDIDATES_FILE": "candidates-howlsoup27.json",
+        "BOOTH_POSTS_DOC_ID": "howlsoup27",
+        "OFFICIAL_HANDLE": None,          # 사이트 행사 안내 탭이 @HowlSoup 글을 직접 받아서 모으지 않음
+        "RT_HANDLE": "howlsoup_rt",       # @HowlSoup_RT (하울수프27 리트윗 계정)
+        "POST_SINCE": datetime(2026, 12, 12, tzinfo=KST),
+        "RT_SINCE": datetime(2026, 12, 12, tzinfo=KST),
+        "AUTO_APPROVE": True,
+        "PREORDER_FROM": datetime(2026, 12, 1),
+        "EVENT_START": (2027, 1, 16),
+        "EVENT_KEYWORD": r"하울\s?수프|하숲|howl\s?soup|ハウルスープ|부스|ブース|booth|(?<![A-Za-z0-9])[A-M]-?\d{1,2}(?!\d)",
+    },
+}
+
+
+def configure(event):
+    """행사 설정을 전역 값에 적용. 모르는 행사 이름이면 끝냄."""
+    global KEYWORD_RES, EVENT_ID
+    if event not in EVENTS:
+        sys.exit(f"모르는 행사: {event} (가능: {', '.join(EVENTS)})")
+    EVENT_ID = event
+    cfg = dict(EVENTS[event])
+    kw = cfg.pop("EVENT_KEYWORD", None)
+    globals().update(cfg)
+    if kw:
+        KEYWORD_RES = [(re.compile(kw if label == "행사·부스" else p, re.I), s, label) for p, s, label in KEYWORDS]
 # 선입금·통판 주문서 링크(2026-10-06 사용자 요청). 본문의 t.co 링크는 판단 전에 지우므로
 # post_links() 가 모은 원래 주소(FxTwitter raw_text.facets)에서 따로 찾음
 FORM_LINK_RE = re.compile(r"witchform\.com|forms\.gle|docs\.google\.com/forms", re.I)
 FORM_LINK_POINTS = 2
+# 잡담·푸념 말투. 이런 단어가 있는 글은 후보에는 넣되 자동 반영하지 않고 관리 화면 대기 탭에 남김 (2026-12-23 사용자 요청:
+# 하울수프 27 자동 반영 글 중 내린 글 4개가 모두 "배송비 … 뒤지려고", "좃만한", "혼절", "ㅁㅊ" 같은 잡담이었음.
+# 반영된 다른 글 84개에는 이 단어가 하나도 없었음). RT 계정 글은 운영 쪽이 고른 글이라 이 판단을 하지 않음
+CHAT_RE = re.compile(r"씨발|시발|ㅅㅂ|ㅆㅂ|존나|졸라|ㅈㄴ|좆|좃|개같|병신|ㅂㅅ|미친|ㅁ\s?ㅊ|뒤지|뒤질|죽고\s?싶|고로시|변태|지랄|ㅈㄹ|"
+                     r"빡치|빡쳐|개떵|혼절|통장이\s?아파|fuck|shit", re.I)
+CHAT_REASON = "잡담 말투"
+# 자동 반영은 RT 계정 글 전부 + 작가(부스장·부스원) 글 중 이 점수 이상만. 나머지 작가 글은 관리 화면 대기 탭에서 운영자가 검수
+# (2026-12-23 사용자 요청. 6점 = 보통 선입금·통판 + 굿즈 + 주문서 링크/가격 + 이미지가 함께 있는 글)
+AUTO_MIN_SCORE = 6
 
 # ---------- 선입금 추천값 (2026-11-15 사용자 요청) ----------
 # 선입금 글로 보이는 후보(통판·선입금 키워드 또는 주문서 링크)는 글에서 선입금 링크와 기간을 뽑아
@@ -117,14 +176,25 @@ START_AFTER_RE = re.compile(r"^[^0-9\n]{0,16}(부터|시작|오픈|open|から|�
 START_BEFORE_RE = re.compile(r"(시작|오픈|open|開始)\s*[:：]?\s*$", re.I)
 
 
+def _event_start():
+    # Furst Class 는 (월, 일), 하울수프 27 처럼 해를 넘기는 행사는 (년, 월, 일)
+    return datetime(*EVENT_START) if len(EVENT_START) == 3 else datetime(PREORDER_YEAR, *EVENT_START)
+
+
 def _ymd(month, day):
+    """월·일만 적힌 날짜를 PREORDER_FROM 이상, 행사 첫날 미만인 날짜로 바꿈. 그 범위에 없으면 빈 문자열."""
     try:
         m, d = int(month), int(day)
-        if not (9 <= m <= 12 and 1 <= d <= 31) or (m, d) >= EVENT_START:
-            return ""
-        return datetime(PREORDER_YEAR, m, d).strftime("%Y-%m-%d")
     except (TypeError, ValueError):
         return ""
+    for year in (PREORDER_FROM.year, PREORDER_FROM.year + 1):
+        try:
+            date = datetime(year, m, d)
+        except ValueError:
+            continue
+        if PREORDER_FROM <= date < _event_start():
+            return date.strftime("%Y-%m-%d")
+    return ""
 
 
 def preorder_hint(text, links):
@@ -168,7 +238,7 @@ def load_booths():
     html = HTML_PATH.read_text(encoding="utf-8")
     m = re.search(r"^const BOOTHS = (.*);$", html, re.M)
     if not m:
-        sys.exit("index.html 에서 'const BOOTHS = ...;' 줄을 찾지 못했습니다.")
+        sys.exit(f"{HTML_PATH.name} 에서 'const BOOTHS = ...;' 줄을 찾지 못했습니다.")
     return json.loads(m.group(1))
 
 
@@ -236,6 +306,8 @@ def created_at(p):
 def collect_official(known):
     """공식 계정의 새 글 후보 목록. known 은 이미 후보에 있는 글 id 집합."""
     added, cursor = [], None
+    if not OFFICIAL_HANDLE:   # 하울수프 27: 공식 글은 사이트가 직접 받음
+        return added
     for page_no in range(OFFICIAL_MAX_PAGES):
         page = fetch_page(OFFICIAL_HANDLE, cursor)
         results = page.get("results") or []
@@ -287,7 +359,7 @@ def booth_lookup(booths):
     return lambda handle: leaders.get(handle.lower()) or members.get(handle.lower()) or []
 
 
-def collect_retweets(known, booths_for, names, first_run):
+def collect_retweets(known, booths_for, names, first_run, booths_list=None):
     """리트윗 전용 계정이 리트윗한 글 후보 목록과, 이미 후보에 있던 글 id 목록.
     리트윗 순서(최신 리트윗이 위)로 오므로 원래 글의 작성 시각으로 멈추지 않고, 새 글이 없는 페이지에서 멈춤."""
     added, already, cursor = [], [], None
@@ -297,9 +369,10 @@ def collect_retweets(known, booths_for, names, first_run):
         new_in_page = 0
         for p in results:
             pid = str(p.get("id") or "")
+            remember_preview(p)
             author = (p.get("author") or {}).get("screen_name") or ""
             # 이 계정이 직접 쓴 글(공지·인용 글)은 넣지 않고 리트윗한 남의 글만 봄
-            if not pid or not author or author.lower() == RT_HANDLE:
+            if not pid or not author or author.lower() == RT_HANDLE.lower():
                 continue
             if pid in known:
                 already.append(pid)
@@ -309,6 +382,14 @@ def collect_retweets(known, booths_for, names, first_run):
             new_in_page += 1
             known.add(pid)
             booth_ids = booths_for(author)
+            text, links = post_text(p), post_links(p)
+            guess = []
+            if not booth_ids and booths_list is not None:
+                # 글쓴이가 부스 명단(X 아이디)에 없으면 본문의 부스 번호·이름으로 찾음 (2026-12-23 하울수프 27)
+                booth_ids, guess = infer_booths(text, booths_list)
+            # 키워드 판단은 거르는 데 쓰지 않고 이유 표시(부스 인포 추천·선입금 추천값)에만 씀
+            _, kw_reasons = judge(text, post_images(p), links)
+            reasons = [RT_REASON] + kw_reasons + guess
             added.append({
                 "id": pid,
                 "handle": author,
@@ -318,7 +399,8 @@ def collect_retweets(known, booths_for, names, first_run):
                 "via": RT_HANDLE,
                 "sensitive": bool(p.get("possibly_sensitive")),
                 **quoted_ref(p),
-                "reasons": [RT_REASON],
+                "reasons": reasons,
+                **({"preorderHint": preorder_hint(text, links)} if is_preorder_candidate(reasons) else {}),
                 "foundAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             })
         cursor = (page.get("cursor") or {}).get("bottom")
@@ -337,7 +419,9 @@ def reply_target(p):
 
 
 def post_text(p):
-    return (p.get("raw_text") or {}).get("text") or p.get("text") or ""
+    # X 는 본문의 < > & 를 &lt; &gt; &amp; 로 줌. 그대로 저장하면 사이트 성인 글 미리보기가 "&lt;K-8 …&gt;"처럼 깨져 보여서
+    # 원래 글자로 돌려 둠 (2026-12-24 사용자 제보). 사이트도 예전에 저장된 값을 화면에서 돌려 보여 줌(decodeXEntities)
+    return html.unescape((p.get("raw_text") or {}).get("text") or p.get("text") or "")
 
 
 def post_links(p):
@@ -350,6 +434,28 @@ def post_links(p):
     # facets 가 없을 때를 대비해 펼친 주소가 들어 있는 text 의 링크도 봄
     urls += re.findall(r"\S*(?:\.com|\.gle)/\S*", p.get("text") or "")
     return " ".join(u for u in urls if u)
+
+
+# 성인(민감한 내용) 표시 글 미리보기 (2026-12-23 사용자 요청: 성인 글도 그림 없이 글 요약은 보이게).
+# FxTwitter 는 성인 글 하나를 따로 달라고 하면 404 를 줘서 방문자 브라우저가 본문을 못 받음.
+# 대신 이 수집기가 받는 계정 글 목록에는 본문이 들어 있어서, 여기서 앞부분만 잘라 반영 목록(approved)에 같이 넣음.
+# 그림·영상은 넣지 않고 개수만. 이번 실행에서 본 성인 글만 담아 둠: 글 id → {"text", "photos", "videos"}
+PREVIEW_LEN = 120
+SENSITIVE_PREVIEWS = {}
+
+
+def remember_preview(p):
+    """성인 표시 글이면 본문 앞부분(주소 빼고)과 첨부 개수를 SENSITIVE_PREVIEWS 에 적어 둠."""
+    pid = str(p.get("id") or "")
+    if not pid or not p.get("possibly_sensitive") or pid in SENSITIVE_PREVIEWS:
+        return
+    plain = re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", post_text(p))).strip()
+    media = p.get("media") or {}
+    SENSITIVE_PREVIEWS[pid] = {
+        "text": plain[:PREVIEW_LEN] + ("…" if len(plain) > PREVIEW_LEN else ""),
+        "photos": len(media.get("photos") or []),
+        "videos": len(media.get("videos") or []),
+    }
 
 
 def quoted_ref(p):
@@ -399,7 +505,7 @@ def collect(feed_dir, dry_run=False, quick=False):
     booths = load_booths()
     names = {b["id"]: b["name"] for b in booths}
     handles = handle_map(booths)
-    path = Path(feed_dir) / "candidates.json"
+    path = Path(feed_dir) / CANDIDATES_FILE
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"posts": []}
     data.setdefault("official", [])
     # 예전 후보에 들어 있던 본문·이미지를 지움
@@ -434,6 +540,7 @@ def collect(feed_dir, dry_run=False, quick=False):
             results = []
         for p in results:
             pid = str(p.get("id") or "")
+            remember_preview(p)
             author = ((p.get("author") or {}).get("screen_name") or "").lower()
             if not pid or pid in known:
                 continue
@@ -460,6 +567,9 @@ def collect(feed_dir, dry_run=False, quick=False):
                 continue
             if target:
                 reasons = reasons + [SELF_REPLY_REASON]
+            chat = bool(CHAT_RE.search(text))
+            if chat:
+                reasons = reasons + [CHAT_REASON]
             known.add(pid)
             added.append({
                 "id": pid,
@@ -474,6 +584,7 @@ def collect(feed_dir, dry_run=False, quick=False):
                 **quoted_ref(p),
                 "reasons": reasons,
                 **({"preorderHint": preorder_hint(text, post_links(p))} if is_preorder_candidate(reasons) else {}),
+                **({"noAuto": True} if chat else {}),
                 "foundAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             })
         time.sleep(REQUEST_GAP_SECONDS)
@@ -486,7 +597,8 @@ def collect(feed_dir, dry_run=False, quick=False):
 
     try:
         first_run = not any(p.get("via") == RT_HANDLE for p in data["posts"])
-        rt_added, rt_already = collect_retweets(known, booth_lookup(booths), names, first_run)
+        rt_added, rt_already = collect_retweets(known, booth_lookup(booths), names, first_run,
+                                                booths if AUTO_APPROVE else None)
     except Exception as e:
         failed.append(f"{RT_HANDLE}(RT): {e}")
         rt_added, rt_already = [], []
@@ -517,14 +629,23 @@ def collect(feed_dir, dry_run=False, quick=False):
     if removed:
         print(f"  부스 명단에 없는 계정의 후보 {removed}개 정리")
     if removed_old:
-        print(f"  2026-09-01(KST) 이전 글 후보 {removed_old}개 정리")
+        print(f"  {RT_SINCE.astimezone(KST):%Y-%m-%d}(KST) 이전 글 후보 {removed_old}개 정리")
     if stripped:
         print(f"  후보 {stripped}개에서 본문·이미지 지움")
     if hinted:
         print(f"  선입금 추천값 채움 {len(hinted)}개 (링크 {sum(1 for c in hinted if c['preorderHint']['link'])}, 마감일 {sum(1 for c in hinted if c['preorderHint']['end'])})")
     for old, new, c in edited:
         print(f"  ~ 수정된 글: {c['booths'] or '부스 미지정'} @{c['handle']} 예전 판 {old} → 최신 판 https://x.com/{c['handle']}/status/{new}")
-    if dry_run or not (added or official_added or removed or removed_old or stripped or rt_marked or edited or hinted):
+    approved_now = []
+    if AUTO_APPROVE and not dry_run:
+        try:
+            approved_now = auto_approve(data["posts"] + added)
+        except Exception as e:   # 반영에 실패해도 후보는 저장함. 다음 실행 때 다시 시도
+            print(f"  ! 자동 반영 실패: {e}")
+    elif AUTO_APPROVE:
+        ready = [c for c in data["posts"] + added if auto_ready(c)]
+        print(f"  (시험 실행) 자동 반영 대상 {len(ready)}개")
+    if dry_run or not (added or official_added or removed or removed_old or stripped or rt_marked or edited or hinted or approved_now):
         return  # 새 후보가 없으면 파일을 그대로 둬서 쓸데없는 커밋이 생기지 않게 함
 
     # 최신 글이 위로 오도록 id(시간순으로 커지는 숫자) 기준 내림차순
@@ -541,6 +662,142 @@ def collect(feed_dir, dry_run=False, quick=False):
         out["embedStatus"] = data["embedStatus"]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+BOOTH_CODE_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z])\s?-\s?(\d{1,2})(?!\d)")
+BRACKETED_RE = re.compile(r"[\[<〈《「『【(（'\"“‘]\s*([^\]>〉》」』】)）'\"”’\n]{1,40}?)\s*[\]>〉》」』】)）'\"”’]")
+
+
+def _norm(s):
+    return re.sub(r"[\s°·._\-~!?]+", "", s or "").lower()
+
+
+def infer_booths(text, booths):
+    """본문에서 부스를 찾음. 반환: (부스 id 목록, 이유 목록).
+    1) "C-13", "K - 8" 같은 부스 번호(대시 필수, 행사·날짜 숫자와 헷갈리지 않게) 2) 부스 이름.
+    이름은 4글자 이상이면 본문 어디에 있어도, 그보다 짧으면 [ ]·< >·따옴표로 감쌌을 때만 봄."""
+    by_code = {}
+    for b in booths:
+        for n in b.get("nums") or [b.get("num")]:
+            if n:
+                by_code[f"{b['block'].upper()}{int(n)}"] = b["id"]
+    text = re.sub(r"https?://\S+", " ", text or "")
+    found = []
+    for m in BOOTH_CODE_RE.finditer(text):
+        bid = by_code.get(f"{m.group(1).upper()}{int(m.group(2))}")
+        if bid and bid not in found:
+            found.append(bid)
+    if found:
+        return found, ["부스 번호로 찾음"]
+    norm_text = _norm(text)
+    bracketed = {_norm(x) for x in BRACKETED_RE.findall(text)}
+    for b in booths:
+        name = _norm(b.get("name"))
+        if not name:
+            continue
+        if (len(name) >= 4 and name in norm_text) or name in bracketed:
+            found.append(b["id"])
+    return found, (["부스 이름으로 찾음"] if found else [])
+
+
+def looks_like_booth_info(reasons):
+    """관리 화면 looksLikeBoothInfo() 와 같은 기준. 자동 반영 때 "부스 인포" 상단 고정 여부에 씀"""
+    r = reasons or []
+    return "인포" in r or ("가격" in r and "품목" in r)
+
+
+def auto_ready(c):
+    """자동 반영할 수 있는 후보: RT 계정 글이거나 점수 AUTO_MIN_SCORE 이상인 작가 글이고, 부스가 하나로 정해졌고, 잡담 말투(noAuto)가 아니고, 아직 자동 반영을 시도하지 않았고, 기준 날짜 이후 글"""
+    created = c.get("created")
+    if c.get("via") != RT_HANDLE and (c.get("score") or 0) < AUTO_MIN_SCORE:
+        return False   # 작가 글은 점수가 아주 높은 글만 자동 반영
+    return (not c.get("autoApproved") and not c.get("noAuto") and len(c.get("booths") or []) == 1
+            and (not created or datetime.fromisoformat(created) >= min(POST_SINCE, RT_SINCE)))
+
+
+def firestore_session():
+    raw = os.environ.get("FIREBASE_SA_KEY", "").strip()
+    if not raw:
+        raise RuntimeError("비밀값 FIREBASE_SA_KEY 없음")
+    from google.oauth2 import service_account
+    from google.auth.transport.requests import AuthorizedSession
+    creds = service_account.Credentials.from_service_account_info(
+        json.loads(raw), scopes=["https://www.googleapis.com/auth/datastore"])
+    return AuthorizedSession(creds)
+
+
+def to_firestore(v):
+    if v is None:
+        return {"nullValue": None}
+    if isinstance(v, bool):
+        return {"booleanValue": v}
+    if isinstance(v, int):
+        return {"integerValue": str(v)}
+    if isinstance(v, dict):
+        return {"mapValue": {"fields": {k: to_firestore(x) for k, x in v.items()}}}
+    return {"stringValue": str(v)}
+
+
+def auto_approve(posts):
+    """부스가 하나로 정해진 새 후보를 사이트에 바로 반영 (2026-12-23 사용자 요청: 하울수프 27 은 후보를 자동으로 올리고
+    부스 글이 아닌 것만 운영자가 내림). 관리 화면에서 반영하는 것과 같은 모양으로 approved.{id} 에 씀.
+    이미 반영·제외된 글은 건드리지 않음. 한 번 시도한 후보에는 autoApproved 를 붙여서, 운영자가 "대기로 되돌리기"나
+    "제외"를 한 글이 다음 실행 때 다시 올라오지 않게 함. 반환: 이번에 반영한 후보 목록."""
+    ready = [c for c in posts if auto_ready(c)]
+    if not ready and not SENSITIVE_PREVIEWS:
+        return []
+    s = firestore_session()
+    url = f"https://firestore.googleapis.com/v1/projects/boothlist-4589c/databases/(default)/documents/boothPosts/{BOOTH_POSTS_DOC_ID}"
+    r = s.get(url, timeout=30)
+    if r.status_code == 404:
+        fields = {}
+    elif r.ok:
+        fields = r.json().get("fields") or {}
+    else:
+        raise RuntimeError(f"반영 목록 읽기 HTTP {r.status_code} {r.text[:200]}")
+    approved = firestore_value(fields.get("approved") or {"mapValue": {}}) or {}
+    excluded = firestore_value(fields.get("excluded") or {"mapValue": {}}) or {}
+    now = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    entries, done = {}, []
+    for c in ready:
+        if c["id"] in approved or c["id"] in excluded:
+            c["autoApproved"] = "skip"   # 운영자가 이미 정한 글
+            continue
+        entry = {"booth": c["booths"][0], "handle": c.get("handle") or "", "at": now,
+                 "sensitive": bool(c.get("sensitive")), "quoted": c.get("quoted") or None, "auto": True}
+        if c["id"] in SENSITIVE_PREVIEWS:
+            entry["preview"] = SENSITIVE_PREVIEWS[c["id"]]
+        if looks_like_booth_info(c.get("reasons")):
+            entry["pinned"] = True
+        entries[c["id"]] = entry
+        done.append(c)
+    # 이미 반영된 성인 글 중 미리보기가 없는 글에 이번에 본 미리보기를 채움(운영자가 직접 추가한 글, 이 기능 전에 반영된 글)
+    backfill = {pid: SENSITIVE_PREVIEWS[pid] for pid, e in approved.items()
+                if isinstance(e, dict) and pid in SENSITIVE_PREVIEWS and not e.get("preview")}
+    for i in range(0, len(backfill), 100):
+        chunk = list(backfill)[i:i + 100]
+        params = [("updateMask.fieldPaths", f"approved.`{pid}`.preview") for pid in chunk]
+        body = {"fields": {"approved": to_firestore({pid: {"preview": backfill[pid]} for pid in chunk})}}
+        w = s.patch(url, params=params, json=body, timeout=30)
+        if not w.ok:
+            raise RuntimeError(f"미리보기 쓰기 HTTP {w.status_code} {w.text[:200]}")
+    if backfill:
+        print(f"성인 글 미리보기 채움 {len(backfill)}개")
+    ids = list(entries)
+    for i in range(0, len(ids), 100):   # 한 번에 너무 많은 필드를 쓰지 않게 나눔
+        chunk = ids[i:i + 100]
+        params = [("updateMask.fieldPaths", f"approved.`{pid}`") for pid in chunk]
+        body = {"fields": {"approved": to_firestore({pid: entries[pid] for pid in chunk})}}
+        w = s.patch(url, params=params, json=body, timeout=30)
+        if not w.ok:
+            raise RuntimeError(f"반영 쓰기 HTTP {w.status_code} {w.text[:200]}")
+        for c in done:
+            if c["id"] in chunk:
+                c["autoApproved"] = now
+    print(f"자동 반영 {len(done)}개 (boothPosts/{BOOTH_POSTS_DOC_ID})")
+    for c in done:
+        print(f"  ✓ {c['booths'][0]} @{c.get('handle')} {c.get('reasons')}{' · 부스 인포 고정' if 'pinned' in entries[c['id']] else ''} https://x.com/{c.get('handle') or 'i'}/status/{c['id']}")
+    return done
 
 
 def syndication_token(pid):
@@ -653,7 +910,7 @@ def check_posts(feed_dir, refs):
     """글 주소·id 마다 수집기가 그 글을 어떻게 보는지 출력. "이 글이 왜 안 들어왔나" 제보 확인용 (2026-11-03).
     글 본문은 공개 로그에 남기지 않고 판단에 쓰인 값만 보여줌."""
     handles = handle_map(load_booths())
-    path = Path(feed_dir) / "candidates.json"
+    path = Path(feed_dir) / CANDIDATES_FILE
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     known = {c["id"] for c in (data.get("posts") or []) + (data.get("official") or [])}
     for ref in filter(None, (r.strip() for r in refs.split(","))):
@@ -704,7 +961,7 @@ def check_posts(feed_dir, refs):
                 print(f"  프로필 글 목록 받기 실패: {e}")
 
 
-BOOTH_POSTS_DOC = "https://firestore.googleapis.com/v1/projects/boothlist-4589c/databases/(default)/documents/boothPosts/main"
+BOOTH_POSTS_DOC = "https://firestore.googleapis.com/v1/projects/boothlist-4589c/databases/(default)/documents/boothPosts/{doc}"
 EMBED_CHECK_GAP_SECONDS = 0.3
 EMBED_CHECK_EVERY_HOURS = 3   # 전체 수집(1시간마다) 때 이만큼 지났으면 임베드 점검도 함. 반영된 글 300개쯤이면 2~3분 걸림
 
@@ -724,7 +981,7 @@ def firestore_value(v):
 
 def load_approved():
     """사이트에 반영된 상품 글 목록(boothPosts/main 의 approved). 이 문서는 누구나 읽을 수 있음."""
-    req = urllib.request.Request(BOOTH_POSTS_DOC, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(BOOTH_POSTS_DOC.format(doc=BOOTH_POSTS_DOC_ID), headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=30) as res:
         doc = json.load(res)
     return firestore_value((doc.get("fields") or {}).get("approved") or {"mapValue": {}}) or {}
@@ -765,7 +1022,7 @@ def check_embeds(feed_dir, write=False, auto=False):
     write 이면 결과를 후보 파일의 embedStatus 에 적고, 관리 화면이 열릴 때 반영함(링크 카드로 전환 등).
     auto 이면 지난 점검 뒤 EMBED_CHECK_EVERY_HOURS 시간이 안 지났을 때 건너뜀(전체 수집 뒤에 붙여 돌릴 때).
     본문은 로그에 남기지 않음."""
-    path = Path(feed_dir) / "candidates.json"
+    path = Path(feed_dir) / CANDIDATES_FILE
     if auto and path.exists():
         last = (json.loads(path.read_text(encoding="utf-8")).get("embedStatus") or {}).get("checkedAt")
         if last and datetime.fromisoformat(last) > datetime.now(timezone.utc) - timedelta(hours=EMBED_CHECK_EVERY_HOURS):
@@ -827,7 +1084,7 @@ def audit_booths(feed_dir, booth_refs, write=False):
     names = {b["id"]: b["name"] for b in booths}
     wanted = {r.strip().upper() for r in booth_refs.split(",") if r.strip()}
     protected = load_protected()
-    path = Path(feed_dir) / "candidates.json"
+    path = Path(feed_dir) / CANDIDATES_FILE
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"posts": [], "official": []}
     known = {c["id"] for c in (data.get("posts") or []) + (data.get("official") or [])}
     seen_handles, to_add, check_by_hand = {}, [], 0
@@ -929,6 +1186,7 @@ def audit_booths(feed_dir, booth_refs, write=False):
 
 
 if __name__ == "__main__":
+    configure(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--event=")), "") or "furstclass")
     audit = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--audit=")), "")
     if audit:
         args = [a for a in sys.argv[1:] if not a.startswith("--")]
