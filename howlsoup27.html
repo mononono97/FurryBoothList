@@ -3998,7 +3998,7 @@ function applyStaticTexts(){
   const siteFooter = document.getElementById("siteFooter");
   siteFooter.hidden = !BOOTHS.length;
   siteFooter.innerHTML = BOOTHS.length
-    ? `${t("footerSource")}: <a href="https://howlsoup.com" style="color:inherit;" target="_blank" rel="noopener">howlsoup.com</a>` : "";
+    ? `${t("footerSource")}: <a href="https://howlsoup.creatorlink.net/" style="color:inherit;" target="_blank" rel="noopener">howlsoup.creatorlink.net</a>` : "";
   document.querySelectorAll("#langSwitch button").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === currentLang);
   });
@@ -7783,7 +7783,7 @@ const VENUE_LON = 127.0;
 const VENUE_NAME = { ko: "수원메쎄 2홀", en: "Suwon Messe Hall 2", jp: "水原メッセ 2ホール" };
 const VENUE_ADDRESS = "";   // 정확한 주소는 공식 안내가 나오면 채움(비어 있으면 표시 안 함)
 const VENUE_MAP_QUERY = "수원메쎄";
-const OFFICIAL_SITE_URL = "https://howlsoup.com";
+const OFFICIAL_SITE_URL = "https://howlsoup.creatorlink.net/";
 const OFFICIAL_X_HANDLE = "HowlSoup";
 // 공식 계정이 2026-10-27에 올린 FAQ 안내 글. 질문 내용은 옮겨 적지 않고 바로가기만 둠(사용자 요청)
 const OFFICIAL_FAQ_URL = "";   // 하울수프 FAQ 글이 나오면 주소를 넣음(비어 있으면 버튼 숨김)
@@ -8650,7 +8650,7 @@ function openHelpModal(){
 
   const body = document.createElement("div");
   body.className = "help-body";
-  const link = `<a href="https://howlsoup.com" target="_blank" rel="noopener">https://howlsoup.com</a>`;
+  const link = `<a href="https://howlsoup.creatorlink.net/" target="_blank" rel="noopener">https://howlsoup.creatorlink.net</a>`;
   const paragraphs = (I18N[currentLang] && I18N[currentLang].helpBody) || I18N.ko.helpBody;
   body.innerHTML = paragraphs
     .map(line => `<p>${escapeHtml(line).replace("{link}", link).replace(/\n/g, "<br>")}</p>`)
