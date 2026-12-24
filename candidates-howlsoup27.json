@@ -1,6 +1,84 @@
 {
- "updatedAt": "2026-12-24T06:31:11+00:00",
+ "updatedAt": "2026-12-24T07:32:13+00:00",
  "posts": [
+  {
+   "id": "2135997477040075187",
+   "handle": "DonDon_Fur",
+   "booths": [
+    "J01"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2026-12-24T07:14:18+00:00",
+   "score": 9,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/FgmRgYSbYWdAqVfq9",
+    "links": [
+     "https://forms.gle/FgmRgYSbYWdAqVfq9"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T07:18:31+00:00",
+   "autoApproved": "2026-12-24T07:32:12.882Z"
+  },
+  {
+   "id": "2135985568307953758",
+   "handle": "bison_pang",
+   "booths": [
+    "B09"
+   ],
+   "boothNames": [
+    "천둥 마켓"
+   ],
+   "created": "2026-12-24T06:26:58+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T07:17:55+00:00"
+  },
+  {
+   "id": "2135982132002799668",
+   "handle": "dndndam",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2026-12-24T06:13:19+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133840646062715248",
+    "handle": "iz_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T07:18:26+00:00"
+  },
   {
    "id": "2135981428626108540",
    "handle": "iz_furry",
@@ -24,6 +102,27 @@
     "이미지"
    ],
    "foundAt": "2026-12-24T06:17:09+00:00"
+  },
+  {
+   "id": "2135978610150478286",
+   "handle": "art_uza",
+   "booths": [
+    "K01"
+   ],
+   "boothNames": [
+    "빌폭스맛간장계란밥"
+   ],
+   "created": "2026-12-24T05:59:19+00:00",
+   "score": 6,
+   "sensitive": true,
+   "reasons": [
+    "신간",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-24T07:17:49+00:00",
+   "autoApproved": "2026-12-24T07:32:12.882Z"
   },
   {
    "id": "2135954580664148132",
@@ -4202,7 +4301,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-24T03:43:52+00:00",
+  "checkedAt": "2026-12-24T07:33:18+00:00",
   "posts": {}
  }
 }
