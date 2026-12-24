@@ -1,6 +1,37 @@
 {
- "updatedAt": "2026-12-24T00:32:45+00:00",
+ "updatedAt": "2026-12-24T03:15:46+00:00",
  "posts": [
+  {
+   "id": "2135930350769758343",
+   "handle": "Br_eaduck",
+   "booths": [
+    "G12"
+   ],
+   "boothNames": [
+    "냥피아 패밀리"
+   ],
+   "created": "2026-12-24T02:47:33+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLSfyFzpaTHf3I1_WWKP4PYAVKNrTJR4IMCVKtNmB0I7g9kDOgw/viewform?usp=sharing&ouid=114258570106895266035",
+    "links": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSfyFzpaTHf3I1_WWKP4PYAVKNrTJR4IMCVKtNmB0I7g9kDOgw/viewform?usp=sharing&ouid=114258570106895266035"
+    ],
+    "start": "",
+    "end": "2026-12-30"
+   },
+   "foundAt": "2026-12-24T03:15:41+00:00",
+   "autoApproved": "2026-12-24T03:15:45.817Z"
+  },
   {
    "id": "2135893583643529694",
    "handle": "YS_MANTIS",
@@ -43,6 +74,39 @@
    "foundAt": "2026-12-23T19:17:25+00:00"
   },
   {
+   "id": "2135784188079186257",
+   "handle": "NuDdee_",
+   "booths": [
+    "J01"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2026-12-23T17:06:46+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/4NykbFBrCrSia3ju6",
+    "links": [
+     "https://forms.gle/4NykbFBrCrSia3ju6"
+    ],
+    "start": "",
+    "end": "2027-01-06"
+   },
+   "foundAt": "2026-12-24T03:15:41+00:00",
+   "autoApproved": "2026-12-24T03:15:45.817Z"
+  },
+  {
    "id": "2135762421851844942",
    "handle": "furrybuckbuck",
    "booths": [
@@ -64,6 +128,40 @@
     "이미지"
    ],
    "foundAt": "2026-12-23T20:01:48+00:00"
+  },
+  {
+   "id": "2135759299754459401",
+   "handle": "Gwang_Ju_Paws",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "Gwangju Paws Society: GPS"
+   ],
+   "created": "2026-12-23T15:27:52+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T03:15:41+00:00",
+   "autoApproved": "2026-12-24T03:15:45.817Z"
   },
   {
    "id": "2135757675053113511",
