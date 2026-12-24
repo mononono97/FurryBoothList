@@ -1,6 +1,59 @@
 {
- "updatedAt": "2026-12-24T11:34:05+00:00",
+ "updatedAt": "2026-12-24T12:47:01+00:00",
  "posts": [
+  {
+   "id": "2136072720509292954",
+   "handle": "huk2852_hukhuk2",
+   "booths": [
+    "D11"
+   ],
+   "boothNames": [
+    "Samhae's house"
+   ],
+   "created": "2026-12-24T12:13:17+00:00",
+   "score": 7,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/kdgtAYWzAyciSeYJA",
+    "links": [
+     "https://forms.gle/kdgtAYWzAyciSeYJA"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-24T12:31:25+00:00",
+   "autoApproved": "2026-12-24T12:47:01.189Z"
+  },
+  {
+   "id": "2136061235359875463",
+   "handle": "K3N0205",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "Gwangju Paws Society: GPS"
+   ],
+   "created": "2026-12-24T11:27:39+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2136029176646029368",
+    "handle": "Furry_kupo2007",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-24T12:31:43+00:00"
+  },
   {
    "id": "2136054766312755247",
    "handle": "36tofu",
