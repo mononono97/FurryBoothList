@@ -1,6 +1,92 @@
 {
- "updatedAt": "2026-12-25T05:37:56+00:00",
+ "updatedAt": "2026-12-25T06:19:11+00:00",
  "posts": [
+  {
+   "id": "2136336502888206703",
+   "handle": "papayafurry",
+   "booths": [
+    "K11"
+   ],
+   "boothNames": [
+    "치타굴"
+   ],
+   "created": "2026-12-25T05:41:28+00:00",
+   "score": 8,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLSc6D66URZ-lahoMdq9ZzoMphKoJudMv8fVNgS3nt2LbFotWMw/viewform?usp=dialog",
+    "links": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSc6D66URZ-lahoMdq9ZzoMphKoJudMv8fVNgS3nt2LbFotWMw/viewform?usp=dialog"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T06:15:34+00:00",
+   "autoApproved": "2026-12-25T06:19:10.980Z"
+  },
+  {
+   "id": "2136332448002900289",
+   "handle": "Chiech1_E",
+   "booths": [
+    "H05"
+   ],
+   "boothNames": [
+    "복슬책방"
+   ],
+   "created": "2026-12-25T05:25:21+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135309138989297877",
+    "handle": "Chiech1_E",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T06:00:30+00:00"
+  },
+  {
+   "id": "2136330225227341947",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-25T05:16:31+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1109311",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T06:17:31+00:00"
+  },
   {
    "id": "2136317055368568851",
    "handle": "Mr_YoungDo",
@@ -59,6 +145,24 @@
     "굿즈·판매"
    ],
    "foundAt": "2026-12-25T03:30:42+00:00"
+  },
+  {
+   "id": "2136289530588352581",
+   "handle": "drawingfffiesta",
+   "booths": [
+    "H03"
+   ],
+   "boothNames": [
+    "즈:세이지/T:SAGE"
+   ],
+   "created": "2026-12-25T02:34:49+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T06:01:05+00:00"
   },
   {
    "id": "2136282273612025887",
@@ -3704,6 +3808,24 @@
     "이미지"
    ],
    "foundAt": "2026-12-23T18:32:39+00:00"
+  },
+  {
+   "id": "2133791209021952239",
+   "handle": "Flobe_doll",
+   "booths": [
+    "E15"
+   ],
+   "boothNames": [
+    "FLOBÉ DOLL"
+   ],
+   "created": "2026-12-18T05:07:22+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T06:01:26+00:00"
   },
   {
    "id": "2133699864160883127",
