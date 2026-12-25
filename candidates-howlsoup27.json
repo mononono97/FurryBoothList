@@ -1,6 +1,31 @@
 {
- "updatedAt": "2026-12-24T18:34:13+00:00",
+ "updatedAt": "2026-12-25T02:47:04+00:00",
  "posts": [
+  {
+   "id": "2136262733876347380",
+   "handle": "go_onRensha",
+   "booths": [
+    "G03"
+   ],
+   "boothNames": [
+    "드림서커스"
+   ],
+   "created": "2026-12-25T00:48:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=CHCVJVSBRA",
+    "links": [
+     "https://witchform.com/payform/?uuid=CHCVJVSBRA"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T02:30:40+00:00"
+  },
   {
    "id": "2136156895450898514",
    "handle": "voydworks",
