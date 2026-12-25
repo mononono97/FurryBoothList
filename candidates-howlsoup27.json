@@ -1,6 +1,31 @@
 {
- "updatedAt": "2026-12-25T11:34:53+00:00",
+ "updatedAt": "2026-12-25T12:46:37+00:00",
  "posts": [
+  {
+   "id": "2136435827026927668",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-25T12:16:08+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1109311",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T12:45:45+00:00"
+  },
   {
    "id": "2136410052563210470",
    "handle": "Rlat_Katze",
@@ -5530,7 +5555,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-25T08:48:07+00:00",
+  "checkedAt": "2026-12-25T12:47:46+00:00",
   "posts": {}
  }
 }
