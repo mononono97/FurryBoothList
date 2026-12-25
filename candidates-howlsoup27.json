@@ -1,6 +1,77 @@
 {
- "updatedAt": "2026-12-25T09:46:47+00:00",
+ "updatedAt": "2026-12-25T11:34:53+00:00",
  "posts": [
+  {
+   "id": "2136410052563210470",
+   "handle": "Rlat_Katze",
+   "booths": [
+    "D06"
+   ],
+   "boothNames": [
+    "털말리는중"
+   ],
+   "created": "2026-12-25T10:33:43+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T11:32:18+00:00"
+  },
+  {
+   "id": "2136401697107022105",
+   "handle": "Pepper_Gecko72",
+   "booths": [
+    "D06"
+   ],
+   "boothNames": [
+    "털말리는중"
+   ],
+   "created": "2026-12-25T10:00:31+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T11:31:48+00:00",
+   "autoApproved": "2026-12-25T11:34:52.672Z"
+  },
+  {
+   "id": "2136398549936218560",
+   "handle": "takanuri",
+   "booths": [
+    "K02",
+    "K03"
+   ],
+   "boothNames": [
+    "스튜디오 엘레지",
+    "랏딜구함 님만오면 ㄱ"
+   ],
+   "created": "2026-12-25T09:48:01+00:00",
+   "score": 3,
+   "sensitive": true,
+   "quoted": {
+    "id": "2136386493178650758",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T11:33:14+00:00"
+  },
   {
    "id": "2136390315141628189",
    "handle": "hanlabong03",
@@ -49,6 +120,77 @@
    },
    "foundAt": "2026-12-25T09:15:37+00:00",
    "autoApproved": "2026-12-25T09:15:40.703Z"
+  },
+  {
+   "id": "2136374585205657981",
+   "handle": "Bongsan_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-25T08:12:47+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2134505967601737945",
+    "handle": "Bongsan_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T11:18:19+00:00"
+  },
+  {
+   "id": "2136360883576312198",
+   "handle": "reku_the_cat",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-25T07:18:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T11:32:11+00:00"
+  },
+  {
+   "id": "2136350250147398078",
+   "handle": "noway_jin",
+   "booths": [
+    "B12"
+   ],
+   "boothNames": [
+    "HUNTING SEASON"
+   ],
+   "created": "2026-12-25T06:36:05+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2136110440367423582",
+    "handle": "noway_jin",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T11:31:18+00:00"
   },
   {
    "id": "2136336502888206703",
