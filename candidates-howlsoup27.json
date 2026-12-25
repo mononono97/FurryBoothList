@@ -1,6 +1,61 @@
 {
- "updatedAt": "2026-12-25T14:46:34+00:00",
+ "updatedAt": "2026-12-25T15:46:41+00:00",
  "posts": [
+  {
+   "id": "2136479738499916255",
+   "handle": "jike1215",
+   "booths": [
+    "C03"
+   ],
+   "boothNames": [
+    "드래곤에 취한다"
+   ],
+   "created": "2026-12-25T15:10:38+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-25T15:31:25+00:00"
+  },
+  {
+   "id": "2136465554475258254",
+   "handle": "fxnabi_",
+   "booths": [
+    "G11"
+   ],
+   "boothNames": [
+    "보들보들바보들"
+   ],
+   "created": "2026-12-25T14:14:16+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1112167",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1112167"
+    ],
+    "start": "",
+    "end": "2027-01-14"
+   },
+   "foundAt": "2026-12-25T15:46:17+00:00",
+   "autoApproved": "2026-12-25T15:46:40.637Z"
+  },
   {
    "id": "2136464273987776536",
    "handle": "vamvi_",
