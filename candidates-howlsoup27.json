@@ -1,6 +1,36 @@
 {
- "updatedAt": "2026-12-25T06:19:11+00:00",
+ "updatedAt": "2026-12-25T09:15:40+00:00",
  "posts": [
+  {
+   "id": "2136386493178650758",
+   "handle": "RANN_AC",
+   "booths": [
+    "K03"
+   ],
+   "boothNames": [
+    "랏딜구함 님만오면 ㄱ"
+   ],
+   "created": "2026-12-25T09:00:06+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/M9HNP2b4ddphnrjM6",
+    "links": [
+     "https://forms.gle/M9HNP2b4ddphnrjM6"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-25T09:15:37+00:00",
+   "autoApproved": "2026-12-25T09:15:40.703Z"
+  },
   {
    "id": "2136336502888206703",
    "handle": "papayafurry",
@@ -18,7 +48,8 @@
     "굿즈·판매",
     "행사·부스",
     "주문서 링크",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "https://docs.google.com/forms/d/e/1FAIpQLSc6D66URZ-lahoMdq9ZzoMphKoJudMv8fVNgS3nt2LbFotWMw/viewform?usp=dialog",
@@ -29,7 +60,8 @@
     "end": ""
    },
    "foundAt": "2026-12-25T06:15:34+00:00",
-   "autoApproved": "2026-12-25T06:19:10.980Z"
+   "autoApproved": "2026-12-25T06:19:10.980Z",
+   "via": "howlsoup_rt"
   },
   {
    "id": "2136332448002900289",
