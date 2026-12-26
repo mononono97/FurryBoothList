@@ -1,6 +1,36 @@
 {
- "updatedAt": "2026-12-26T06:16:08+00:00",
+ "updatedAt": "2026-12-26T09:35:38+00:00",
  "posts": [
+  {
+   "id": "2136712069273850016",
+   "handle": "Pasong__",
+   "booths": [
+    "J08"
+   ],
+   "boothNames": [
+    "파란딱지"
+   ],
+   "created": "2026-12-26T06:33:50+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2136683492474048579",
+    "handle": "YUIO58ok",
+    "sensitive": true
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-26T09:31:56+00:00"
+  },
   {
    "id": "2136683492474048579",
    "handle": "YUIO58ok",
