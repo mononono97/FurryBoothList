@@ -1,6 +1,37 @@
 {
- "updatedAt": "2026-12-26T12:37:03+00:00",
+ "updatedAt": "2026-12-26T14:01:00+00:00",
  "posts": [
+  {
+   "id": "2136809406394429819",
+   "handle": "UMFactorius",
+   "booths": [
+    "E10"
+   ],
+   "boothNames": [
+    "뭘 고를지 몰라 안 준비했어!"
+   ],
+   "created": "2026-12-26T13:00:37+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/Uc9yNyezLM14Wtdf9",
+    "links": [
+     "https://forms.gle/Uc9yNyezLM14Wtdf9"
+    ],
+    "start": "",
+    "end": "2027-01-04"
+   },
+   "foundAt": "2026-12-26T14:00:55+00:00",
+   "autoApproved": "2026-12-26T14:01:00.671Z"
+  },
   {
    "id": "2136781274115436834",
    "handle": "rogulo_5554",
