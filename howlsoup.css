@@ -591,6 +591,8 @@ html[data-hs][data-theme="dark"] .booth .visited-tag{ background:#7fd06b; color:
   html[data-hs="a"] nav.rows button{ height:34px; min-width:38px; }
   html[data-hs] .search-box{ height:36px; }
   html[data-hs] .search-box input{ width:100%; font-size:16px; }
+  /* 아이폰 사파리는 글자 16px 미만 입력칸을 누르면 화면을 확대함 → 휴대폰에서는 구매 예정 입력칸도 16px */
+  html[data-hs] .purchase-row input{ font-size:16px; }
   html[data-hs] .row-heading .big-letter{ font-size:44px; }
   html[data-hs] .row-heading .big-letter.nu-word{ font-size:26px; }
   html[data-hs] .grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
