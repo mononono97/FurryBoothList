@@ -1,6 +1,63 @@
 {
- "updatedAt": "2026-12-26T02:39:57+00:00",
+ "updatedAt": "2026-12-26T04:46:46+00:00",
  "posts": [
+  {
+   "id": "2136683492474048579",
+   "handle": "YUIO58ok",
+   "booths": [
+    "J08"
+   ],
+   "boothNames": [
+    "파란딱지"
+   ],
+   "created": "2026-12-26T04:40:16+00:00",
+   "score": 6,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "RT 계정"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=URZKRAGVAU",
+    "links": [
+     "https://witchform.com/payform/?uuid=URZKRAGVAU"
+    ],
+    "start": "2026-12-26",
+    "end": "2027-01-15"
+   },
+   "foundAt": "2026-12-26T04:46:29+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "2026-12-26T04:46:46.036Z"
+  },
+  {
+   "id": "2136683420768182758",
+   "handle": "vamvi_",
+   "booths": [
+    "C06"
+   ],
+   "boothNames": [
+    "밤비부스!"
+   ],
+   "created": "2026-12-26T04:39:59+00:00",
+   "score": 4,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form/1109311",
+    "links": [
+     "https://witchform.com/deposit_form/1109311"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-26T04:46:09+00:00"
+  },
   {
    "id": "2136628064637641156",
    "handle": "Tighnari_55",
