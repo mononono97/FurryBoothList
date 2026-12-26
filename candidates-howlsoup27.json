@@ -1,6 +1,30 @@
 {
- "updatedAt": "2026-12-25T23:46:56+00:00",
+ "updatedAt": "2026-12-26T00:41:26+00:00",
  "posts": [
+  {
+   "id": "2136613348871692653",
+   "handle": "36tofu",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "룬테라쓸애긔모듬전"
+   ],
+   "created": "2026-12-26T00:01:33+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-26T00:17:45+00:00"
+  },
   {
    "id": "2136598089318416784",
    "handle": "Ganari_FUR",
