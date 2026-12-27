@@ -1,6 +1,67 @@
 {
- "updatedAt": "2026-12-27T03:47:04+00:00",
+ "updatedAt": "2026-12-27T06:46:36+00:00",
  "posts": [
+  {
+   "id": "2137066235812892995",
+   "handle": "Min_furry",
+   "booths": [
+    "J02"
+   ],
+   "boothNames": [
+    "케모 스파랜드"
+   ],
+   "created": "2026-12-27T06:01:10+00:00",
+   "score": 9,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLSc6ituw4H0nhTQAU0VqXKYxj04tPd8mhx5HgyBuibuSpyMSJw/viewform?usp=publish-editor",
+    "links": [
+     "https://docs.google.com/forms/d/e/1FAIpQLSc6ituw4H0nhTQAU0VqXKYxj04tPd8mhx5HgyBuibuSpyMSJw/viewform?usp=publish-editor"
+    ],
+    "start": "",
+    "end": "2027-01-01"
+   },
+   "foundAt": "2026-12-27T06:32:30+00:00",
+   "autoApproved": "2026-12-27T06:46:35.899Z"
+  },
+  {
+   "id": "2137066028643545158",
+   "handle": "hongboksil",
+   "booths": [
+    "C11"
+   ],
+   "boothNames": [
+    "홍대의 전설 홍복실"
+   ],
+   "created": "2026-12-27T06:00:20+00:00",
+   "score": 5,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "RT 계정"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/DHIUQMVMVR",
+    "links": [
+     "https://witchform.com/payform/DHIUQMVMVR"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-27T06:31:09+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "2026-12-27T06:46:35.899Z"
+  },
   {
    "id": "2137027289066111136",
    "handle": "vamvi_",
