@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T00:46:26+00:00",
+ "updatedAt": "2026-12-28T01:48:37+00:00",
  "posts": [
   {
    "id": "2137335189223465197",
@@ -66,7 +66,8 @@
     "통판·선입금·예약",
     "행사·부스",
     "주문서 링크",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "https://docs.google.com/forms/d/e/1FAIpQLScbKMGhL4YM_xXoRj1gDXub8AiSeW2a-SLLIspRShk89xgRUg/viewform?usp=publish-editor",
@@ -77,7 +78,39 @@
     "end": "2027-01-06"
    },
    "foundAt": "2026-12-27T17:31:30+00:00",
-   "autoApproved": "2026-12-27T17:46:35.690Z"
+   "autoApproved": "2026-12-27T17:46:35.690Z",
+   "via": "howlsoup_rt"
+  },
+  {
+   "id": "2137200004909736288",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-27T14:52:43+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/NDKVRDPOQX",
+    "links": [
+     "https://witchform.com/payform/NDKVRDPOQX"
+    ],
+    "start": "2026-12-28",
+    "end": "2027-01-05"
+   },
+   "foundAt": "2026-12-28T01:48:19+00:00",
+   "autoApproved": "2026-12-28T01:48:37.341Z"
   },
   {
    "id": "2137191230232830392",
@@ -123,6 +156,30 @@
     "end": ""
    },
    "foundAt": "2026-12-27T13:17:31+00:00"
+  },
+  {
+   "id": "2137171998153527342",
+   "handle": "SubRudo",
+   "booths": [
+    "A08"
+   ],
+   "boothNames": [
+    "우리가 \"히어로\" 라고? (본점)"
+   ],
+   "created": "2026-12-27T13:01:25+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "quoted": {
+    "id": "2135674445931180154",
+    "handle": "SubRudo",
+    "sensitive": false
+   },
+   "reasons": [
+    "RT 계정"
+   ],
+   "foundAt": "2026-12-28T01:48:19+00:00",
+   "preorderHint": null,
+   "autoApproved": "2026-12-28T01:48:37.341Z"
   },
   {
    "id": "2137171823951585573",
@@ -175,6 +232,38 @@
    "foundAt": "2026-12-27T12:46:28+00:00"
   },
   {
+   "id": "2137118610036498701",
+   "handle": "UMFactorius",
+   "booths": [
+    "E10"
+   ],
+   "boothNames": [
+    "뭘 고를지 몰라 안 준비했어!"
+   ],
+   "created": "2026-12-27T09:29:17+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/tbPmYzoHzXrMjkMA8",
+    "links": [
+     "https://forms.gle/tbPmYzoHzXrMjkMA8"
+    ],
+    "start": "",
+    "end": "2027-01-06"
+   },
+   "foundAt": "2026-12-28T01:48:19+00:00",
+   "autoApproved": "2026-12-28T01:48:37.341Z"
+  },
+  {
    "id": "2137112473874637202",
    "handle": "Chiech1_E",
    "booths": [
@@ -202,6 +291,40 @@
     "end": ""
    },
    "foundAt": "2026-12-27T09:18:42+00:00"
+  },
+  {
+   "id": "2137104778459238897",
+   "handle": "furrnya",
+   "booths": [
+    "D08"
+   ],
+   "boothNames": [
+    "우리 부스 정시퇴근 합니다"
+   ],
+   "created": "2026-12-27T08:34:19+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "부스 번호로 찾음"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/pfhE54aPRV8joZDb7",
+    "links": [
+     "https://forms.gle/pfhE54aPRV8joZDb7"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T01:48:19+00:00",
+   "autoApproved": "2026-12-28T01:48:37.341Z"
   },
   {
    "id": "2137096032152608832",
@@ -611,7 +734,8 @@
     "굿즈·판매",
     "가격",
     "주문서 링크",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "https://forms.gle/yNhCwgmZUWdcth7k6",
@@ -622,7 +746,8 @@
     "end": ""
    },
    "foundAt": "2026-12-26T18:17:56+00:00",
-   "autoApproved": "skip"
+   "autoApproved": "skip",
+   "via": "howlsoup_rt"
   },
   {
    "id": "2136809406394429819",
