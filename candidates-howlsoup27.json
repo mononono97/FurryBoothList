@@ -1,6 +1,57 @@
 {
- "updatedAt": "2026-12-28T07:37:37+00:00",
+ "updatedAt": "2026-12-28T08:20:40+00:00",
  "posts": [
+  {
+   "id": "2137458143139680607",
+   "handle": "ribo_geumsu",
+   "booths": [
+    "F10"
+   ],
+   "boothNames": [
+    "꿈꾸던퍼리가되었나요"
+   ],
+   "created": "2026-12-28T07:58:28+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-28T08:16:26+00:00"
+  },
+  {
+   "id": "2137455203679146285",
+   "handle": "aynrruf",
+   "booths": [
+    "I01"
+   ],
+   "boothNames": [
+    "김사과 인력사무소 -허락보단 용서가 빨랐어요-"
+   ],
+   "created": "2026-12-28T07:46:47+00:00",
+   "score": 10,
+   "sensitive": true,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "잡담 말투"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/SqT6uJvpfbuqNuddA",
+    "links": [
+     "https://forms.gle/SqT6uJvpfbuqNuddA"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "noAuto": true,
+   "foundAt": "2026-12-28T08:02:46+00:00"
+  },
   {
    "id": "2137422526255182302",
    "handle": "noway_jin",
@@ -17,6 +68,34 @@
     "인포"
    ],
    "foundAt": "2026-12-28T07:31:57+00:00"
+  },
+  {
+   "id": "2137417231197991203",
+   "handle": "dubit_sparkle",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "설미문고"
+   ],
+   "created": "2026-12-28T05:15:53+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126930530918936821",
+    "handle": "dubit_sparkle",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T08:04:05+00:00"
   },
   {
    "id": "2137396094149816589",
@@ -6840,7 +6919,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-28T04:47:27+00:00",
+  "checkedAt": "2026-12-28T08:22:02+00:00",
   "posts": {}
  }
 }
