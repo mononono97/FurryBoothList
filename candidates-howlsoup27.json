@@ -1,6 +1,121 @@
 {
- "updatedAt": "2026-12-28T13:39:28+00:00",
+ "updatedAt": "2026-12-28T14:47:30+00:00",
  "posts": [
+  {
+   "id": "2137560237859332302",
+   "handle": "see_is_see2",
+   "booths": [
+    "I05"
+   ],
+   "boothNames": [
+    "칠리퍼리"
+   ],
+   "created": "2026-12-28T14:44:09+00:00",
+   "score": 2,
+   "sensitive": true,
+   "quoted": {
+    "id": "2135700063464927452",
+    "handle": "gae_chu",
+    "sensitive": true
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-28T14:45:36+00:00"
+  },
+  {
+   "id": "2137550454527807509",
+   "handle": "largo_furry",
+   "booths": [
+    "F08"
+   ],
+   "boothNames": [
+    "봉부상 옆집 라온상점 옆집 랄고만물상"
+   ],
+   "created": "2026-12-28T14:05:16+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "이미지",
+    "타래(자기 글 답글)",
+    "RT 계정"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T14:32:31+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "2026-12-28T14:47:30.473Z"
+  },
+  {
+   "id": "2137548069344522452",
+   "handle": "ROTKS_",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2026-12-28T13:55:48+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113054",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113054"
+    ],
+    "start": "2026-12-28",
+    "end": "2027-01-03"
+   },
+   "foundAt": "2026-12-28T14:47:11+00:00",
+   "autoApproved": "2026-12-28T14:47:30.473Z"
+  },
+  {
+   "id": "2137546782150472163",
+   "handle": "YfflexArts",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2026-12-28T13:50:41+00:00",
+   "score": 8,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "행사·부스",
+    "주문서 링크",
+    "이미지",
+    "RT 계정"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113054",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113054"
+    ],
+    "start": "2026-12-28",
+    "end": "2027-01-03"
+   },
+   "foundAt": "2026-12-28T14:46:58+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "2026-12-28T14:47:30.473Z"
+  },
   {
    "id": "2137536597222719869",
    "handle": "BlueDog_BL",
@@ -30,6 +145,26 @@
     "end": "2026-12-30"
    },
    "foundAt": "2026-12-28T13:18:24+00:00"
+  },
+  {
+   "id": "2137531560996089946",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-28T12:50:12+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지",
+    "타래(자기 글 답글)"
+   ],
+   "foundAt": "2026-12-28T14:46:42+00:00"
   },
   {
    "id": "2137529309099397501",
