@@ -1,6 +1,60 @@
 {
- "updatedAt": "2026-12-28T13:01:06+00:00",
+ "updatedAt": "2026-12-28T13:39:28+00:00",
  "posts": [
+  {
+   "id": "2137536597222719869",
+   "handle": "BlueDog_BL",
+   "booths": [
+    "J04"
+   ],
+   "boothNames": [
+    "퍼렁개 쇼캐 제작소"
+   ],
+   "created": "2026-12-28T13:10:12+00:00",
+   "score": 5,
+   "sensitive": true,
+   "quoted": {
+    "id": "2133562153730982278",
+    "handle": "BlueDog_BL",
+    "sensitive": true
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": "2026-12-30"
+   },
+   "foundAt": "2026-12-28T13:18:24+00:00"
+  },
+  {
+   "id": "2137529309099397501",
+   "handle": "110110011a",
+   "booths": [
+    "B14"
+   ],
+   "boothNames": [
+    "두부콩밥집"
+   ],
+   "created": "2026-12-28T12:41:15+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T13:17:30+00:00"
+  },
   {
    "id": "2137529091691884826",
    "handle": "voydworks",
