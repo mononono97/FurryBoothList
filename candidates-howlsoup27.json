@@ -1,6 +1,35 @@
 {
- "updatedAt": "2026-12-28T01:48:37+00:00",
+ "updatedAt": "2026-12-28T03:46:44+00:00",
  "posts": [
+  {
+   "id": "2137387316314570995",
+   "handle": "Br_eaduck",
+   "booths": [
+    "G12"
+   ],
+   "boothNames": [
+    "냥피아 패밀리"
+   ],
+   "created": "2026-12-28T03:17:01+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135930350769758343",
+    "handle": "Br_eaduck",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T03:20:25+00:00"
+  },
   {
    "id": "2137335189223465197",
    "handle": "36tofu",
