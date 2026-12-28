@@ -1,6 +1,24 @@
 {
- "updatedAt": "2026-12-28T15:43:44+00:00",
+ "updatedAt": "2026-12-28T17:12:49+00:00",
  "posts": [
+  {
+   "id": "2137591210508517489",
+   "handle": "NoaHimesaka1873",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "설미문고"
+   ],
+   "created": "2026-12-28T16:47:13+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-28T17:00:53+00:00"
+  },
   {
    "id": "2137560237859332302",
    "handle": "see_is_see2",
@@ -158,6 +176,34 @@
    "foundAt": "2026-12-28T14:46:58+00:00",
    "via": "howlsoup_rt",
    "autoApproved": "2026-12-28T14:47:30.473Z"
+  },
+  {
+   "id": "2137544750580617458",
+   "handle": "ringo2ALS",
+   "booths": [
+    "K04"
+   ],
+   "boothNames": [
+    "돈 워리 BE 햍비"
+   ],
+   "created": "2026-12-28T13:42:36+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2136833164052168947",
+    "handle": "ringo2ALS",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-28T17:02:20+00:00"
   },
   {
    "id": "2137539010423849040",
