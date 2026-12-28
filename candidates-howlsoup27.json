@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T12:47:14+00:00",
+ "updatedAt": "2026-12-28T13:01:06+00:00",
  "posts": [
   {
    "id": "2137529091691884826",
@@ -31,6 +31,38 @@
    },
    "foundAt": "2026-12-28T12:46:32+00:00",
    "autoApproved": "2026-12-28T12:47:14.138Z"
+  },
+  {
+   "id": "2137518939701928405",
+   "handle": "BEY_293821",
+   "booths": [
+    "A14"
+   ],
+   "boothNames": [
+    "베이네 문방구"
+   ],
+   "created": "2026-12-28T12:00:03+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113006",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113006"
+    ],
+    "start": "2026-12-28",
+    "end": "2027-01-03"
+   },
+   "foundAt": "2026-12-28T13:01:01+00:00",
+   "autoApproved": "skip"
   },
   {
    "id": "2137513555113251298",
