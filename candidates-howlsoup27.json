@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T18:35:01+00:00",
+ "updatedAt": "2026-12-28T00:15:39+00:00",
  "posts": [
   {
    "id": "2137245052619657263",
@@ -18,7 +18,8 @@
     "굿즈·판매",
     "행사·부스",
     "주문서 링크",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "https://witchform.com/formViewer/payform.php?uuid=LMXASHZXUJ",
@@ -29,7 +30,8 @@
     "end": "2027-01-03"
    },
    "foundAt": "2026-12-27T18:31:35+00:00",
-   "autoApproved": "2026-12-27T18:35:01.289Z"
+   "autoApproved": "2026-12-27T18:35:01.289Z",
+   "via": "howlsoup_rt"
   },
   {
    "id": "2137239939859542518",
