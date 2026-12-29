@@ -1,6 +1,58 @@
 {
- "updatedAt": "2026-12-29T09:32:39+00:00",
+ "updatedAt": "2026-12-29T10:46:43+00:00",
  "posts": [
+  {
+   "id": "2137856574731485360",
+   "handle": "ROTKS_",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2026-12-29T10:21:41+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137548069344522452",
+    "handle": "ROTKS_",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T10:40:59+00:00"
+  },
+  {
+   "id": "2137844922271289458",
+   "handle": "K3N0205",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "Gwangju Paws Society: GPS"
+   ],
+   "created": "2026-12-29T09:35:23+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137576252408209434",
+    "handle": "Gwang_Ju_Paws",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T10:31:36+00:00"
+  },
   {
    "id": "2137833530629747152",
    "handle": "YfflexArts",
@@ -7910,7 +7962,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-29T06:47:30+00:00",
+  "checkedAt": "2026-12-29T10:48:10+00:00",
   "posts": {}
  }
 }
