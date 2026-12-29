@@ -1,6 +1,99 @@
 {
- "updatedAt": "2026-12-29T00:48:12+00:00",
+ "updatedAt": "2026-12-29T02:46:16+00:00",
  "posts": [
+  {
+   "id": "2137737252952551671",
+   "handle": "NuDdee_",
+   "booths": [
+    "H06"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2026-12-29T02:27:32+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T02:33:00+00:00"
+  },
+  {
+   "id": "2137737250624639178",
+   "handle": "NuDdee_",
+   "booths": [
+    "H06"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2026-12-29T02:27:32+00:00",
+   "score": 10,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=ZOTPUYPLCH",
+    "links": [
+     "https://witchform.com/payform/?uuid=ZOTPUYPLCH"
+    ],
+    "start": "",
+    "end": "2027-01-06"
+   },
+   "foundAt": "2026-12-29T02:33:00+00:00",
+   "autoApproved": "2026-12-29T02:46:16.057Z"
+  },
+  {
+   "id": "2137733789044584631",
+   "handle": "lol_hanu",
+   "booths": [
+    "B15"
+   ],
+   "boothNames": [
+    "공식이 굿즈를 내주지 않아서 자급자족하는 부스"
+   ],
+   "created": "2026-12-29T02:13:47+00:00",
+   "score": 7,
+   "sensitive": false,
+   "reasons": [
+    "인포",
+    "굿즈·판매",
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-29T02:31:53+00:00",
+   "autoApproved": "2026-12-29T02:46:16.057Z"
+  },
+  {
+   "id": "2137731161287971102",
+   "handle": "hamonia_ppn",
+   "booths": [
+    "A17"
+   ],
+   "boothNames": [
+    "하모니아"
+   ],
+   "created": "2026-12-29T02:03:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-29T02:30:29+00:00"
+  },
   {
    "id": "2137700182313873442",
    "handle": "36tofu",
@@ -7444,7 +7537,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-28T22:49:28+00:00",
+  "checkedAt": "2026-12-29T02:47:48+00:00",
   "posts": {}
  }
 }
