@@ -1,6 +1,57 @@
 {
- "updatedAt": "2026-12-29T07:46:08+00:00",
+ "updatedAt": "2026-12-29T08:41:22+00:00",
  "posts": [
+  {
+   "id": "2137823300156105206",
+   "handle": "hongboksil",
+   "booths": [
+    "C11"
+   ],
+   "boothNames": [
+    "홍대의 전설 홍복실"
+   ],
+   "created": "2026-12-29T08:09:28+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137805838953963798",
+    "handle": "hufy926_2",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T08:31:20+00:00"
+  },
+  {
+   "id": "2137820932609896474",
+   "handle": "nyangny60320750",
+   "booths": [
+    "C12"
+   ],
+   "boothNames": [
+    "Gwangju Paws Society: GPS"
+   ],
+   "created": "2026-12-29T08:00:03+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137576252408209434",
+    "handle": "Gwang_Ju_Paws",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T08:33:38+00:00"
+  },
   {
    "id": "2137805838953963798",
    "handle": "hufy926_2",
@@ -40,6 +91,31 @@
     "이미지"
    ],
    "foundAt": "2026-12-29T04:17:38+00:00"
+  },
+  {
+   "id": "2137752871181619330",
+   "handle": "ringo2ALS",
+   "booths": [
+    "K04"
+   ],
+   "boothNames": [
+    "돈 워리 BE 햍비"
+   ],
+   "created": "2026-12-29T03:29:36+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T08:34:33+00:00"
   },
   {
    "id": "2137737252952551671",
