@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T03:16:04+00:00",
+ "updatedAt": "2026-12-29T03:30:55+00:00",
  "posts": [
   {
    "id": "2137737252952551671",
@@ -5352,6 +5352,39 @@
    },
    "foundAt": "2026-12-23T13:35:11+00:00",
    "autoApproved": "2026-12-23T13:43:11.044Z"
+  },
+  {
+   "id": "2134846337594036587",
+   "handle": "aellaellae5",
+   "booths": [
+    "J01"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2026-12-21T03:00:05+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": true,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=YBKEULKMFL",
+    "links": [
+     "https://witchform.com/payform/?uuid=YBKEULKMFL"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T03:30:49+00:00",
+   "autoApproved": "2026-12-29T03:30:55.100Z"
   },
   {
    "id": "2134828612948029542",
