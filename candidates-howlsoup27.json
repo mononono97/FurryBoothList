@@ -1,6 +1,40 @@
 {
- "updatedAt": "2026-12-29T12:47:03+00:00",
+ "updatedAt": "2026-12-29T15:47:07+00:00",
  "posts": [
+  {
+   "id": "2137934011536437303",
+   "handle": "twuyamecwocaki",
+   "booths": [
+    "C14"
+   ],
+   "boothNames": [
+    "Y-Fur"
+   ],
+   "created": "2026-12-29T15:29:23+00:00",
+   "score": 6,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135664249229951375",
+    "handle": "twuyamecwocaki",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://docs.google.com/forms/d/e/1FAIpQLScERMfWAJANUjdgzE6-h5hq3lmaxJadcCe5lORHuwPeFjtvvQ/viewform?usp=header",
+    "links": [
+     "https://docs.google.com/forms/d/e/1FAIpQLScERMfWAJANUjdgzE6-h5hq3lmaxJadcCe5lORHuwPeFjtvvQ/viewform?usp=header"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T15:46:10+00:00",
+   "autoApproved": "2026-12-29T15:47:06.771Z"
+  },
   {
    "id": "2137877491012485231",
    "handle": "UMFactorius",
