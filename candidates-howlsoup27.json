@@ -1,6 +1,47 @@
 {
- "updatedAt": "2026-12-29T08:41:22+00:00",
+ "updatedAt": "2026-12-29T09:15:45+00:00",
  "posts": [
+  {
+   "id": "2137833069772251373",
+   "handle": "beeror_SOWA",
+   "booths": [
+    "F01"
+   ],
+   "boothNames": [
+    "FUR CAKE"
+   ],
+   "created": "2026-12-29T08:48:17+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T09:15:39+00:00",
+   "autoApproved": "2026-12-29T09:15:44.970Z"
+  },
+  {
+   "id": "2137832753022570845",
+   "handle": "beeror_SOWA",
+   "booths": [
+    "F01"
+   ],
+   "boothNames": [
+    "FUR CAKE"
+   ],
+   "created": "2026-12-29T08:47:01+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "굿즈·판매",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T09:15:39+00:00",
+   "autoApproved": "2026-12-29T09:15:44.970Z"
+  },
   {
    "id": "2137823300156105206",
    "handle": "hongboksil",
