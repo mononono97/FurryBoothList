@@ -1,6 +1,29 @@
 {
- "updatedAt": "2026-12-29T09:15:45+00:00",
+ "updatedAt": "2026-12-29T09:32:39+00:00",
  "posts": [
+  {
+   "id": "2137833530629747152",
+   "handle": "YfflexArts",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2026-12-29T08:50:07+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137546782150472163",
+    "handle": "YfflexArts",
+    "sensitive": false
+   },
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T09:32:01+00:00"
+  },
   {
    "id": "2137833069772251373",
    "handle": "beeror_SOWA",
@@ -19,7 +42,8 @@
     "이미지"
    ],
    "foundAt": "2026-12-29T09:15:39+00:00",
-   "autoApproved": "2026-12-29T09:15:44.970Z"
+   "autoApproved": "2026-12-29T09:15:44.970Z",
+   "preorderHint": null
   },
   {
    "id": "2137832753022570845",
@@ -40,7 +64,8 @@
     "이미지"
    ],
    "foundAt": "2026-12-29T09:15:39+00:00",
-   "autoApproved": "2026-12-29T09:15:44.970Z"
+   "autoApproved": "2026-12-29T09:15:44.970Z",
+   "preorderHint": null
   },
   {
    "id": "2137823300156105206",
@@ -94,6 +119,60 @@
    "foundAt": "2026-12-29T08:33:38+00:00"
   },
   {
+   "id": "2137816703438557353",
+   "handle": "Cookie_sy",
+   "booths": [
+    "J06"
+   ],
+   "boothNames": [
+    "책에 싸서 드셔보세요"
+   ],
+   "created": "2026-12-29T07:43:15+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T09:18:50+00:00"
+  },
+  {
+   "id": "2137808525506330913",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-29T07:10:45+00:00",
+   "score": 9,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/NDKVRDPOQX",
+    "links": [
+     "https://witchform.com/payform/NDKVRDPOQX"
+    ],
+    "start": "2026-12-28",
+    "end": "2027-01-05"
+   },
+   "foundAt": "2026-12-29T09:31:48+00:00",
+   "autoApproved": "2026-12-29T09:32:39.013Z"
+  },
+  {
    "id": "2137805838953963798",
    "handle": "hufy926_2",
    "booths": [
@@ -114,6 +193,34 @@
     "가격"
    ],
    "foundAt": "2026-12-29T07:30:58+00:00"
+  },
+  {
+   "id": "2137778010967461947",
+   "handle": "DRG_vtuber",
+   "booths": [
+    "A14"
+   ],
+   "boothNames": [
+    "베이네 문방구"
+   ],
+   "created": "2026-12-29T05:09:30+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137518939701928405",
+    "handle": "BEY_293821",
+    "sensitive": true
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T09:19:04+00:00"
   },
   {
    "id": "2137762004068880813",
@@ -157,6 +264,29 @@
     "end": ""
    },
    "foundAt": "2026-12-29T08:34:33+00:00"
+  },
+  {
+   "id": "2137740646069027279",
+   "handle": "chai_fur",
+   "booths": [
+    "C13"
+   ],
+   "boothNames": [
+    "SNUFURRY"
+   ],
+   "created": "2026-12-29T02:41:01+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137473634167922874",
+    "handle": "sakkurusan",
+    "sensitive": false
+   },
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T09:18:32+00:00"
   },
   {
    "id": "2137737252952551671",
