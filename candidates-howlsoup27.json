@@ -1,6 +1,30 @@
 {
- "updatedAt": "2026-12-29T15:47:07+00:00",
+ "updatedAt": "2026-12-29T19:16:50+00:00",
  "posts": [
+  {
+   "id": "2137967790418227454",
+   "handle": "BKCHI_shelter",
+   "booths": [
+    "A12"
+   ],
+   "boothNames": [
+    "수상한 포식자님 상점"
+   ],
+   "created": "2026-12-29T17:43:37+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T18:53:50+00:00"
+  },
   {
    "id": "2137934011536437303",
    "handle": "twuyamecwocaki",
@@ -34,6 +58,24 @@
    },
    "foundAt": "2026-12-29T15:46:10+00:00",
    "autoApproved": "2026-12-29T15:47:06.771Z"
+  },
+  {
+   "id": "2137893688043057221",
+   "handle": "BKCHI_shelter",
+   "booths": [
+    "A12"
+   ],
+   "boothNames": [
+    "수상한 포식자님 상점"
+   ],
+   "created": "2026-12-29T12:49:10+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-29T18:53:50+00:00"
   },
   {
    "id": "2137877491012485231",
