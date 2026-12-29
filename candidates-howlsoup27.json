@@ -1,6 +1,62 @@
 {
- "updatedAt": "2026-12-28T18:49:06+00:00",
+ "updatedAt": "2026-12-29T00:48:12+00:00",
  "posts": [
+  {
+   "id": "2137700182313873442",
+   "handle": "36tofu",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "룬테라쓸애긔모듬전"
+   ],
+   "created": "2026-12-29T00:00:14+00:00",
+   "score": 5,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "품목",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-29T00:17:32+00:00"
+  },
+  {
+   "id": "2137700178555801686",
+   "handle": "36tofu",
+   "booths": [
+    "B13"
+   ],
+   "boothNames": [
+    "룬테라쓸애긔모듬전"
+   ],
+   "created": "2026-12-29T00:00:13+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135661656080544096",
+    "handle": "HowlSoup",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "굿즈·판매",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": "2027-01-03"
+   },
+   "foundAt": "2026-12-29T00:17:32+00:00"
+  },
   {
    "id": "2137591210508517489",
    "handle": "NoaHimesaka1873",
