@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T16:31:41+00:00",
+ "updatedAt": "2026-12-30T22:18:34+00:00",
  "posts": [
   {
    "id": "2138298254026776743",
@@ -18,6 +18,64 @@
     "행사·부스"
    ],
    "foundAt": "2026-12-30T16:16:40+00:00"
+  },
+  {
+   "id": "2138289230082421225",
+   "handle": "dubit_sparkle",
+   "booths": [
+    "C07"
+   ],
+   "boothNames": [
+    "설미문고"
+   ],
+   "created": "2026-12-30T15:00:54+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2126930530918936821",
+    "handle": "dubit_sparkle",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-30T22:03:54+00:00"
+  },
+  {
+   "id": "2138274582532616567",
+   "handle": "eous_81",
+   "booths": [
+    "E11"
+   ],
+   "boothNames": [
+    "멍멍야옹깡총!"
+   ],
+   "created": "2026-12-30T14:02:42+00:00",
+   "score": 9,
+   "sensitive": false,
+   "reasons": [
+    "인포",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113687",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113687"
+    ],
+    "start": "",
+    "end": "2027-01-06"
+   },
+   "foundAt": "2026-12-30T22:04:05+00:00",
+   "autoApproved": "2026-12-30T22:18:34.694Z"
   },
   {
    "id": "2138262378861265185",
@@ -114,6 +172,23 @@
     "이미지"
    ],
    "foundAt": "2026-12-30T12:35:12+00:00"
+  },
+  {
+   "id": "2138229518116471211",
+   "handle": "DOGdog_bow",
+   "booths": [
+    "B08"
+   ],
+   "boothNames": [
+    "종족의맛TV"
+   ],
+   "created": "2026-12-30T11:03:38+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "신간"
+   ],
+   "foundAt": "2026-12-30T22:03:44+00:00"
   },
   {
    "id": "2138216021098148180",
@@ -8800,7 +8875,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-30T18:49:01+00:00",
+  "checkedAt": "2026-12-30T22:21:02+00:00",
   "posts": {}
  }
 }
