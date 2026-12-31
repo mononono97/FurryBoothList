@@ -1,6 +1,103 @@
 {
- "updatedAt": "2026-12-31T08:33:53+00:00",
+ "updatedAt": "2026-12-31T10:47:07+00:00",
  "posts": [
+  {
+   "id": "2138585805459521852",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-31T10:39:23+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/NDKVRDPOQX",
+    "links": [
+     "https://witchform.com/payform/NDKVRDPOQX"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T10:46:21+00:00",
+   "autoApproved": "2026-12-31T10:47:07.032Z"
+  },
+  {
+   "id": "2138580996056555817",
+   "handle": "voydworks",
+   "booths": [
+    "C09"
+   ],
+   "boothNames": [
+    "Voydworks(보이드웍스)"
+   ],
+   "created": "2026-12-31T10:20:17+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매",
+    "품목",
+    "행사·부스",
+    "주문서 링크",
+    "타래(자기 글 답글)"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/NDKVRDPOQX",
+    "links": [
+     "https://witchform.com/payform/NDKVRDPOQX"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T10:46:21+00:00",
+   "autoApproved": "2026-12-31T10:47:07.032Z"
+  },
+  {
+   "id": "2138572305253179847",
+   "handle": "ideatami",
+   "booths": [
+    "E01"
+   ],
+   "boothNames": [
+    "또롱별"
+   ],
+   "created": "2026-12-31T09:45:44+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T10:31:38+00:00"
+  },
+  {
+   "id": "2138570103411417205",
+   "handle": "SubRudo",
+   "booths": [
+    "A08"
+   ],
+   "boothNames": [
+    "우리가 \"히어로\" 라고? (본점)"
+   ],
+   "created": "2026-12-31T09:37:00+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T10:45:52+00:00"
+  },
   {
    "id": "2138550188205875512",
    "handle": "RoeDeer_Blossom",
