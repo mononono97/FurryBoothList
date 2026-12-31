@@ -1,6 +1,47 @@
 {
- "updatedAt": "2026-12-31T12:36:01+00:00",
+ "updatedAt": "2026-12-31T13:48:24+00:00",
  "posts": [
+  {
+   "id": "2138629219097960830",
+   "handle": "Min_furry",
+   "booths": [
+    "J02"
+   ],
+   "boothNames": [
+    "케모 스파랜드"
+   ],
+   "created": "2026-12-31T13:31:54+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137078642320810067",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "품목"
+   ],
+   "foundAt": "2026-12-31T13:34:06+00:00"
+  },
+  {
+   "id": "2138626461791838237",
+   "handle": "tlzn01",
+   "booths": [
+    "B07"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-12-31T13:20:56+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T13:46:32+00:00"
+  },
   {
    "id": "2138609988440649857",
    "handle": "RyuA0229",
@@ -9297,7 +9338,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-31T09:48:13+00:00",
+  "checkedAt": "2026-12-31T13:50:52+00:00",
   "posts": {}
  }
 }
