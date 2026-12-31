@@ -1,6 +1,82 @@
 {
- "updatedAt": "2026-12-31T05:47:01+00:00",
+ "updatedAt": "2026-12-31T06:42:03+00:00",
  "posts": [
+  {
+   "id": "2138522728407933125",
+   "handle": "Pepper_Gecko72",
+   "booths": [
+    "D06"
+   ],
+   "boothNames": [
+    "털말리는중"
+   ],
+   "created": "2026-12-31T06:28:44+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113843",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113843"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T06:31:23+00:00",
+   "autoApproved": "2026-12-31T06:42:02.940Z"
+  },
+  {
+   "id": "2138522677551984899",
+   "handle": "Rlat_Katze",
+   "booths": [
+    "D06"
+   ],
+   "boothNames": [
+    "털말리는중"
+   ],
+   "created": "2026-12-31T06:28:32+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1113843",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1113843"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T06:33:12+00:00",
+   "autoApproved": "2026-12-31T06:42:02.940Z"
+  },
+  {
+   "id": "2138484026700861560",
+   "handle": "nonos103",
+   "booths": [
+    "C05"
+   ],
+   "boothNames": [
+    "보틀 히어로"
+   ],
+   "created": "2026-12-31T03:54:57+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-31T06:30:41+00:00"
+  },
   {
    "id": "2138478384443457894",
    "handle": "Mr_YoungDo",
