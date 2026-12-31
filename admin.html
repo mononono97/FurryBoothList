@@ -112,6 +112,8 @@
   .booth-card .name{ font-weight:700; font-size:13px; word-break:keep-all; overflow-wrap:anywhere; }
   .booth-card .rep{ color:var(--muted); font-size:11.5px; word-break:keep-all; overflow-wrap:anywhere; }
   .booth-card .latest{ color:var(--muted); font-size:11px; margin-top:2px; }
+  .sort-bar{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .sort-bar button.active{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
   .booth-detail-head{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
   .booth-detail-head .title{ font-weight:700; font-size:15px; }
   /* 사이트 상태(헬스체크) 패널 */
@@ -1011,16 +1013,44 @@ function renderApprovedBooths(list){
   }
   if(openBooth !== null){ renderBoothPosts(list, openBooth, groups.get(openBooth)); return; }
 
-  // 각 부스의 글 목록은 최신순이라 첫 글이 그 부스의 가장 최근 글
-  const ids = [...groups.keys()].sort((a, b) =>
-    newestFirst(groups.get(a)[0], groups.get(b)[0]) || boothOrder(a) - boothOrder(b));
+  // 정렬: "latest" = 최근 글이 올라온 부스부터(각 부스의 글 목록은 최신순이라 첫 글이 가장 최근 글),
+  //       "abc" = 부스 번호순(A01, A02 … B01 …, 부스 미지정은 맨 끝). 고른 정렬은 이 브라우저에 기억 (2026-12-31)
+  const mode = approvedSortMode();
+  const byNumber = (a, b) => (a === "") - (b === "") || boothOrder(a) - boothOrder(b) || (a > b ? 1 : a < b ? -1 : 0);
+  const ids = [...groups.keys()].sort(mode === "abc" ? byNumber : (a, b) =>
+    newestFirst(groups.get(a)[0], groups.get(b)[0]) || byNumber(a, b));
+  const bar = document.createElement("div");
+  bar.className = "sort-bar";
+  bar.innerHTML = `<span class="meta">정렬</span>`;
+  [["latest", "최신순"], ["abc", "부스 번호순 (ABC)"]].forEach(([value, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.className = value === mode ? "active" : "";
+    b.setAttribute("aria-pressed", value === mode ? "true" : "false");
+    b.addEventListener("click", () => {
+      if(value === approvedSortMode()) return;
+      try { localStorage.setItem(APPROVED_SORT_KEY, value); } catch {}
+      approvedSortFallback = value;
+      render();
+    });
+    bar.appendChild(b);
+  });
   const summary = document.createElement("div");
   summary.className = "sub";
-  summary.textContent = `반영된 글이 있는 부스 ${ids.length}곳 · 글 ${Object.keys(decisions.approved).length}개. 최근 글이 올라온 부스부터 보여주며, 부스를 누르면 그 부스의 글을 봅니다.`;
+  summary.textContent = `반영된 글이 있는 부스 ${ids.length}곳 · 글 ${Object.keys(decisions.approved).length}개. ${mode === "abc" ? "부스 번호순(A → B → C …)으로" : "최근 글이 올라온 부스부터"} 보여주며, 부스를 누르면 그 부스의 글을 봅니다.`;
   const grid = document.createElement("div");
   grid.className = "booth-grid";
   ids.forEach(id => grid.appendChild(buildBoothCard(id, groups.get(id))));
-  list.append(summary, grid);
+  list.append(bar, summary, grid);
+}
+// 반영됨 탭 부스 카드 정렬 방식("latest" | "abc"). localStorage 를 못 쓰는 환경이면 이 페이지 안에서만 기억
+const APPROVED_SORT_KEY = "admin-approved-sort";
+let approvedSortFallback = "latest";
+function approvedSortMode(){
+  let v = null;
+  try { v = localStorage.getItem(APPROVED_SORT_KEY); } catch {}
+  return v === "abc" || v === "latest" ? v : approvedSortFallback;
 }
 function buildBoothCard(id, postIds){
   const booth = booths.find(b => b.id === id) || { id, name: id ? "" : "부스 미지정", rep: "" };
