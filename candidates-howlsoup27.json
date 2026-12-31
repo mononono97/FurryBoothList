@@ -1,6 +1,34 @@
 {
- "updatedAt": "2026-12-31T10:47:07+00:00",
+ "updatedAt": "2026-12-31T12:36:01+00:00",
  "posts": [
+  {
+   "id": "2138609988440649857",
+   "handle": "RyuA0229",
+   "booths": [
+    "B05"
+   ],
+   "boothNames": [
+    "솜 발자국"
+   ],
+   "created": "2026-12-31T12:15:29+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2135342515683549377",
+    "handle": "RyuA0229",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T12:34:04+00:00"
+  },
   {
    "id": "2138585805459521852",
    "handle": "voydworks",
@@ -60,6 +88,29 @@
    },
    "foundAt": "2026-12-31T10:46:21+00:00",
    "autoApproved": "2026-12-31T10:47:07.032Z"
+  },
+  {
+   "id": "2138574718571815201",
+   "handle": "ArtistJanjin192",
+   "booths": [
+    "I02"
+   ],
+   "boothNames": [
+    "캄박스"
+   ],
+   "created": "2026-12-31T09:55:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T12:18:50+00:00"
   },
   {
    "id": "2138572305253179847",
