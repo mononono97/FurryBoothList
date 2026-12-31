@@ -124,6 +124,8 @@ EVENTS = {
         "POST_SINCE": datetime(2026, 12, 12, tzinfo=KST),
         "RT_SINCE": datetime(2026, 12, 12, tzinfo=KST),
         "AUTO_APPROVE": True,
+        # 수집 전용 계정은 행사마다 따로 (2026-12-31: Furst Class 파일을 같이 읽어서 @Goyangeg 글이 하울수프 C11 로 잘못 들어갔음)
+        "EXTRA_HANDLES_PATH": ROOT / "data" / "x-extra-handles-howlsoup27.txt",
         "PREORDER_FROM": datetime(2026, 12, 1),
         "EVENT_START": (2027, 1, 16),
         "EVENT_KEYWORD": r"하울\s?수프|하숲|howl\s?soup|ハウルスープ|부스|ブース|booth|(?<![A-Za-z0-9])[A-M]-?\d{1,2}(?!\d)",
@@ -263,10 +265,23 @@ def handle_map(booths):
             entry = result.setdefault(h.lower(), (h, []))
             if booth["id"] not in entry[1]:
                 entry[1].append(booth["id"])
+    for key, (h, ids) in load_extra_handles().items():
+        if key in protected:
+            continue
+        entry = result.setdefault(key, (h, []))
+        for b in ids:
+            if b not in entry[1]:
+                entry[1].append(b)
+    return result
+
+
+def load_extra_handles():
+    """수집 전용 계정 파일(EXTRA_HANDLES_PATH): 소문자 아이디 → (표기 그대로의 아이디, [부스 id...])"""
+    result = {}
     if EXTRA_HANDLES_PATH.exists():
         for line in EXTRA_HANDLES_PATH.read_text(encoding="utf-8").splitlines():
             parts = line.split("#", 1)[0].split()
-            if len(parts) < 2 or parts[0].lstrip("@").lower() in protected:
+            if len(parts) < 2:
                 continue
             h = parts[0].lstrip("@")
             entry = result.setdefault(h.lower(), (h, []))
@@ -356,7 +371,10 @@ def booth_lookup(booths):
                 ids = members.setdefault(m["twitter"].lower(), [])
                 if booth["id"] not in ids:
                     ids.append(booth["id"])
-    return lambda handle: leaders.get(handle.lower()) or members.get(handle.lower()) or []
+    # 수집 전용 계정(부스 공용 계정·부계정)도 그 부스 글로 봄. RT 계정이 리트윗한 글이 본문 이름으로 엉뚱한 부스에
+    # 같이 걸리던 문제(2026-12-31: G13 공용 계정 @__hairballs 글이 이름에 "털뭉치"가 같은 C15 에도 걸림)
+    extras = {k: ids for k, (_, ids) in load_extra_handles().items()}
+    return lambda handle: leaders.get(handle.lower()) or members.get(handle.lower()) or extras.get(handle.lower()) or []
 
 
 def collect_retweets(known, booths_for, names, first_run, booths_list=None):
@@ -524,6 +542,20 @@ def collect(feed_dir, dry_run=False, quick=False):
     data["posts"] = [p for p in data["posts"]
                      if not p.get("created") or datetime.fromisoformat(p["created"]) >= RT_SINCE]
     removed_old = before - len(data["posts"])
+    # 아직 결정하지 않은 RT 계정 후보 중 본문으로 부스를 짐작했던 글은, 글쓴이가 이제 부스 명단·수집 전용 계정에 있으면
+    # 그 부스로 고침 (2026-12-31 G13·C15). 부스가 하나로 정해지면 아래 자동 반영이 처리함
+    lookup = booth_lookup(booths)
+    regrouped = []
+    for c in data["posts"]:
+        if c.get("via") != RT_HANDLE or c.get("autoApproved"):
+            continue
+        ids = lookup(c.get("handle") or "")
+        # 글쓴이 부스가 하나로 정해지고, 지금 후보 부스가 비었거나 여러 개일 때만 (본문으로 하나를 잘 찾은 글은 그대로)
+        if len(ids) == 1 and len(c.get("booths") or []) != 1:
+            regrouped.append((c.get("booths"), c))
+            c["booths"] = ids
+            c["boothNames"] = [names.get(b, b) for b in ids]
+            c["reasons"] = [r for r in c.get("reasons", []) if r not in ("부스 번호로 찾음", "부스 이름으로 찾음")]
     # 예전 판 id → 최신 판 id. 예전 판이 RT 계정 등으로 다시 후보에 들어오지 않게 known 에도 넣음
     edits = data.get("edits") or {}
     known = {p["id"] for p in data["posts"]} | set(edits)
@@ -624,6 +656,8 @@ def collect(feed_dir, dry_run=False, quick=False):
         print(f"최근 {SKIP_LOG_HOURS}시간 글 중 후보에서 뺀 글 {len(skipped)}개")
         for line in skipped:
             print(f"  - {line}")
+    for before_ids, c in regrouped:
+        print(f"  부스 고침: @{c['handle']} {before_ids} → {c['booths']} https://x.com/{c['handle']}/status/{c['id']}")
     if rt_marked:
         print(f"  이미 후보에 있던 글 {rt_marked}개에 '{RT_REASON}' 표시")
     if removed:
@@ -645,7 +679,7 @@ def collect(feed_dir, dry_run=False, quick=False):
     elif AUTO_APPROVE:
         ready = [c for c in data["posts"] + added if auto_ready(c)]
         print(f"  (시험 실행) 자동 반영 대상 {len(ready)}개")
-    if dry_run or not (added or official_added or removed or removed_old or stripped or rt_marked or edited or hinted or approved_now):
+    if dry_run or not (added or official_added or removed or removed_old or stripped or rt_marked or edited or hinted or approved_now or regrouped):
         return  # 새 후보가 없으면 파일을 그대로 둬서 쓸데없는 커밋이 생기지 않게 함
 
     # 최신 글이 위로 오도록 id(시간순으로 커지는 숫자) 기준 내림차순
