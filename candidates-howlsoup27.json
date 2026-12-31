@@ -1,6 +1,23 @@
 {
- "updatedAt": "2026-12-31T17:50:28+00:00",
+ "updatedAt": "2026-12-31T21:46:54+00:00",
  "posts": [
+  {
+   "id": "2138748421783818674",
+   "handle": "Smoldog_k",
+   "booths": [
+    "K10"
+   ],
+   "boothNames": [
+    "불법강아지와 불법참치"
+   ],
+   "created": "2026-12-31T21:25:34+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-31T21:45:28+00:00"
+  },
   {
    "id": "2138676654566457495",
    "handle": "furrybuckbuck",
@@ -9466,7 +9483,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-31T17:52:36+00:00",
+  "checkedAt": "2026-12-31T21:48:52+00:00",
   "posts": {}
  }
 }
