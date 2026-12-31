@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T04:16:01+00:00",
+ "updatedAt": "2026-12-31T05:47:01+00:00",
  "posts": [
   {
    "id": "2138478384443457894",
@@ -556,6 +556,31 @@
     "end": "2027-01-06"
    },
    "foundAt": "2026-12-30T08:05:31+00:00"
+  },
+  {
+   "id": "2138127658659823685",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-30T04:18:52+00:00",
+   "score": 4,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2026-12-31T05:17:43+00:00"
   },
   {
    "id": "2138124623380459756",
@@ -7254,6 +7279,29 @@
    "autoApproved": "2026-12-23T13:47:54.450Z"
   },
   {
+   "id": "2133844680010006815",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-18T08:39:51+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133511111064596757",
+    "handle": "__hairballs",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매",
+    "행사·부스"
+   ],
+   "foundAt": "2026-12-31T05:17:43+00:00"
+  },
+  {
    "id": "2133840646062715248",
    "handle": "iz_furry",
    "booths": [
@@ -8746,6 +8794,42 @@
    "preorderHint": null
   },
   {
+   "id": "2131677914584490463",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-12T09:09:54+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T05:17:43+00:00"
+  },
+  {
+   "id": "2131677759563071867",
+   "handle": "__hairballs",
+   "booths": [
+    "G13"
+   ],
+   "boothNames": [
+    "주문하신 털뭉치 나왔습니다!"
+   ],
+   "created": "2026-12-12T09:09:17+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T05:17:43+00:00"
+  },
+  {
    "id": "2131670198340235635",
    "handle": "__hairballs",
    "booths": [
@@ -8878,7 +8962,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-31T01:48:26+00:00",
+  "checkedAt": "2026-12-31T05:49:03+00:00",
   "posts": {}
  }
 }
