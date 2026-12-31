@@ -1,6 +1,47 @@
 {
- "updatedAt": "2026-12-31T16:46:45+00:00",
+ "updatedAt": "2026-12-31T17:50:28+00:00",
  "posts": [
+  {
+   "id": "2138676654566457495",
+   "handle": "furrybuckbuck",
+   "booths": [
+    "A14"
+   ],
+   "boothNames": [
+    "베이네 문방구"
+   ],
+   "created": "2026-12-31T16:40:23+00:00",
+   "score": 3,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T17:31:02+00:00"
+  },
+  {
+   "id": "2138676291608211960",
+   "handle": "Qoon90",
+   "booths": [
+    "F04"
+   ],
+   "boothNames": [
+    "지가 똑똑히 봤슈!!"
+   ],
+   "created": "2026-12-31T16:38:57+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2127400464258060593",
+    "handle": "Qoon90",
+    "sensitive": false
+   },
+   "reasons": [
+    "굿즈·판매"
+   ],
+   "foundAt": "2026-12-31T17:45:49+00:00"
+  },
   {
    "id": "2138669528112652797",
    "handle": "tlzn01",
@@ -17,6 +58,35 @@
     "굿즈·판매"
    ],
    "foundAt": "2026-12-31T16:45:43+00:00"
+  },
+  {
+   "id": "2138668882638602746",
+   "handle": "Qoon90",
+   "booths": [
+    "F04"
+   ],
+   "boothNames": [
+    "지가 똑똑히 봤슈!!"
+   ],
+   "created": "2026-12-31T16:09:30+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/ILWFJCNBRP",
+    "links": [
+     "https://witchform.com/payform/ILWFJCNBRP"
+    ],
+    "start": "",
+    "end": "2027-01-05"
+   },
+   "foundAt": "2026-12-31T17:45:49+00:00",
+   "autoApproved": "2026-12-31T17:50:28.495Z"
   },
   {
    "id": "2138637145732718760",
@@ -81,6 +151,24 @@
     "이미지"
    ],
    "foundAt": "2026-12-31T13:46:32+00:00"
+  },
+  {
+   "id": "2138624032769753410",
+   "handle": "rogulo_5554",
+   "booths": [
+    "M02"
+   ],
+   "boothNames": [
+    "털감자! 순애!"
+   ],
+   "created": "2026-12-31T13:11:17+00:00",
+   "score": 2,
+   "sensitive": true,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2026-12-31T17:46:22+00:00"
   },
   {
    "id": "2138609988440649857",
@@ -9378,7 +9466,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2026-12-31T13:50:52+00:00",
+  "checkedAt": "2026-12-31T17:52:36+00:00",
   "posts": {}
  }
 }
