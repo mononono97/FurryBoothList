@@ -330,7 +330,7 @@ function fmtDate(iso){
 // 글 id 는 시간이 지날수록 커지는 숫자(문자열)라 길이 → 사전순으로 비교하면 최신순 정렬이 됨
 function newestFirst(a, b){ return b.length - a.length || (b > a ? 1 : b < a ? -1 : 0); }
 
-/* 부스 목록: 고른 행사 페이지(index.html / howlsoup27.html)의 BOOTHS 줄을 그대로 읽음 (tools/build_booths.py 가 한 줄로 만들어 둠) */
+/* 부스 목록: howlsoup27.html 의 BOOTHS 줄을 그대로 읽음 (tools/build_booths_howlsoup27.py 가 한 줄로 만들어 둠) */
 function loadBooths(){
   return fetch(EV.page, { cache: "no-cache" }).then(r => r.text()).then(html => {
     const m = html.match(/^const BOOTHS = (.*);$/m);

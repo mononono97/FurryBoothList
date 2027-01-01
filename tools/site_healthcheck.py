@@ -5,7 +5,7 @@ GitHub Actions(.github/workflows/site-healthcheck.yml)가 1시간마다 돌리�
 (알림 없음), 이상 내용이 바뀌면 댓글로 알리고, 모두 정상으로 돌아오면 댓글을 달고 이슈를 닫음.
 
 점검 항목
-  1. 접속: 하울수프 27 화면(/howlsoup27)·Furst Class 첫 화면·개인정보 처리방침·sw.js·admin.html·부스컷 이미지·Firebase SDK(gstatic) 응답
+  1. 접속: 하울수프 27 화면(/howlsoup27)·Furst Class 삭제 안내 첫 화면·개인정보 처리방침·sw.js·admin.html·부스컷 이미지·Firebase SDK(gstatic) 응답
      - 실패하면 30초 뒤 한 번 더 확인하고, 두 번 다 실패할 때만 이상으로 봄(순간 끊김으로 알림이 가지 않게)
   2. 배포: 사이트의 /howlsoup27 이 main 의 howlsoup27.html 과 같은 코드인지(코드 지문 비교).
      main 에서 howlsoup27.html 이 바뀐 지 30분이 지났는데도 다르면 Cloudflare 빌드 실패로 봄
@@ -116,7 +116,7 @@ def check_url(name, url, must_contain=None):
 
 def check_site():
     page = check_url("하울수프 27 화면", SITE + EVENT_PAGE, must_contain=f'const STORAGE_PREFIX = "{STORAGE_PREFIX}"')
-    check_url("첫 화면(Furst Class)", SITE, must_contain="const STORAGE_PREFIX =")
+    check_url("첫 화면(Furst Class 삭제 안내)", SITE, must_contain='id="resetLocalBtn"')
     check_url("개인정보 처리방침", SITE + "privacy", must_contain="개인정보")
     check_url("오프라인용 sw.js", SITE + "sw.js")
     check_url("관리 화면 admin.html", SITE + "admin.html")

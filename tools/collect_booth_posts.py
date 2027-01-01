@@ -15,7 +15,7 @@ X 약관상 X 밖에 글 사본을 두지 않는 편이 안전해서 (2026-10-05
     python3 tools/collect_booth_posts.py <후보 폴더> --check=<글 주소나 id,...>  # 그 글이 왜 후보에 없는지만 확인
     python3 tools/collect_booth_posts.py <후보 폴더> --audit=<부스 번호,...>     # 그 부스 계정의 지난 글을 끝까지 훑어 빠진 글 찾기 (--write 면 후보에 추가)
     python3 tools/collect_booth_posts.py <후보 폴더> --embeds                    # 반영된 글이 X 임베드로 보이는지 확인 (--write 면 결과를 후보 파일에 기록)
-    위 명령마다 --event=howlsoup27 을 붙이면 하울수프 27 부스(howlsoup27.html)를 봄. 없으면 Furst Class(index.html).
+    행사는 하울수프 27(howlsoup27.html)만 남음(--event=howlsoup27, 없어도 같음). Furst Class 는 2027-01-01 삭제.
 
 행사별 차이 (EVENTS, 2026-12-23 하울수프 27 추가):
 - 후보 파일: Furst Class 는 candidates.json, 하울수프 27 은 candidates-howlsoup27.json (같은 x-post-feed 브랜치)
@@ -113,7 +113,8 @@ KEYWORD_RES = [(re.compile(p, re.I), s, label) for p, s, label in KEYWORDS]
 # 행사별 설정. configure() 가 위 전역 값을 이 값으로 바꿈
 KST = timezone(timedelta(hours=9))
 EVENTS = {
-    "furstclass": {},   # 위에 적힌 기본값 그대로
+    # Furst Class 설정("furstclass")은 2027-01-01 행사 정보 삭제 때 뺌. 위 전역 기본값은 예전 Furst Class 값이 남아 있지만
+    # 하울수프 27 설정이 필요한 값을 모두 덮어씀
     # 하울수프 27 (2027-01-16, 2026-12-23 사용자 요청으로 수집 시작). 2026-12-12 00:00 KST 이후 글만 봄(사용자 지정)
     "howlsoup27": {
         "HTML_PATH": ROOT / "howlsoup27.html",
@@ -1220,7 +1221,7 @@ def audit_booths(feed_dir, booth_refs, write=False):
 
 
 if __name__ == "__main__":
-    configure(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--event=")), "") or "furstclass")
+    configure(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--event=")), "") or "howlsoup27")
     audit = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--audit=")), "")
     if audit:
         args = [a for a in sys.argv[1:] if not a.startswith("--")]
