@@ -1,6 +1,34 @@
 {
- "updatedAt": "2027-01-01T08:32:50+00:00",
+ "updatedAt": "2027-01-01T09:45:59+00:00",
  "posts": [
+  {
+   "id": "2138913518669992354",
+   "handle": "noway_jin",
+   "booths": [
+    "B12"
+   ],
+   "boothNames": [
+    "HUNTING SEASON"
+   ],
+   "created": "2027-01-01T08:21:36+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137245052619657263",
+    "handle": "noway_jin",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-01T09:32:37+00:00"
+  },
   {
    "id": "2138905453740675384",
    "handle": "vamvi_",
@@ -9656,7 +9684,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2027-01-01T05:49:28+00:00",
+  "checkedAt": "2027-01-01T09:47:56+00:00",
   "posts": {}
  }
 }
