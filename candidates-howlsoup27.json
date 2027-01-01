@@ -1,6 +1,53 @@
 {
- "updatedAt": "2027-01-01T13:15:39+00:00",
+ "updatedAt": "2027-01-01T13:44:48+00:00",
  "posts": [
+  {
+   "id": "2138980688301002898",
+   "handle": "KNY1234124",
+   "booths": [
+    "D09"
+   ],
+   "boothNames": [
+    "퍼리 한마당"
+   ],
+   "created": "2027-01-01T12:48:31+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137904300244578615",
+    "handle": "KNY1234124",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-01T13:31:18+00:00"
+  },
+  {
+   "id": "2138977746126827635",
+   "handle": "kannip_3",
+   "booths": [
+    "A06"
+   ],
+   "boothNames": [
+    "가지볶음대작전"
+   ],
+   "created": "2027-01-01T12:36:49+00:00",
+   "score": 2,
+   "sensitive": false,
+   "reasons": [
+    "품목",
+    "이미지"
+   ],
+   "foundAt": "2027-01-01T13:31:05+00:00"
+  },
   {
    "id": "2138960786936709143",
    "handle": "chiryong_home",
@@ -9793,7 +9840,7 @@
  "official": [],
  "edits": {},
  "embedStatus": {
-  "checkedAt": "2027-01-01T09:47:56+00:00",
+  "checkedAt": "2027-01-01T13:47:22+00:00",
   "posts": {}
  }
 }
