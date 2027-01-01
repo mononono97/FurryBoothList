@@ -5,7 +5,7 @@
 # 관리 화면(admin.html)이 이 파일을 raw.githubusercontent.com 에서 읽음.
 # 2026-12-23 부터 예약 실행은 하울수프 27(--event=howlsoup27)만 모음. 후보는 candidates-howlsoup27.json,
 # 부스가 하나로 정해진 후보는 Firestore boothPosts/howlsoup27 에 바로 반영(자동 반영, 비밀값 FIREBASE_SA_KEY 사용).
-# Furst Class 는 행사가 끝나 예약 실행에서 뺐고, 수동 실행 때 event 를 furstclass 로 고르면 예전처럼 돎.
+# Furst Class 는 행사가 끝나 예약 실행에서 뺐고, 2027-01-01 부스 정보를 지우면서 수동 실행 선택지에서도 뺌.
 name: 부스 상품 글 후보 모으기
 on:
   schedule:
@@ -14,9 +14,9 @@ on:
   workflow_dispatch:        # Actions 탭에서 "Run workflow" 로 바로 실행
     inputs:
       event:
-        description: "행사 (howlsoup27 = 하울수프 27, furstclass = Furst Class)"
+        description: "행사 (howlsoup27 = 하울수프 27)"
         type: choice
-        options: [howlsoup27, furstclass]
+        options: [howlsoup27]
         default: howlsoup27
       quick:
         description: "공식·RT 계정만 빠르게 (공식 글을 바로 받고 싶을 때)"
