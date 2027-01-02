@@ -1,6 +1,37 @@
 {
- "updatedAt": "2027-01-02T11:15:39+00:00",
+ "updatedAt": "2027-01-02T11:47:00+00:00",
  "posts": [
+  {
+   "id": "2139314716011118793",
+   "handle": "YfflexArts",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2027-01-02T10:55:49+00:00",
+   "score": 5,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137546782150472163",
+    "handle": "YfflexArts",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T11:46:28+00:00"
+  },
   {
    "id": "2139298137902916072",
    "handle": "poroporo_08",
