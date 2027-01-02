@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T07:46:21+00:00",
+ "updatedAt": "2027-01-02T08:01:09+00:00",
  "posts": [
   {
    "id": "2139261062092587470",
@@ -334,7 +334,8 @@
    "reasons": [
     "통판·선입금·예약",
     "주문서 링크",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "https://witchform.com/payform/QPIZTOSOTH",
@@ -344,7 +345,9 @@
     "start": "",
     "end": ""
    },
-   "foundAt": "2027-01-01T19:18:09+00:00"
+   "foundAt": "2027-01-01T19:18:09+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "skip"
   },
   {
    "id": "2139025386726138176",
