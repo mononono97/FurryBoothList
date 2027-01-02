@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T13:45:32+00:00",
+ "updatedAt": "2027-01-02T14:46:52+00:00",
  "posts": [
   {
    "id": "2139351208171352316",
@@ -28,6 +28,35 @@
    },
    "foundAt": "2027-01-02T13:30:45+00:00",
    "autoApproved": "2027-01-02T13:45:31.840Z"
+  },
+  {
+   "id": "2139341843536232703",
+   "handle": "HigatsuRyu_0",
+   "booths": [
+    "I04"
+   ],
+   "boothNames": [
+    "애옹과 털뭉치 with.にゃんこね"
+   ],
+   "created": "2027-01-02T12:43:37+00:00",
+   "score": 6,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/payform/?uuid=DHWHNQYHWZ",
+    "links": [
+     "https://witchform.com/payform/?uuid=DHWHNQYHWZ"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T14:31:12+00:00",
+   "autoApproved": "2027-01-02T14:46:51.706Z"
   },
   {
    "id": "2139314716011118793",
