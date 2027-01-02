@@ -1,6 +1,34 @@
 {
- "updatedAt": "2027-01-02T11:47:00+00:00",
+ "updatedAt": "2027-01-02T13:45:32+00:00",
  "posts": [
+  {
+   "id": "2139351208171352316",
+   "handle": "ideatami",
+   "booths": [
+    "E01"
+   ],
+   "boothNames": [
+    "또롱별"
+   ],
+   "created": "2027-01-02T13:20:49+00:00",
+   "score": 7,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "가격",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T13:30:45+00:00",
+   "autoApproved": "2027-01-02T13:45:31.840Z"
+  },
   {
    "id": "2139314716011118793",
    "handle": "YfflexArts",
