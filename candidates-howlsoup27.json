@@ -1,6 +1,65 @@
 {
- "updatedAt": "2027-01-01T23:47:08+00:00",
+ "updatedAt": "2027-01-02T01:43:04+00:00",
  "posts": [
+  {
+   "id": "2139161816056115209",
+   "handle": "NuDdee_",
+   "booths": [
+    "H06"
+   ],
+   "boothNames": [
+    "퍼리문고&퍼트랙스"
+   ],
+   "created": "2027-01-02T00:48:15+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137737250624639178",
+    "handle": "",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T01:32:40+00:00"
+  },
+  {
+   "id": "2139160248929935500",
+   "handle": "Min_furry",
+   "booths": [
+    "J02"
+   ],
+   "boothNames": [
+    "케모 스파랜드"
+   ],
+   "created": "2027-01-02T00:42:01+00:00",
+   "score": 9,
+   "sensitive": false,
+   "reasons": [
+    "통판·선입금·예약",
+    "품목",
+    "가격",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://forms.gle/FD9Y6DjAzYM7fME67",
+    "links": [
+     "https://forms.gle/FD9Y6DjAzYM7fME67"
+    ],
+    "start": "",
+    "end": "2027-01-07"
+   },
+   "foundAt": "2027-01-02T01:31:49+00:00",
+   "autoApproved": "2027-01-02T01:43:04.593Z"
+  },
   {
    "id": "2139130836641575332",
    "handle": "Yell0whale",
