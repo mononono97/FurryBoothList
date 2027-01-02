@@ -1,6 +1,35 @@
 {
- "updatedAt": "2027-01-02T17:47:01+00:00",
+ "updatedAt": "2027-01-02T18:44:09+00:00",
  "posts": [
+  {
+   "id": "2139365373548122454",
+   "handle": "noway_jin",
+   "booths": [
+    "B12"
+   ],
+   "boothNames": [
+    "HUNTING SEASON"
+   ],
+   "created": "2027-01-02T14:17:07+00:00",
+   "score": 3,
+   "sensitive": false,
+   "quoted": {
+    "id": "2139261020388663364",
+    "handle": "noway_jin",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "품목"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T18:32:28+00:00"
+  },
   {
    "id": "2139351208171352316",
    "handle": "ideatami",
