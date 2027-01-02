@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T01:43:04+00:00",
+ "updatedAt": "2027-01-02T02:45:39+00:00",
  "posts": [
   {
    "id": "2139161816056115209",
@@ -1207,6 +1207,36 @@
    },
    "foundAt": "2026-12-31T07:46:41+00:00",
    "autoApproved": "2026-12-31T07:47:26.408Z"
+  },
+  {
+   "id": "2138508458035163235",
+   "handle": "tlzn01",
+   "booths": [
+    "B07"
+   ],
+   "boothNames": [
+    "도마뱀의 보물함"
+   ],
+   "created": "2026-12-31T05:32:02+00:00",
+   "via": "howlsoup_rt",
+   "sensitive": false,
+   "reasons": [
+    "RT 계정",
+    "통판·선입금·예약",
+    "행사·부스",
+    "주문서 링크",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "https://witchform.com/deposit_form.php?idx=1106253",
+    "links": [
+     "https://witchform.com/deposit_form.php?idx=1106253"
+    ],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T02:45:34+00:00",
+   "autoApproved": "2027-01-02T02:45:39.637Z"
   },
   {
    "id": "2138484026700861560",
@@ -2683,7 +2713,8 @@
    "reasons": [
     "통판·선입금·예약",
     "굿즈·판매",
-    "이미지"
+    "이미지",
+    "RT 계정"
    ],
    "preorderHint": {
     "link": "",
@@ -2691,7 +2722,9 @@
     "start": "",
     "end": "2027-01-03"
    },
-   "foundAt": "2026-12-29T00:17:32+00:00"
+   "foundAt": "2026-12-29T00:17:32+00:00",
+   "via": "howlsoup_rt",
+   "autoApproved": "skip"
   },
   {
    "id": "2137591210508517489",
