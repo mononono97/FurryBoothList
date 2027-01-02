@@ -1,6 +1,64 @@
 {
- "updatedAt": "2027-01-02T06:46:01+00:00",
+ "updatedAt": "2027-01-02T07:46:21+00:00",
  "posts": [
+  {
+   "id": "2139261062092587470",
+   "handle": "YfflexArts",
+   "booths": [
+    "B04"
+   ],
+   "boothNames": [
+    "꼬리 갈무리합시다!"
+   ],
+   "created": "2027-01-02T07:22:37+00:00",
+   "score": 4,
+   "sensitive": false,
+   "quoted": {
+    "id": "2137546782150472163",
+    "handle": "YfflexArts",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약",
+    "행사·부스",
+    "이미지"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T07:45:55+00:00"
+  },
+  {
+   "id": "2139260234300641776",
+   "handle": "iz_furry",
+   "booths": [
+    "G10"
+   ],
+   "boothNames": [
+    "붕어빵 가게"
+   ],
+   "created": "2027-01-02T07:19:20+00:00",
+   "score": 2,
+   "sensitive": false,
+   "quoted": {
+    "id": "2133840646062715248",
+    "handle": "iz_furry",
+    "sensitive": false
+   },
+   "reasons": [
+    "통판·선입금·예약"
+   ],
+   "preorderHint": {
+    "link": "",
+    "links": [],
+    "start": "",
+    "end": ""
+   },
+   "foundAt": "2027-01-02T07:31:10+00:00"
+  },
   {
    "id": "2139238068985225327",
    "handle": "36tofu",
